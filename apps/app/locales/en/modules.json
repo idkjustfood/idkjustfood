@@ -154,6 +154,10 @@
     "name": "Pantry",
     "description": "Staples you always have at home."
   },
+  "pantryStock": {
+    "name": "Pantry stock",
+    "description": "Food at home and when it expires."
+  },
   "budget": {
     "name": "Budget",
     "description": "Monthly budgets, in total and per category."

@@ -40,6 +40,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="plants" />
         <Tabs.Screen name="pets" />
         <Tabs.Screen name="inventory" />
+        <Tabs.Screen name="pantry-stock" />
         <Tabs.Screen name="contacts" />
         <Tabs.Screen name="documents" />
         <Tabs.Screen name="expenses" />
