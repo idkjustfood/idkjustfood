@@ -8,7 +8,7 @@ Never write Better Auth tables or migrations by hand. The Better Auth CLI create
   extra fields, new user fields), run the Better Auth CLI to update the schema:
 
   ```bash
-  bunx @better-auth/cli generate --config <path to auth config> --output <path to drizzle auth schema>
+  bunx @better-auth/cli generate --config apps/api/better-auth.config.ts --output packages/database/src/schema/auth.ts
   ```
 
 - With Drizzle, the CLI generates the Drizzle schema file. Turn it into a SQL migration with the

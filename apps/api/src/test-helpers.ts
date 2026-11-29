@@ -18,8 +18,7 @@ const migrationsDir = new URL(
   import.meta.url
 )
 
-/** An in-memory Postgres with all migrations applied. */
-export async function createTestDb() {
+async function migratedPg() {
   const pg = new PGlite()
   const files = readdirSync(migrationsDir)
     .filter((file) => file.endsWith(".sql"))
@@ -30,6 +29,29 @@ export async function createTestDb() {
       await pg.exec(statement)
     }
   }
+  const { rows } = await pg.query<{ tablename: string }>(
+    "SELECT tablename FROM pg_tables WHERE schemaname = 'public'"
+  )
+  // Foreign key checks are off while emptying, so the order does not matter.
+  const empty = [
+    "SET session_replication_role = replica",
+    ...rows.map(({ tablename }) => `DELETE FROM "${tablename}"`),
+    "SET session_replication_role = DEFAULT",
+  ].join(";")
+  return { pg, empty }
+}
+
+let shared: ReturnType<typeof migratedPg> | undefined
+
+/**
+ * An empty in-memory Postgres with all migrations applied. All tests share one
+ * database, because starting one is slow: each call deletes every row, so a
+ * database from an earlier call is empty too.
+ */
+export async function createTestDb() {
+  shared ??= migratedPg()
+  const { pg, empty } = await shared
+  await pg.exec(empty)
   return drizzle(pg, { schema }) as unknown as Database
 }
 

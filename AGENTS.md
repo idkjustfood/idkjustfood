@@ -164,6 +164,7 @@ The pipeline is built from parts that can be swapped:
 
 ## Project workflow
 
-- Commit messages follow Conventional Commits (`.claude/rules/commit-messages.md`).
+- Commit messages follow Conventional Commits (`.claude/skills/commit/SKILL.md`).
+- Rules for tests, translations and the database are in `.claude/rules/`.
 - Work is planned as GitHub issues; see the skills in `.claude/skills/`.
 
