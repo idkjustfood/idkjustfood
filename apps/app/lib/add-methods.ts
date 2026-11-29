@@ -8,6 +8,8 @@ import {
   type LucideIcon,
 } from "lucide-react-native"
 
+import { isVideoPlatformLink } from "./shared-link"
+
 /** "write" and "import" need no AI, so they have their own screens and no progress steps. */
 export type AddMethod =
   "video" | "website" | "photo" | "text" | "write" | "import"
@@ -91,12 +93,6 @@ export type LinkProblem = "unsupported" | "invalid" | null
 export function checkLink(method: AddMethod, link: string): LinkProblem {
   const url = link.trim().toLowerCase()
   if (!/^https?:\/\/\S+\.\S+/.test(url)) return "invalid"
-  if (
-    method === "video" &&
-    !/^https?:\/\/([^/]+\.)?(instagram\.com|instagr\.am|tiktok\.com|youtube\.com|youtu\.be)\//.test(
-      url
-    )
-  )
-    return "unsupported"
+  if (method === "video" && !isVideoPlatformLink(url)) return "unsupported"
   return null
 }

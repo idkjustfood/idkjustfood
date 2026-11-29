@@ -3,24 +3,19 @@ import { bodyLimit } from "hono/body-limit"
 
 import type { Database } from "@workspace/database"
 import {
-  aiConfigured,
-  checkImage,
-  ExtractionError,
-  maxImageBytes,
-  readReceipt,
-  type Ai,
-} from "@workspace/extraction"
-import {
   DateSchema,
   ExpenseSchema,
   ExpenseSplitSchema,
+  maxImageBytes,
   ReceiptCreateSchema,
   ReceiptSchema,
   ReceiptUpdateSchema,
+  sniffImageType,
   splitReceipt,
 } from "@workspace/schemas"
 
 import type { Auth, AuthEnv } from "../auth.js"
+import { ExtractionsFailure, type ExtractionsClient } from "../extractions/client.js"
 import { fileStore } from "../files/store.js"
 import {
   filesDirectoryFromEnv,
@@ -200,14 +195,13 @@ const toExpenseRoute = createRoute({
 
 type Env = { Variables: AuthVariables & Partial<LogVariables> }
 
-/** Receipt endpoints. Mounted under /api. */
+/** Receipt endpoints. The photo is read by the extractions service (`/money/receipt`). Mounted under /api. */
 export function receiptRoutes(
   db: Database,
   auth: Auth,
   env: AuthEnv,
-  ai: Ai,
-  /** True when `ai` is the real one, which needs a key; tests pass a fake that does not. */
-  needsKey: boolean,
+  /** The extractions service reads the photo. */
+  client: ExtractionsClient,
   storage: FileStorage = localDiskStorage(filesDirectoryFromEnv(env))
 ) {
   const store = moneyStore(db)
@@ -270,14 +264,18 @@ export function receiptRoutes(
       return c.json({ error: "Household not found" }, 404)
     }
     const data = new Uint8Array(await file.arrayBuffer())
-    let mimeType: string
-    try {
-      mimeType = checkImage(data)
-    } catch (cause) {
-      if (cause instanceof ExtractionError) {
-        return c.json({ error: cause.message }, 400)
-      }
-      throw cause
+    // A cheap check here, so a wrong file is never stored. The service checks again.
+    const mimeType = sniffImageType(data)
+    if (data.byteLength === 0 || !mimeType) {
+      return c.json(
+        {
+          error:
+            data.byteLength === 0
+              ? "The image is empty."
+              : "That file is not a supported image. Use a JPEG, PNG, WebP or GIF.",
+        },
+        400
+      )
     }
 
     // The same id again: nothing is stored or read a second time.
@@ -313,30 +311,28 @@ export function receiptRoutes(
 
     const log = c.get("log")
     let reading: Parameters<typeof store.updateReceipt>[1]
-    if (needsKey && !aiConfigured(env)) {
-      reading = {
-        status: "failed",
-        error:
-          "No AI key is set on this server, so the receipt was not read. You can type in the values.",
-      }
-    } else {
-      try {
-        const details = await readReceipt(
-          ai,
-          { data },
-          await spaceCategories(userId, householdId)
-        )
-        reading = { status: "ready", error: null, ...details }
-      } catch (cause) {
-        if (cause instanceof ExtractionError) {
-          log?.warn("receipt reading failed", { code: cause.code })
-          reading = { status: "failed", error: cause.message }
-        } else {
-          log?.error("receipt reading failed", { error: String(cause) })
-          reading = {
-            status: "failed",
-            error: "Reading the receipt failed. You can type in the values.",
-          }
+    try {
+      const details = await client.readReceipt(
+        { data, mediaType: mimeType },
+        await spaceCategories(userId, householdId),
+        c.get("requestId")
+      )
+      reading = { status: "ready", error: null, ...details }
+    } catch (cause) {
+      if (cause instanceof ExtractionsFailure) {
+        log?.warn("receipt reading failed", { code: cause.code })
+        reading = {
+          status: "failed",
+          error:
+            cause.code === "ai_not_configured"
+              ? "No AI key is set on this server, so the receipt was not read. You can type in the values."
+              : cause.message,
+        }
+      } else {
+        log?.error("receipt reading failed", { error: String(cause) })
+        reading = {
+          status: "failed",
+          error: "Reading the receipt failed. You can type in the values.",
         }
       }
     }

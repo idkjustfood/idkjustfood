@@ -1,7 +1,7 @@
 # AI providers
 
 The pipeline asks the AI for three jobs. It only knows the interfaces in
-`packages/extraction/src/ai/types.ts`, never a specific provider:
+`apps/extractions/src/shared/ai/types.ts`, never a specific provider:
 
 | Job | Interface | Used for |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ that knows OpenRouter.
 
 ## Settings
 
-Environment variables, read by both the API and the worker:
+Environment variables, read by the extractions service (the API does not read them; see [the extractions service](extractions.md)):
 
 | Variable | Meaning |
 | --- | --- |
@@ -90,7 +90,7 @@ a free-form message. In the app: open the recipe, tap "Complete with AI", write 
 
 ## Add a provider
 
-1. Create `packages/extraction/src/ai/<name>.ts` that exports an `AiProvider`:
+1. Create `apps/extractions/src/shared/ai/<name>.ts` that exports an `AiProvider`:
 
    ```ts
    export const ollama: AiProvider = {
@@ -118,5 +118,5 @@ A provider does not need to offer all three jobs with the same service: a job it
 an `ExtractionError("ai_failed", "…")`, and the user can point that job at another provider with
 `AI_<JOB>_PROVIDER`.
 
-Nothing in the pipeline, the API or the worker changes. For tests, pass a fake `Ai` to the pipeline
-(`fakeAi` in `@workspace/extraction/testing`) or a fake `AiProvider` to `createAi(env, [provider])`.
+Nothing in the pipeline or the API changes. For tests, pass a fake `Ai` to the pipeline
+(`fakeAi` in `apps/extractions/src/shared/testing.ts`) or a fake `AiProvider` to `createAi(env, [provider])`.

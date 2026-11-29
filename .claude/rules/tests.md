@@ -11,7 +11,7 @@ tests.
   `client` from `apps/api/src/test-helpers.ts`, which use an in-memory Postgres with all migrations
   applied. All tests share it and `createTestDb` empties it, so call it once per test, in
   `beforeEach` or at the start of the test, and never use two databases side by side.
-- **Shared logic** in `packages/schemas`, `packages/extraction` or `packages/logger`: a test next to
+- **Shared logic** in `packages/schemas` or `packages/logger`, and the service in `apps/extractions` (routes, input modules, prompts, jobs): a test next to
   the file. Extraction tests use fixtures and fakes, never a real platform or AI provider.
 - **App logic** in `apps/app/lib`: a test next to the file. The app's test script only runs this
   folder, so put logic that needs a test there (or in `packages/schemas`), not in a screen or

@@ -43,7 +43,7 @@ show for both (`unitsForSystem`). A saved unit from the other system stays visib
 1. Add the key to `unitKeys` and `englishLabels`, and its spellings to `spellings` in `units.ts`.
    Add its size to `units` if it can be converted.
 2. Add the name to `units` in every `apps/app/locales/<lang>/common.json`.
-3. Add the key to the AI prompt in `packages/extraction/src/ai/prompts.ts`.
+3. Add the key to the AI prompt in `apps/extractions/src/recipe/prompts.ts`.
 4. Write a data migration if existing recipes should change.
 
 ## Migration

@@ -1,10 +1,10 @@
 # Logging
 
-The api and the worker write **JSON log lines** to the standard output, one line per event. There
+The api and the extractions service write **JSON log lines** to the standard output, one line per event. There
 is no logging service to set up: with Docker Compose, read them with
 
 ```bash
-docker compose logs -f api worker
+docker compose logs -f api extractions
 ```
 
 and send them wherever you like (a log shipper can read the container output). Sending logs to an
@@ -52,7 +52,7 @@ An unknown value falls back to `info` and prints a warning at start-up.
 Each response has an `X-Request-Id` header. If a reverse proxy already sends one (letters, digits,
 `.`, `_`, `-`, 8 to 64 characters) it is kept, otherwise the api makes one.
 
-**Worker and extraction**
+**Extractions service (requests, jobs and extraction)**
 
 - `job started`, `job finished` (with `durationMs` and `recipeId`), `job failed` (an expected
   problem such as a private video, with `code` and `reason`) and `job crashed` (anything else, with
@@ -64,11 +64,11 @@ Each response has an `X-Request-Id` header. If a reverse proxy already sends one
 
 ## Following a request to its job
 
-The API passes the request ID to the job queue, so the worker logs it too. To see everything about
+The API passes the request ID to the extractions service, which puts it on the job, so the job logs it too. To see everything about
 one request:
 
 ```bash
-docker compose logs api worker | grep 5b0c3f2e
+docker compose logs api extractions | grep 5b0c3f2e
 ```
 
 To see why a job failed, search for its `jobId` and look at the `step failed` line.
@@ -98,5 +98,5 @@ const jobLog = logger.child({ jobId }) // adds jobId to every line
 ```
 
 - Code that logs takes a `logger` as an option and defaults to `silentLogger`, so tests stay quiet.
-  The servers (`apps/api/src/index.ts`, `apps/worker/src/index.ts`) create the real one.
+  The servers (`apps/api/src/index.ts`, `apps/extractions/src/index.ts`) create the real one.
 - Pass errors as `err` so the stack trace is written: `logger.error("failed", { err })`.

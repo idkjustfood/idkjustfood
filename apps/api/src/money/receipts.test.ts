@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, test } from "bun:test"
 
 // `createApp` comes first on purpose: it adds `.openapi()` to Zod, which the schemas need.
 import { createApp } from "../app.js"
-import { fakeAi } from "@workspace/extraction/testing"
 import type { Expense, Receipt } from "@workspace/schemas"
+import { ExtractionsFailure } from "../extractions/client.js"
+import { fakeExtractions } from "../extractions/testing.js"
 import type { FileStorage } from "../files/storage.js"
 import { client, createTestDb, testEnv } from "../test-helpers.js"
 
@@ -18,10 +19,13 @@ let reading:
       shop: string | null
       date: string | null
       totalCents: number | null
-      items?: { name: string; amountCents: number; categoryId: string | null }[]
+      items?: { id: string; name: string; amountCents: number; categoryId: string | null }[]
     }
   | "fail"
+  | "no-key"
 let readCount: number
+/** The categories the API offered the service on its last call. */
+let offered: { id: string; label: string }[]
 
 function memoryStorage(): FileStorage {
   return {
@@ -69,16 +73,20 @@ beforeEach(async () => {
   stored = new Map()
   readCount = 0
   reading = { shop: "Lidl", date: "2026-11-20", totalCents: 1799 }
-  const ai = fakeAi({
-    readImages: async () => "LIDL 20.11.2026 TOTAL 17,99",
-    parseRecipe: async () => {
+  offered = []
+  const { client: extractions } = fakeExtractions({
+    async readReceipt(_image, categories) {
       readCount++
+      offered = [...categories]
       if (reading === "fail") throw new Error("boom")
-      return reading
+      if (reading === "no-key") {
+        throw new ExtractionsFailure(503, "No AI key is set.", "ai_not_configured")
+      }
+      return { items: [], ...reading }
     },
   })
   api = client(
-    createApp(await createTestDb(), testEnv, { ai, storage: memoryStorage() })
+    createApp(await createTestDb(), testEnv, { extractions, storage: memoryStorage() })
   )
   olivia = await api.signUp("Olivia")
 })
@@ -109,12 +117,6 @@ describe("receipts", () => {
     reading = { shop: null, date: null, totalCents: null }
     const receipt = await addReceipt()
     expect(receipt).toMatchObject({ status: "ready", shop: null, date: null, totalCents: null })
-  })
-
-  test("an unreadable answer is cleaned: bad dates and amounts are dropped", async () => {
-    reading = { shop: "Shop", date: "2026-02-30", totalCents: -4 }
-    const receipt = await addReceipt()
-    expect(receipt).toMatchObject({ shop: "Shop", date: null, totalCents: null })
   })
 
   test("when reading fails, the receipt is saved and can be filled in by hand", async () => {
@@ -250,12 +252,14 @@ describe("receipts", () => {
       date: "2026-11-20",
       totalCents: 1500,
       items: [
-        { name: "Pasta", amountCents: 1000, categoryId: food },
-        { name: "Crisps", amountCents: 300, categoryId: snack },
-        { name: "Chocolate", amountCents: 200, categoryId: "someone-elses" },
+        { id: "i1", name: "Pasta", amountCents: 1000, categoryId: food },
+        { id: "i2", name: "Crisps", amountCents: 300, categoryId: snack },
+        { id: "i3", name: "Chocolate", amountCents: 200, categoryId: null },
       ],
     }
     const receipt = await addReceipt()
+    // The service is offered the space's own categories, and nothing else.
+    expect(offered.map((c) => c.id).sort()).toEqual(categories.map((c) => c.id).sort())
     expect(receipt.items.map((i) => i.categoryId)).toEqual([food, snack, null])
     const res = await api.post(`/api/money/receipts/${receipt.id}/expense`, olivia, {
       expenseId: "e1",
@@ -312,9 +316,44 @@ describe("receipts", () => {
     expect(data.expenses[0]!.receiptId).toBeNull()
   })
 
-  test("without an AI key the receipt is saved and says so", async () => {
+  test("the request ID is passed on to the service", async () => {
+    const seen: (string | undefined)[] = []
+    const { client: extractions } = fakeExtractions({
+      async readReceipt(_image, _categories, requestId) {
+        seen.push(requestId)
+        return { shop: null, date: null, totalCents: null, items: [] }
+      },
+    })
     const bare = client(
-      createApp(await createTestDb(), testEnv, { storage: memoryStorage() })
+      createApp(await createTestDb(), testEnv, { extractions, storage: memoryStorage() })
+    )
+    const cookie = await bare.signUp("Ann")
+    const res = await bare.app.request("/api/money/receipts", {
+      method: "POST",
+      headers: { origin: testEnv.BETTER_AUTH_URL, cookie },
+      body: form(),
+    })
+    expect(seen).toEqual([res.headers.get("x-request-id")!])
+  })
+
+  test("when the service has no AI key the receipt is saved and says so", async () => {
+    reading = "no-key"
+    const receipt = await addReceipt()
+    expect(receipt.status).toBe("failed")
+    expect(receipt.error).toContain("AI")
+  })
+
+  test("when the extractions service cannot be reached the receipt is still saved", async () => {
+    const down = fakeExtractions({
+      readReceipt: async () => {
+        throw new ExtractionsFailure(502, "The service is down.", "service_unavailable")
+      },
+    })
+    const bare = client(
+      createApp(await createTestDb(), testEnv, {
+        extractions: down.client,
+        storage: memoryStorage(),
+      })
     )
     const cookie = await bare.signUp("Ann")
     const res = await bare.app.request("/api/money/receipts", {
@@ -324,7 +363,6 @@ describe("receipts", () => {
     })
     expect(res.status).toBe(201)
     const { receipt } = await body<{ receipt: Receipt }>(res)
-    expect(receipt.status).toBe("failed")
-    expect(receipt.error).toContain("AI")
+    expect(receipt).toMatchObject({ status: "failed", error: "The service is down." })
   })
 })

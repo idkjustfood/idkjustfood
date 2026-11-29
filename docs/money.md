@@ -77,7 +77,7 @@ There are two ways to add one:
   1. stores the photo on its own disk, like a document (it also shows in Documents, see
      [files.md](files.md)),
   2. has the vision model copy the printed text, then the parsing model pick the shop, the date,
-     the total and the items from it (`readReceipt` in `packages/extraction`). The parsing model is
+     the total and the items from it (`readReceipt` in `apps/extractions/src/money`, called through the API's extractions client at `POST /money/receipt`). The parsing model is
      given the categories of the space (the household's, or the person's own) and puts every item in
      **one of them, or none**. It cannot invent a category: an id that is not offered is dropped
      (`cleanReading`),

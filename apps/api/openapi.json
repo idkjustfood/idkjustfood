@@ -12666,6 +12666,16 @@
               }
             }
           },
+          "502": {
+            "description": "The extractions service could not be reached or did not answer as expected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionError"
+                }
+              }
+            }
+          },
           "503": {
             "description": "No AI key is set on this server",
             "content": {
@@ -12741,6 +12751,16 @@
           },
           "404": {
             "description": "Household not found, or you are not a member",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The extractions service could not be reached or did not answer as expected",
             "content": {
               "application/json": {
                 "schema": {
@@ -12832,6 +12852,16 @@
               }
             }
           },
+          "502": {
+            "description": "The extractions service could not be reached or did not answer as expected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionError"
+                }
+              }
+            }
+          },
           "503": {
             "description": "No AI key is set on this server",
             "content": {
@@ -12898,6 +12928,16 @@
           },
           "404": {
             "description": "The job doesn't exist, or it is not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The extractions service could not be reached or did not answer as expected",
             "content": {
               "application/json": {
                 "schema": {

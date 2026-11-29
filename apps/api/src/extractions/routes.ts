@@ -4,22 +4,12 @@ import type { Context } from "hono"
 
 import type { Database } from "@workspace/database"
 import {
-  aiConfigured,
-  checkImage,
-  ExtractionError,
-  inputModules,
-  jobStore,
   maxImageBytes,
   maxTextLength,
-  selectInput,
-  type ExtractionInput,
-  type InputModule,
-  type JobQueue,
-  type JobRow,
-} from "@workspace/extraction"
-import {
   RecipeLanguageSchema,
   RecipeSchema,
+  sniffImageType,
+  type RecipeJob,
   type RecipeLanguage,
 } from "@workspace/schemas"
 
@@ -29,6 +19,7 @@ import { toRecipe } from "../recipes/routes.js"
 import { recipeStore } from "../recipes/store.js"
 import type { LogVariables } from "../logging.js"
 import { requireSession, type AuthVariables } from "../session.js"
+import { ExtractionsFailure, type ExtractionsClient } from "./client.js"
 
 // ---------------------------------------------------------------------------
 // Schemas
@@ -148,6 +139,7 @@ const startLink = createRoute({
       "Unsupported or invalid link, or an address on a private network"
     ),
     404: error("Household not found, or you are not a member"),
+    502: error("The extractions service could not be reached or did not answer as expected"),
     503: error("No AI key is set on this server"),
     ...signedIn,
   },
@@ -169,6 +161,7 @@ const startText = createRoute({
     202: queued,
     400: error("Empty or too long text"),
     404: error("Household not found, or you are not a member"),
+    502: error("The extractions service could not be reached or did not answer as expected"),
     503: error("No AI key is set on this server"),
     ...signedIn,
   },
@@ -190,6 +183,7 @@ const startImage = createRoute({
     202: queued,
     400: error("Not an image, empty, or too large"),
     404: error("Household not found, or you are not a member"),
+    502: error("The extractions service could not be reached or did not answer as expected"),
     503: error("No AI key is set on this server"),
     ...signedIn,
   },
@@ -208,6 +202,7 @@ const getJob = createRoute({
   responses: {
     200: json(z.object({ job: JobSchema }), "The job"),
     404: error("The job doesn't exist, or it is not yours"),
+    502: error("The extractions service could not be reached or did not answer as expected"),
     ...signedIn,
   },
 })
@@ -218,26 +213,23 @@ const getJob = createRoute({
 
 type Env = { Variables: AuthVariables & Partial<LogVariables> }
 
-/** A job that never finished (for example the worker was stopped) is reported as failed. */
+/** A job that never finished (for example the extractions service was stopped) is reported as failed. */
 const staleAfterMs = 30 * 60 * 1000
 
 export type ExtractionDeps = {
-  queue: JobQueue
-  /** Input modules to use instead of the built-in ones. Tests use this. */
-  modules?: InputModule[]
+  /** The extractions service. Reading links, photos and text happens there, not in the API. */
+  client: ExtractionsClient
 }
 
-/** Recipe extraction endpoints. Mounted under /api. */
+/** Recipe extraction endpoints. They check who is asking and pass the work on to the extractions service. Mounted under /api. */
 export function extractionRoutes(
   db: Database,
   auth: Auth,
-  env: Record<string, string | undefined>,
   deps: ExtractionDeps
 ) {
-  const jobs = jobStore(db)
   const recipes = recipeStore(db)
   const households = householdStore(db)
-  const modules = deps.modules ?? inputModules
+  const { client } = deps
 
   const app = new OpenAPIHono<Env>({
     defaultHook: (result, c) => {
@@ -283,60 +275,51 @@ export function extractionRoutes(
     })
   )
 
+  /** Answers a failure of the extractions service with its own status and message. */
   function failure(c: Context<Env>, cause: unknown) {
-    if (cause instanceof ExtractionError) {
-      return c.json(
-        { error: cause.message, code: cause.code },
-        cause.code === "ai_not_configured" ? 503 : 400
-      )
+    if (cause instanceof ExtractionsFailure) {
+      c.get("log")?.warn("extractions service refused", {
+        status: cause.status,
+        code: cause.code,
+      })
+      return c.json({ error: cause.message, code: cause.code }, cause.status)
     }
     throw cause
   }
 
-  /** Validates the input, queues a job and answers 202. */
+  /** Checks the household, then has the service queue the job and answers 202. */
   async function start(
     c: Context<Env>,
-    input: ExtractionInput,
     household: string | undefined,
-    recipeLanguage: RecipeLanguage | undefined
+    queue: (who: {
+      userId: string
+      householdId?: string
+      requestId?: string
+    }) => Promise<RecipeJob>
   ) {
     const user = c.get("user")
-    try {
-      const module = selectInput(input, modules)
-      await module.validate?.(input)
-      if (module.needsAi && !aiConfigured(env)) {
-        throw new ExtractionError(
-          "ai_not_configured",
-          "No AI key is set on this server. Ask the admin to set AI_PROVIDER and AI_API_KEY."
-        )
-      }
-    } catch (cause) {
-      return failure(c, cause)
-    }
     if (household && !(await households.membership(household, user.id))) {
       return c.json({ error: "Household not found" }, 404)
     }
-    const job = await jobs.create(
-      user.id,
-      household ?? null,
-      input,
-      recipeLanguage
-    )
-    await deps.queue.enqueue(job.id, c.get("requestId"))
-    // The request ID in this line is the same one the worker logs for the job.
-    c.get("log")?.info("extraction queued", {
-      jobId: job.id,
-      kind: input.type,
-      language: recipeLanguage,
-    })
+    let job: RecipeJob
+    try {
+      job = await queue({
+        userId: user.id,
+        householdId: household,
+        requestId: c.get("requestId"),
+      })
+    } catch (cause) {
+      return failure(c, cause)
+    }
+    c.get("log")?.info("extraction queued", { jobId: job.id })
     return c.json({ job: await present(job, user.id) }, 202)
   }
 
-  async function present(job: JobRow, userId: string) {
+  async function present(job: RecipeJob, userId: string) {
     let { status, error: message, errorCode } = job
     if (
       (status === "queued" || status === "running") &&
-      Date.now() - job.updatedAt.getTime() > staleAfterMs
+      Date.now() - new Date(job.updatedAt).getTime() > staleAfterMs
     ) {
       status = "failed"
       message = "The job took too long and was stopped. Try again."
@@ -348,7 +331,7 @@ export function extractionRoutes(
         : undefined
     return {
       id: job.id,
-      status: status as "queued" | "running" | "succeeded" | "failed",
+      status,
       error: message,
       errorCode,
       recipe: found ? toRecipe(found.row) : null,
@@ -357,34 +340,48 @@ export function extractionRoutes(
 
   app.openapi(startLink, async (c) => {
     const { url, householdId, language } = c.req.valid("json")
-    return start(
-      c,
-      { type: "link", url: url.trim() },
-      householdId,
-      language
+    return start(c, householdId, (who) =>
+      client.startLink({ url: url.trim(), language, ...who })
     ) as never
   })
 
   app.openapi(startText, async (c) => {
     const { text, householdId, language } = c.req.valid("json")
-    return start(c, { type: "text", text }, householdId, language) as never
+    return start(c, householdId, (who) =>
+      client.startText({ text, language, ...who })
+    ) as never
   })
 
   app.openapi(startImage, async (c) => {
     const { image, householdId, language } = c.req.valid("form")
-    let input: ExtractionInput
-    try {
-      const data = new Uint8Array(await image.arrayBuffer())
-      input = { type: "image", data, mediaType: checkImage(data) }
-    } catch (cause) {
-      return failure(c, cause) as never
+    const data = new Uint8Array(await image.arrayBuffer())
+    // Cheap checks here, so a wrong file never leaves the API. The service checks again.
+    const mediaType = sniffImageType(data)
+    if (data.byteLength === 0 || !mediaType) {
+      return c.json(
+        {
+          error:
+            data.byteLength === 0
+              ? "The image is empty."
+              : "That file is not a supported image. Use a JPEG, PNG, WebP or GIF.",
+          code: "invalid_input",
+        },
+        400
+      ) as never
     }
-    return start(c, input, householdId, language) as never
+    return start(c, householdId, (who) =>
+      client.startImage({ language, ...who }, { data, mediaType })
+    ) as never
   })
 
   app.openapi(getJob, async (c) => {
     const user = c.get("user")
-    const job = await jobs.forUser(c.req.valid("param").jobId, user.id)
+    let job: RecipeJob | undefined
+    try {
+      job = await client.getJob(c.req.valid("param").jobId, user.id)
+    } catch (cause) {
+      return failure(c, cause) as never
+    }
     if (!job) return c.json({ error: "Job not found" }, 404)
     return c.json({ job: await present(job, user.id) }, 200)
   })

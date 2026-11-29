@@ -38,9 +38,27 @@ const samples: Partial<Record<AddMethod, { good: string; bad: string }>> = {
 }
 
 export default function AddInput() {
-  const { method } = useLocalSearchParams<{ method: string }>()
+  // `link` is filled in when a link was shared into the app (see `lib/shared-link.ts`).
+  const params = useLocalSearchParams<{
+    method: string
+    link?: string | string[]
+    text?: string | string[]
+  }>()
+  // A search parameter can be a list when it is repeated: use the first.
+  const first = (value?: string | string[]) =>
+    Array.isArray(value) ? value[0] : value
+  const { method } = params
   if (!isAddMethod(method)) return <Redirect href="/add" />
-  return <AddForm method={method} />
+  const link = first(params.link)
+  const text = first(params.text)
+  return (
+    <AddForm
+      key={`${link}|${text}`}
+      method={method}
+      initialLink={link}
+      initialText={text}
+    />
+  )
 }
 
 function pickedImage(asset: ImagePicker.ImagePickerAsset): PickedImage {
@@ -53,13 +71,21 @@ function pickedImage(asset: ImagePicker.ImagePickerAsset): PickedImage {
   }
 }
 
-function AddForm({ method }: { method: AddMethod }) {
+function AddForm({
+  method,
+  initialLink,
+  initialText,
+}: {
+  method: AddMethod
+  initialLink?: string
+  initialText?: string
+}) {
   const { t } = useTranslation()
   const info = addMethods[method]
   const { demo } = useAppState()
   const start = useStartExtraction()
-  const [link, setLink] = useState("")
-  const [text, setText] = useState("")
+  const [link, setLink] = useState(initialLink ?? "")
+  const [text, setText] = useState(initialText ?? "")
   const [photo, setPhoto] = useState<PickedImage | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
 

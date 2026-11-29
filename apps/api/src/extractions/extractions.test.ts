@@ -1,25 +1,17 @@
-import { eq } from "drizzle-orm"
 import { beforeEach, describe, expect, test } from "bun:test"
 
 // App first: it loads @hono/zod-openapi before the shared schemas are created.
 import { createApp } from "../app.js"
 
 import { schema, type Database } from "@workspace/database"
-import {
-  runExtractionJob,
-  ExtractionError,
-  type JobQueue,
-} from "@workspace/extraction"
-import {
-  fakeAi,
-  fakeMedia,
-  noAi,
-  pancakeJson,
-  tinyPng,
-} from "@workspace/extraction/testing"
-import type { Recipe } from "@workspace/schemas"
+import type { Recipe, RecipeInput } from "@workspace/schemas"
 
 import { client, createTestDb, testEnv } from "../test-helpers.js"
+import { ExtractionsFailure, type ExtractionsClient } from "./client.js"
+import { fakeExtractions, refusing } from "./testing.js"
+
+// The API only checks who is asking and passes the work on to the extractions service.
+// What the service does with a link, a photo or a text is tested in `apps/extractions`.
 
 type Job = {
   id: string
@@ -30,48 +22,35 @@ type Job = {
 }
 
 let db: Database
-let app: ReturnType<typeof createApp>
+let service: ReturnType<typeof fakeExtractions>
 let api: ReturnType<typeof client>
-let queued: string[]
 let olivia: string
 
-const withKey = {
-  ...testEnv,
-  AI_PROVIDER: "openrouter",
-  AI_API_KEY: "test-key",
-}
-
-const queue: JobQueue = {
-  enqueue: async (jobId) => {
-    queued.push(jobId)
-  },
-}
-
-function setUp(env: Record<string, string | undefined> = withKey) {
-  app = createApp(db, env, { queue })
-  api = client(app)
+function setUp(overrides: Partial<ExtractionsClient> = {}) {
+  service = fakeExtractions(overrides)
+  api = client(createApp(db, testEnv, { extractions: service.client }))
 }
 
 beforeEach(async () => {
   db = await createTestDb()
-  queued = []
   setUp()
   olivia = await api.signUp("Olivia")
 })
 
-async function body<T>(res: Response) {
-  return (await res.json()) as T
-}
-
-async function startLink(url: string, cookie = olivia, extra: object = {}) {
-  return api.post("/api/extractions/link", cookie, { url, ...extra })
-}
+const body = async <T>(res: Response) => (await res.json()) as T
+const startLink = (url: string, cookie = olivia, extra: object = {}) =>
+  api.post("/api/extractions/link", cookie, { url, ...extra })
+const startText = (text: string, cookie = olivia, extra: object = {}) =>
+  api.post("/api/extractions/text", cookie, { text, ...extra })
 
 async function job(id: string, cookie = olivia) {
   const res = await api.get(`/api/extractions/${id}`, cookie)
   expect(res.status).toBe(200)
   return (await body<{ job: Job }>(res)).job
 }
+
+// The first bytes of a PNG: enough for the type check.
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0])
 
 async function upload(
   file: Blob | string,
@@ -81,464 +60,253 @@ async function upload(
   const form = new FormData()
   form.set("image", file as Blob, "recipe.png")
   for (const [key, value] of Object.entries(extra)) form.set(key, value)
-  return app.request("/api/extractions/image", {
+  return api.app.request("/api/extractions/image", {
     method: "POST",
     headers: { origin: testEnv.BETTER_AUTH_URL, cookie },
     body: form,
   })
 }
 
+async function userId() {
+  const [row] = await db.select().from(schema.user)
+  return row!.id
+}
+
 const reel = "https://www.instagram.com/reel/Cabc123/"
 
 describe("starting a job", () => {
   test("needs a signed-in user", async () => {
-    expect(
-      (await api.post("/api/extractions/link", undefined, { url: reel })).status
-    ).toBe(401)
+    expect((await startLink(reel, "")).status).toBe(401)
     expect((await api.get("/api/extractions/abc")).status).toBe(401)
-    expect((await upload(new Blob([tinyPng]), "")).status).toBe(401)
+    expect((await upload(new Blob([png]), "")).status).toBe(401)
+    expect(service.calls.link).toEqual([])
   })
 
-  test("a video link is queued", async () => {
-    const res = await startLink(reel)
+  test("a link is passed on to the service for the signed-in person", async () => {
+    const res = await startLink(`  ${reel}  `, olivia, { language: "de" })
     expect(res.status).toBe(202)
     const { job: started } = await body<{ job: Job }>(res)
-    expect(started).toMatchObject({
-      status: "queued",
-      error: null,
-      recipe: null,
-    })
-    expect(queued).toEqual([started.id])
+    expect(started).toMatchObject({ status: "queued", error: null, recipe: null })
+    expect(service.calls.link).toEqual([
+      {
+        url: reel,
+        userId: await userId(),
+        householdId: undefined,
+        language: "de",
+        // The request ID of this call, so the logs of the API and the service are linked.
+        requestId: res.headers.get("x-request-id")!,
+      },
+    ])
   })
 
-  test("pasted text is queued", async () => {
-    const res = await api.post("/api/extractions/text", olivia, {
-      text: "Pancakes: flour, milk",
-    })
+  test("pasted text is passed on", async () => {
+    const res = await startText("Pancakes: flour, milk", olivia, { language: "it" })
     expect(res.status).toBe(202)
-    expect(queued).toHaveLength(1)
+    expect(service.calls.text).toMatchObject([
+      { text: "Pancakes: flour, milk", userId: await userId(), language: "it" },
+    ])
   })
 
-  test("a photo is queued", async () => {
-    const res = await upload(new Blob([tinyPng], { type: "image/png" }))
+  test("a photo is passed on with its real type", async () => {
+    const res = await upload(new Blob([png], { type: "application/octet-stream" }), olivia, {
+      language: "es",
+    })
     expect(res.status).toBe(202)
-    expect(queued).toHaveLength(1)
+    expect(service.calls.image).toHaveLength(1)
+    const [call] = service.calls.image
+    expect(call!.fields).toMatchObject({ userId: await userId(), language: "es" })
+    expect(call!.image.mediaType).toBe("image/png")
+    expect([...call!.image.data]).toEqual([...png])
+  })
+
+  test("the recipe can be for a household the person is in", async () => {
+    const created = await api.post("/api/households", olivia, { name: "Home" })
+    const { household } = await body<{ household: { id: string } }>(created)
+    expect(
+      (await startText("Pancakes", olivia, { householdId: household.id })).status
+    ).toBe(202)
+    expect(service.calls.text[0]!.householdId).toBe(household.id)
   })
 })
 
-describe("clear errors instead of crashes", () => {
-  const refused = async (res: Response, status: number, code: string) => {
-    expect(res.status).toBe(status)
-    const data = await body<{ error: string; code?: string }>(res)
-    expect(data.code).toBe(code)
-    expect(data.error.length).toBeGreaterThan(10)
-    expect(queued).toEqual([])
-  }
-
-  test("an unsupported link", async () => {
-    await refused(
-      await startLink("ftp://example.com/recipe"),
-      400,
-      "unsupported_link"
-    )
-    await refused(await startLink("not a link"), 400, "unsupported_link")
-  })
-
-  test("a platform link that is not a video", async () => {
-    await refused(
-      await startLink("https://www.instagram.com/some_chef/"),
-      400,
-      "unsupported_link"
-    )
-  })
-
-  test("a website link to a local or private network address", async () => {
-    for (const url of [
-      "http://localhost:3001/health",
-      "http://127.0.0.1:5432/",
-      "http://10.0.0.5/",
-      "http://169.254.169.254/latest/meta-data/",
-      "http://[::1]/",
-    ]) {
-      await refused(await startLink(url), 400, "private_address")
-    }
-  })
-
-  test("empty or oversized text", async () => {
+describe("what the API refuses itself", () => {
+  test("a household the person is not in", async () => {
+    expect((await startLink(reel, olivia, { householdId: "nope" })).status).toBe(404)
+    const oscar = await api.signUp("Oscar")
+    const created = await api.post("/api/households", olivia, { name: "Home" })
+    const { household } = await body<{ household: { id: string } }>(created)
     expect(
-      (await api.post("/api/extractions/text", olivia, { text: "" })).status
-    ).toBe(400)
-    expect(
-      (
-        await api.post("/api/extractions/text", olivia, {
-          text: "x".repeat(20_001),
-        })
-      ).status
-    ).toBe(400)
-    expect(queued).toEqual([])
+      (await startText("Pancakes", oscar, { householdId: household.id })).status
+    ).toBe(404)
+    expect(service.calls.link).toEqual([])
+    expect(service.calls.text).toEqual([])
   })
 
-  test("a file that is not an image", async () => {
-    await refused(
-      await upload(new Blob(["just some words"], { type: "image/png" })),
-      400,
-      "invalid_input"
-    )
+  test("empty or oversized text, and an unknown language", async () => {
+    expect((await startText("")).status).toBe(400)
+    expect((await startText("x".repeat(20_001))).status).toBe(400)
+    expect((await startLink(reel, olivia, { language: "xx" })).status).toBe(400)
+    expect(service.calls.link).toEqual([])
+    expect(service.calls.text).toEqual([])
   })
 
-  test("an image that is too large", async () => {
+  test("a file that is not an image, or is empty, or is too large", async () => {
+    const notImage = await upload(new Blob(["just some words"], { type: "image/png" }))
+    expect(notImage.status).toBe(400)
+    expect((await body<{ code: string }>(notImage)).code).toBe("invalid_input")
+    expect((await upload(new Blob([], { type: "image/png" }))).status).toBe(400)
     const big = new Uint8Array(11 * 1024 * 1024)
-    big.set(tinyPng)
-    const res = await upload(new Blob([big], { type: "image/png" }))
-    expect(res.status).toBe(400)
-    expect(queued).toEqual([])
+    big.set(png)
+    expect((await upload(new Blob([big], { type: "image/png" }))).status).toBe(400)
+    expect(service.calls.image).toEqual([])
   })
 
   test("a missing image field", async () => {
-    const res = await app.request("/api/extractions/image", {
+    const res = await api.app.request("/api/extractions/image", {
       method: "POST",
       headers: { origin: testEnv.BETTER_AUTH_URL, cookie: olivia },
       body: new FormData(),
     })
     expect(res.status).toBe(400)
   })
+})
 
-  test("a household the user is not in", async () => {
-    const res = await startLink(reel, olivia, { householdId: "nope" })
-    expect(res.status).toBe(404)
-    expect(queued).toEqual([])
+describe("what the service says is passed on", () => {
+  const refused = async (res: Response, status: number, code: string) => {
+    expect(res.status).toBe(status)
+    const data = await body<{ error: string; code?: string }>(res)
+    expect(data.code).toBe(code)
+    expect(data.error.length).toBeGreaterThan(10)
+  }
+
+  test("an unsupported link is a 400 with its code", async () => {
+    setUp({
+      startLink: refusing(400, "That link is not supported.", "unsupported_link"),
+    })
+    await refused(await startLink("ftp://example.com/recipe"), 400, "unsupported_link")
+  })
+
+  test("no AI key on the server is a 503 for links, text and photos", async () => {
+    const noKey = refusing(503, "No AI key is set. Set AI_API_KEY.", "ai_not_configured")
+    setUp({ startLink: noKey, startText: noKey, startImage: noKey })
+    await refused(await startLink(reel), 503, "ai_not_configured")
+    await refused(await startText("Pancakes"), 503, "ai_not_configured")
+    await refused(await upload(new Blob([png], { type: "image/png" })), 503, "ai_not_configured")
+  })
+
+  test("a service that cannot be reached is a 502, not a crash", async () => {
+    const down = refusing(502, "The extractions service did not answer.", "service_unavailable")
+    setUp({ startLink: down, getJob: down })
+    await refused(await startLink(reel), 502, "service_unavailable")
+    await refused(await api.get("/api/extractions/abc", olivia), 502, "service_unavailable")
   })
 })
 
-describe("no AI key", () => {
-  beforeEach(async () => {
-    db = await createTestDb()
-    queued = []
-    setUp({ ...testEnv })
-    olivia = await api.signUp("Olivia")
-  })
-
-  test("videos, photos and text say so clearly", async () => {
-    for (const res of [
-      await startLink(reel),
-      await api.post("/api/extractions/text", olivia, { text: "Pancakes" }),
-      await upload(new Blob([tinyPng], { type: "image/png" })),
-    ]) {
-      expect(res.status).toBe(503)
-      const data = await body<{ error: string; code: string }>(res)
-      expect(data.code).toBe("ai_not_configured")
-      expect(data.error).toContain("AI_API_KEY")
-    }
-    expect(queued).toEqual([])
-  })
-
-  test("a website link is still accepted, and a page with recipe data works without AI", async () => {
-    const res = await startLink("http://93.184.216.34/pasta")
-    expect(res.status).toBe(202)
-    const { job: started } = await body<{ job: Job }>(res)
-
-    const page = `<script type="application/ld+json">${JSON.stringify({
-      "@type": "Recipe",
-      name: "Pasta",
-      recipeIngredient: ["400 g spaghetti", "salt"],
-      recipeInstructions: [{ "@type": "HowToStep", text: "Boil." }],
-    })}</script>`
-    await runExtractionJob(db, started.id, {
-      ai: noAi,
-      fetchPage: async (url) => ({ url, html: page }),
-    })
-
-    const done = await job(started.id)
-    expect(done.status).toBe("succeeded")
-    expect(done.recipe).toMatchObject({
-      title: "Pasta",
-      source: { kind: "website", url: "http://93.184.216.34/pasta" },
-    })
-    expect(done.recipe!.ingredients[1]).toMatchObject({
-      name: "salt",
-      quantity: null,
-    })
-  })
-
-  test("a website without recipe data fails the job with the same message", async () => {
-    const { job: started } = await body<{ job: Job }>(
-      await startLink("http://93.184.216.34/page")
-    )
-    const { createAi } = await import("@workspace/extraction")
-    await runExtractionJob(db, started.id, {
-      ai: createAi({}),
-      fetchPage: async (url) => ({ url, html: "<p>Mix flour and water.</p>" }),
-    })
-    const done = await job(started.id)
-    expect(done).toMatchObject({
-      status: "failed",
-      errorCode: "ai_not_configured",
-    })
-    expect(done.error).toContain("AI_API_KEY")
-  })
-})
-
-describe("running a job and reading the result", () => {
-  test("a video becomes a saved recipe", async () => {
-    const { job: started } = await body<{ job: Job }>(await startLink(reel))
-    await runExtractionJob(db, started.id, { ai: fakeAi(), media: fakeMedia() })
-
-    const done = await job(started.id)
-    expect(done.status).toBe("succeeded")
-    expect(done.recipe).toMatchObject({
+describe("reading a job", () => {
+  async function recipeOf(cookie = olivia) {
+    const input: RecipeInput = {
       title: "Pancakes",
+      description: "",
       servings: 4,
-      source: { kind: "video", label: "Instagram reel · @chef", url: reel },
-    })
-    expect(
-      done.recipe!.ingredients.find((i) => i.name === "salt")!.quantity
-    ).toBeNull()
-
-    // It is in the user's saved recipes, and only theirs.
-    const list = await body<{ recipes: Recipe[] }>(
-      await api.get("/api/recipes", olivia)
-    )
-    expect(list.recipes.map((r) => r.id)).toEqual([done.recipe!.id])
-    const other = await api.signUp("Oscar")
-    expect(
-      (await body<{ recipes: Recipe[] }>(await api.get("/api/recipes", other)))
-        .recipes
-    ).toEqual([])
-  })
-
-  test("the language of the request is kept on the job and used by the worker", async () => {
-    for (const language of ["en", "de", "es", "fr", "it"] as const) {
-      const { job: started } = await body<{ job: Job }>(
-        await startLink(reel, olivia, { language })
-      )
-      const [row] = await db
-        .select()
-        .from(schema.extractionJob)
-        .where(eq(schema.extractionJob.id, started.id))
-      expect(row!.language).toBe(language)
-
-      const ai = fakeAi()
-      await runExtractionJob(db, started.id, { ai, media: fakeMedia() })
-      expect(ai.calls.languages).toEqual([language])
-      expect((await job(started.id)).status).toBe("succeeded")
+      prepMinutes: null,
+      cookMinutes: null,
+      tags: [],
+      ingredients: [{ name: "flour", quantity: 200, unit: "g", note: null }],
+      steps: [{ text: "Mix." }],
+      nutrition: { calories: null, protein: null, carbs: null, fat: null },
     }
-  })
+    const res = await api.post("/api/recipes", cookie, input)
+    return (await body<{ recipe: Recipe }>(res)).recipe
+  }
 
-  test("text and photos take the language too", async () => {
-    const text = await body<{ job: Job }>(
-      await api.post("/api/extractions/text", olivia, {
-        text: "Pancakes: 200 g flour",
-        language: "it",
-      })
-    )
-    const photo = await body<{ job: Job }>(
-      await upload(new Blob([tinyPng], { type: "image/png" }), olivia, {
-        language: "es",
-      })
-    )
-    const ai = fakeAi()
-    await runExtractionJob(db, text.job.id, { ai })
-    await runExtractionJob(db, photo.job.id, { ai })
-    expect(ai.calls.languages).toEqual(["it", "es"])
-  })
-
-  test("without a language the source language is kept", async () => {
+  test("a job that is still running is reported as it is", async () => {
     const { job: started } = await body<{ job: Job }>(await startLink(reel))
-    const ai = fakeAi()
-    await runExtractionJob(db, started.id, { ai, media: fakeMedia() })
-    expect(ai.calls.languages).toEqual([undefined])
+    service.set(started.id, { status: "running" })
+    expect(await job(started.id)).toMatchObject({ status: "running", recipe: null })
   })
 
-  test("an unknown language is refused", async () => {
-    const res = await startLink(reel, olivia, { language: "xx" })
-    expect(res.status).toBe(400)
-    expect(queued).toEqual([])
-  })
-
-  test("a photo becomes a recipe and the upload is not kept", async () => {
-    const { job: started } = await body<{ job: Job }>(
-      await upload(new Blob([tinyPng], { type: "image/png" }))
-    )
-    const [before] = await db
-      .select()
-      .from(schema.extractionJob)
-      .where(eq(schema.extractionJob.id, started.id))
-    expect(before!.image).toBeTruthy()
-
-    const ai = fakeAi()
-    await runExtractionJob(db, started.id, { ai })
-    expect(ai.calls.readImages[0]![0]!.mediaType).toBe("image/png")
-
-    const [after] = await db
-      .select()
-      .from(schema.extractionJob)
-      .where(eq(schema.extractionJob.id, started.id))
-    expect(after!.status).toBe("succeeded")
-    expect(after!.image).toBeNull()
-    expect((await job(started.id)).recipe!.source.kind).toBe("photo")
-  })
-
-  test("pasted text becomes a recipe and the text is not kept", async () => {
-    const { job: started } = await body<{ job: Job }>(
-      await api.post("/api/extractions/text", olivia, {
-        text: "Pancakes: 200 g flour",
-      })
-    )
-    await runExtractionJob(db, started.id, { ai: fakeAi() })
-    const [row] = await db
-      .select()
-      .from(schema.extractionJob)
-      .where(eq(schema.extractionJob.id, started.id))
-    expect(row!.text).toBeNull()
-    expect((await job(started.id)).recipe!.source.kind).toBe("text")
-  })
-
-  test("the recipe can be shared with a household", async () => {
-    const created = await api.post("/api/households", olivia, { name: "Home" })
-    const { household } = await body<{ household: { id: string } }>(created)
-
-    const { job: started } = await body<{ job: Job }>(
-      await api.post("/api/extractions/text", olivia, {
-        text: "Pancakes",
-        householdId: household.id,
-      })
-    )
-    await runExtractionJob(db, started.id, { ai: fakeAi() })
-
-    expect((await job(started.id)).recipe!.householdId).toBe(household.id)
-    const list = await body<{ recipes: Recipe[] }>(
-      await api.get(`/api/recipes?householdId=${household.id}`, olivia)
-    )
-    expect(list.recipes).toHaveLength(1)
-  })
-
-  test("a failure is saved on the job with a readable message", async () => {
+  test("a finished job carries the saved recipe", async () => {
     const { job: started } = await body<{ job: Job }>(await startLink(reel))
-    await runExtractionJob(db, started.id, {
-      ai: fakeAi({
-        parseRecipe: async () => ({ ...pancakeJson, servings: "many" }),
-      }),
-      media: fakeMedia(),
-    })
+    const recipe = await recipeOf()
+    service.set(started.id, { status: "succeeded", recipeId: recipe.id })
     const done = await job(started.id)
-    expect(done).toMatchObject({
+    expect(done.status).toBe("succeeded")
+    expect(done.recipe).toMatchObject({ id: recipe.id, title: "Pancakes" })
+  })
+
+  test("a failed job carries the message and the code", async () => {
+    const { job: started } = await body<{ job: Job }>(await startLink(reel))
+    service.set(started.id, {
       status: "failed",
-      errorCode: "invalid_recipe",
-      recipe: null,
-    })
-    expect(done.error).toContain("servings")
-    const list = await body<{ recipes: Recipe[] }>(
-      await api.get("/api/recipes", olivia)
-    )
-    expect(list.recipes).toEqual([])
-  })
-
-  test("an unexpected crash is reported without details", async () => {
-    const { job: started } = await body<{ job: Job }>(await startLink(reel))
-    const log = console.error
-    console.error = () => {}
-    try {
-      await runExtractionJob(db, started.id, {
-        ai: fakeAi({
-          parseRecipe: async () => {
-            throw new Error("secret internal detail with key sk-123")
-          },
-        }),
-        media: fakeMedia(),
-      })
-    } finally {
-      console.error = log
-    }
-    const done = await job(started.id)
-    expect(done.status).toBe("failed")
-    expect(done.error).not.toContain("sk-123")
-  })
-
-  test("a private video fails the job with a clear message", async () => {
-    const { job: started } = await body<{ job: Job }>(await startLink(reel))
-    await runExtractionJob(db, started.id, {
-      ai: fakeAi(),
-      media: {
-        ...fakeMedia(),
-        download: async () => {
-          throw new ExtractionError(
-            "video_unavailable",
-            "That video is private or needs a login."
-          )
-        },
-      },
+      error: "That video is private or needs a login.",
+      errorCode: "video_unavailable",
     })
     expect(await job(started.id)).toMatchObject({
       status: "failed",
       errorCode: "video_unavailable",
       error: "That video is private or needs a login.",
+      recipe: null,
     })
   })
 
-  test("running the same job twice saves one recipe", async () => {
-    const { job: started } = await body<{ job: Job }>(
-      await api.post("/api/extractions/text", olivia, { text: "Pancakes" })
-    )
-    await Promise.all([
-      runExtractionJob(db, started.id, { ai: fakeAi() }),
-      runExtractionJob(db, started.id, { ai: fakeAi() }),
-    ])
-    const list = await body<{ recipes: Recipe[] }>(
-      await api.get("/api/recipes", olivia)
-    )
-    expect(list.recipes).toHaveLength(1)
-  })
-})
-
-describe("reading a job", () => {
-  test("only its owner can see it", async () => {
+  test("only the owner can see a job", async () => {
     const { job: started } = await body<{ job: Job }>(await startLink(reel))
     const oscar = await api.signUp("Oscar")
-    expect(
-      (await api.get(`/api/extractions/${started.id}`, oscar)).status
-    ).toBe(404)
-    expect(
-      (await api.get("/api/extractions/does-not-exist", olivia)).status
-    ).toBe(404)
+    expect((await api.get(`/api/extractions/${started.id}`, oscar)).status).toBe(404)
+    expect((await api.get("/api/extractions/does-not-exist", olivia)).status).toBe(404)
+  })
+
+  test("a recipe of someone else is never shown through a job", async () => {
+    const oscar = await api.signUp("Oscar")
+    const theirs = await recipeOf(oscar)
+    const { job: started } = await body<{ job: Job }>(await startLink(reel))
+    service.set(started.id, { status: "succeeded", recipeId: theirs.id })
+    expect((await job(started.id)).recipe).toBeNull()
+  })
+
+  test("polling while the service restarts answers 502, and works again when it is back", async () => {
+    const { job: started } = await body<{ job: Job }>(await startLink(reel))
+    let down = true
+    const real = service.client.getJob
+    service.client.getJob = async (jobId, who) => {
+      if (down) {
+        throw new ExtractionsFailure(502, "The service is restarting.", "service_unavailable")
+      }
+      return real(jobId, who)
+    }
+    const res = await api.get(`/api/extractions/${started.id}`, olivia)
+    expect(res.status).toBe(502)
+    expect((await body<{ code: string }>(res)).code).toBe("service_unavailable")
+    // The app keeps polling. Once the service is back, the same job is read as normal,
+    // and a job that never finished is then reported as failed.
+    down = false
+    service.set(started.id, {
+      status: "running",
+      updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    })
+    expect(await job(started.id)).toMatchObject({ status: "failed" })
   })
 
   test("a job that never finished is reported as failed", async () => {
     const { job: started } = await body<{ job: Job }>(await startLink(reel))
-    await db
-      .update(schema.extractionJob)
-      .set({
-        status: "running",
-        updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
-      })
-      .where(eq(schema.extractionJob.id, started.id))
-    expect(await job(started.id)).toMatchObject({ status: "failed" })
+    service.set(started.id, {
+      status: "running",
+      updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    })
+    expect(await job(started.id)).toMatchObject({ status: "failed", errorCode: "ai_failed" })
   })
 })
 
-test("another input module can be plugged in without touching the routes", async () => {
-  const custom = createApp(db, withKey, {
-    queue,
-    modules: [
-      {
-        id: "demo",
-        needsAi: false,
-        canHandle: (input) =>
-          input.type === "link" && input.url.startsWith("demo:"),
-        gather: async () => ({
-          source: { kind: "import", label: null, url: null },
-          texts: [],
-          images: [],
-        }),
-      },
-    ],
+test("the API does not touch the extraction tables", async () => {
+  await startLink(reel)
+  expect(await db.select().from(schema.extractionJob)).toEqual([])
+})
+
+test("a refusal with a status the app does not know becomes a 502", async () => {
+  setUp({
+    startLink: async () => {
+      throw new ExtractionsFailure(502, "The extractions service did not answer.", "service_unavailable")
+    },
   })
-  const demo = client(custom)
-  const cookie = await demo.signUp("Dana")
-  expect(
-    (await demo.post("/api/extractions/link", cookie, { url: "demo:1" })).status
-  ).toBe(202)
-  // The built-in Instagram module is not in this list, so the link is unknown here.
-  expect(
-    (await demo.post("/api/extractions/link", cookie, { url: reel })).status
-  ).toBe(400)
+  expect((await startLink(reel)).status).toBe(502)
 })

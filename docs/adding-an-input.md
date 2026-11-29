@@ -1,7 +1,7 @@
 # Adding an input or a platform
 
 Every way to add a recipe (Instagram, TikTok, a website, a photo, pasted text) is one **input
-module** in `packages/extraction/src/inputs/`. The pipeline never knows which modules exist, so
+module** in `apps/extractions/src/recipe/inputs/`. The pipeline never knows which modules exist, so
 adding one means writing a file and registering it. Nothing else changes.
 
 ## How a recipe is made
@@ -32,7 +32,7 @@ example from a schema.org `HowToSection`. Leave it out when the source has no pa
 
 Every recipe is written in the language the person picked in the app (`en`, `de`, `es`, `fr`
 or `it`; see `packages/schemas/src/language.ts`). The app sends it as `language` with the request,
-the API saves it on the job, and the worker passes it to the pipeline (`PipelineOptions.language`).
+the API passes it to the extractions service, which saves it on the job and passes it to the pipeline (`PipelineOptions.language`).
 Without it, the recipe stays in the language of the source.
 
 A new module does not handle this: whatever it collects goes through the parsing step, and the AI
@@ -94,7 +94,7 @@ export const myInput: InputModule = {
 ```
 
 If it needs a new kind of input (not a link, an image or text), add it to `ExtractionInput` in
-`inputs/types.ts`, and a route in `apps/api/src/extractions/routes.ts`.
+`inputs/types.ts`, a route in `apps/extractions/src/recipe/routes.ts`, a call in `apps/api/src/extractions/client.ts` and a route in `apps/api/src/extractions/routes.ts`.
 
 ## Register it
 
@@ -114,4 +114,4 @@ export const inputModules: InputModule[] = [instagram, tiktok, youtube, myInput,
 - **Throw `ExtractionError`** with a plain message for anything a person can fix (private video,
   unsupported link). Other errors are logged and shown as a generic failure.
 - Add tests next to the module. `inputs/inputs.test.ts` shows how to test a new module with the
-  pipeline and a fake AI (`@workspace/extraction/testing`).
+  pipeline and a fake AI (`apps/extractions/src/shared/testing.ts`).

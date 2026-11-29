@@ -1,0 +1,34 @@
+{
+  "name": "extractions",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "build": "bun build src/index.ts --target bun --outdir dist",
+    "start": "bun dist/index.js",
+    "lint": "eslint",
+    "test": "bun test",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^2",
+    "@hono/zod-openapi": "^1.6.3",
+    "@workspace/database": "workspace:*",
+    "@workspace/logger": "workspace:*",
+    "@workspace/schemas": "workspace:*",
+    "ai": "^5",
+    "drizzle-orm": "^0.44.0",
+    "hono": "^4",
+    "pg-boss": "^10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "eslint": "^10",
+    "typescript": "^5"
+  }
+}
