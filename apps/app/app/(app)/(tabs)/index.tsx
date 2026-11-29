@@ -13,6 +13,7 @@ import { PayBillSheet } from "@/components/pay-bill-sheet"
 import { SpaceSwitcher } from "@/components/space-switcher"
 import { EmptyState, ErrorState, LoadingState } from "@/components/states"
 import { CalendarSwatch } from "@/components/calendar-swatch"
+import { MotivationCard } from "@/components/motivation-card"
 import { CheckboxBox } from "@/components/ui/checkbox"
 import { useChoreActions, useToday } from "@/lib/chores"
 import { useHouseholds } from "@/lib/households"
@@ -46,6 +47,7 @@ export default function Today() {
       toolbar={!wide ? <SpaceSwitcher /> : undefined}
       narrow
     >
+      <MotivationCard />
       {loading && <LoadingState label={t("today.loading")} rows={2} />}
       {!loading && error && (
         <ErrorState

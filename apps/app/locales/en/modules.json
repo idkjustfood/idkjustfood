@@ -81,6 +81,10 @@
     "highlight_one": "{{count}} task due",
     "highlight_other": "{{count}} tasks due"
   },
+  "motivation": {
+    "name": "Motivation",
+    "description": "Points, a streak and badges for getting things done, plus household challenges."
+  },
   "chores": {
     "name": "Chores",
     "description": "Chores that come back after a number of days.",

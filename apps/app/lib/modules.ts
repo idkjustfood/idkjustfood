@@ -36,6 +36,11 @@ export type AppModule = {
    * it the card shows the module's description.
    */
   highlight?: boolean
+  /**
+   * Only exists for people who switched a feature on (Motivation). Until then the module is
+   * treated as switched off: no navigation, Today, "+" or modules switch, see `AppState`.
+   */
+  optIn?: boolean
 }
 
 const placeholder = (id: string) => `/m/${id}`
@@ -49,6 +54,13 @@ export const modules: readonly AppModule[] = [
     built: true,
     quickAction: { route: "/calendar" },
     highlight: true,
+  },
+  {
+    id: "motivation",
+    area: "life",
+    route: "/motivation",
+    built: true,
+    optIn: true,
   },
   {
     id: "notes",
@@ -216,6 +228,9 @@ export const modules: readonly AppModule[] = [
 
 export const moduleIds = modules.map((m) => m.id)
 
+/** Modules that only exist for people who opted in (see `AppModule.optIn`). */
+export const optInModuleIds = modules.filter((m) => m.optIn).map((m) => m.id)
+
 export function getModule(id: string): AppModule | undefined {
   return modules.find((m) => m.id === id)
 }
@@ -298,6 +313,7 @@ export function areaOfRoute(
     case "calendar":
     case "notes":
     case "wishlists":
+    case "motivation":
     case "tasks":
     case "contacts":
       return "life"

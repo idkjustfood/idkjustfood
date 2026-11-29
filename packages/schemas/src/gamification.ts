@@ -39,13 +39,12 @@ export const gameActions = [
   "bill",
   "shopping",
   "cooked",
-  "plan",
 ] as const
 export const GameActionSchema = z.enum(gameActions)
 export type GameAction = z.infer<typeof GameActionSchema>
 
 /** Actions that only the app can know about (no server route finishes them). */
-export const reportedActions = ["shopping", "cooked", "plan"] as const
+export const reportedActions = ["shopping", "cooked"] as const
 export const ReportedActionSchema = z.enum(reportedActions)
 export type ReportedAction = z.infer<typeof ReportedActionSchema>
 
@@ -54,7 +53,6 @@ export const fixedPoints: Record<"bill" | ReportedAction, number> = {
   bill: 20,
   shopping: 10,
   cooked: 20,
-  plan: 20,
 }
 
 // ---------------------------------------------------------------------------

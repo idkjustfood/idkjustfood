@@ -81,6 +81,10 @@
     "highlight_one": "{{count}} tâche à faire",
     "highlight_other": "{{count}} tâches à faire"
   },
+  "motivation": {
+    "name": "Motivation",
+    "description": "Des points, une série et des badges pour avancer, et des défis pour le foyer."
+  },
   "chores": {
     "name": "Corvées",
     "description": "Des tâches ménagères qui reviennent après quelques jours.",

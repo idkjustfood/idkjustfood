@@ -20,6 +20,7 @@ import {
   ShoppingCart,
   Sparkles,
   Sprout,
+  Trophy,
   SquareCheck,
   StickyNote,
   Users,
@@ -35,6 +36,7 @@ import type { Area } from "@/lib/modules"
 export const moduleIcons: Record<string, LucideIcon> = {
   calendar: CalendarDays,
   tasks: SquareCheck,
+  motivation: Trophy,
   chores: Broom,
   planner: CalendarDays,
   maintenance: Hammer,

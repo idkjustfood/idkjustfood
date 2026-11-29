@@ -1626,8 +1626,7 @@
             "type": "string",
             "enum": [
               "shopping",
-              "cooked",
-              "plan"
+              "cooked"
             ]
           },
           "key": {

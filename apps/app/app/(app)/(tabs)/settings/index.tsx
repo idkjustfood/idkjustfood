@@ -16,6 +16,7 @@ import {
   LogOut,
   Server,
   Sparkles,
+  Trophy,
   Upload,
   User,
 } from "lucide-react-native"
@@ -33,6 +34,7 @@ import { Sheet } from "@/components/ui/sheet"
 import { useAppState } from "@/lib/app-state"
 import { API_URL, authClient } from "@/lib/auth-client"
 import { isCloud } from "@/lib/edition"
+import { useMotivation } from "@/lib/gamification"
 import { useHouseholds } from "@/lib/households"
 import i18n, { supportedLanguages } from "@/lib/i18n"
 import { aiProviders } from "@/lib/mock-data"
@@ -52,6 +54,7 @@ export default function Settings() {
   const [open, setOpen] = useState<Open>(null)
   const close = () => setOpen(null)
   const { households, isPending: householdPending } = useHouseholds()
+  const motivation = useMotivation()
 
   const name = state.demo
     ? t("settings:account.demoName")
@@ -112,6 +115,18 @@ export default function Settings() {
           detail={t("modules:settings.rowDetail")}
           onPress={() => router.push("/settings/modules")}
         />
+        {!state.demo && (
+          <ListRow
+            icon={Trophy}
+            title={t("motivation:settings.row")}
+            detail={
+              motivation.on
+                ? t("motivation:settings.on")
+                : t("motivation:settings.off")
+            }
+            onPress={() => router.push("/settings/motivation")}
+          />
+        )}
         <View className="gap-2 px-4 py-3">
           <Text className="text-base text-foreground">
             {t("settings:preferences.theme")}

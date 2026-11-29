@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { Pressable, Text, View } from "react-native"
 
 import {
+  DEFAULT_TASK_POINTS,
   MAX_CHORE_INTERVAL_DAYS,
   splitChores,
   type Chore,
@@ -12,6 +13,7 @@ import {
 } from "@workspace/schemas"
 
 import { OfflineBanner } from "@/components/offline-banner"
+import { PointsPicker } from "@/components/points-picker"
 import { Screen } from "@/components/screen"
 import { SpaceSwitcher } from "@/components/space-switcher"
 import { EmptyState, ErrorState, LoadingState } from "@/components/states"
@@ -23,6 +25,7 @@ import { Sheet } from "@/components/ui/sheet"
 import { Stepper } from "@/components/ui/stepper"
 import { choreComesBack } from "@/lib/chore-view"
 import { useChoreActions, useChoreState, useToday } from "@/lib/chores"
+import { useMotivation } from "@/lib/gamification"
 import { useHousehold } from "@/lib/households"
 import { useIsWide } from "@/lib/layout"
 import { ofKind } from "@/lib/task-kinds"
@@ -133,11 +136,11 @@ export function TaskScreen({ kind }: { kind: ChoreKind }) {
         onClose={() => setForm(null)}
         householdName={household?.name}
         disabled={!ready}
-        onSave={(name, intervalDays) => {
+        onSave={(name, intervalDays, points) => {
           if (form && form !== "new") {
-            actions.edit(form.id, { name, intervalDays })
+            actions.edit(form.id, { name, intervalDays, points })
           } else {
-            actions.add(name, intervalDays, household?.id ?? null, kind)
+            actions.add(name, intervalDays, household?.id ?? null, kind, points)
           }
           setForm(null)
         }}
@@ -182,6 +185,7 @@ function ChoreRow({
   onEdit: () => void
 }) {
   const { t } = useTranslation("chores")
+  const { on: motivation } = useMotivation()
   const comesBack = done ? choreComesBack(chore, today) : null
   return (
     <View className="min-h-16 flex-row items-center rounded-lg border border-border bg-card">
@@ -212,6 +216,7 @@ function ChoreRow({
                 ? t("comesBack.tomorrow")
                 : t("comesBack.inDays", { count: comesBack.count })
               : t("every", { count: chore.intervalDays })}
+            {motivation ? ` · ${t("motivation:points.value", { count: chore.points })}` : ""}
           </Text>
         </View>
       </Pressable>
@@ -241,7 +246,8 @@ function ChoreForm({
   chore: Chore | null
   open: boolean
   onClose: () => void
-  onSave: (name: string, intervalDays: number) => void
+  /** `points` is only given while Motivation is on, so nothing changes for people who don't use it. */
+  onSave: (name: string, intervalDays: number, points?: number) => void
   onDelete: () => void
   householdName?: string
   disabled: boolean
@@ -249,9 +255,13 @@ function ChoreForm({
   const { t } = useTranslation("chores")
   const [name, setName] = useState(chore?.name ?? "")
   const [days, setDays] = useState(chore?.intervalDays ?? 7)
+  const { on: motivation } = useMotivation()
+  const [points, setPoints] = useState(chore?.points ?? DEFAULT_TASK_POINTS)
   const trimmed = name.trim()
   const save = () => {
-    if (trimmed && !disabled) onSave(trimmed, days)
+    if (trimmed && !disabled) {
+      onSave(trimmed, days, motivation ? points : undefined)
+    }
   }
 
   return (
@@ -291,6 +301,7 @@ function ChoreForm({
         </View>
         <Text className="text-sm text-muted-foreground">{t("form.hint")}</Text>
       </View>
+      {motivation && <PointsPicker value={points} onChange={setPoints} />}
       {!chore && (
         <Text className="text-sm text-muted-foreground">
           {householdName

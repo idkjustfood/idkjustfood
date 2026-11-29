@@ -118,6 +118,9 @@ TypeScript everywhere, in one monorepo.
   `docs/calendar.md`.
 - To-do tasks work end to end (Life → Tasks): personal or shared with a household, optional due
   day and assignee, offline on the phone, due ones show on Today. See `docs/tasks.md`.
+- Motivation (optional gamification) works end to end: points per task and chore, a daily streak,
+  levels, badges and shared household challenges. It is off by default, per person and per household.
+  See `docs/gamification.md`.
 - Household chores work end to end: tasks that come back after a number of days, personal or
   shared with a household, offline on the phone. See `docs/household-tasks.md`.
 - Money works end to end: Expenses (with who owes whom in a household), Budget, Bills (due ones show

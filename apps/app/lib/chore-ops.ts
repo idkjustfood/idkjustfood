@@ -1,4 +1,9 @@
-import type { Chore, ChoreKind, ChoreUpdate } from "@workspace/schemas"
+import {
+  DEFAULT_TASK_POINTS,
+  type Chore,
+  type ChoreKind,
+  type ChoreUpdate,
+} from "@workspace/schemas"
 
 /**
  * A change to the chores, made on this device. Changes are kept in a queue and sent to the
@@ -14,6 +19,8 @@ export type ChoreOp =
       /** Left out in changes saved before kinds existed: that means a chore. */
       kind?: ChoreKind
       intervalDays: number
+      /** Left out in changes saved before points existed: that means the default. */
+      points?: number
       householdId: string | null
     }
   | { type: "update"; choreId: string; change: ChoreUpdate }
@@ -36,6 +43,7 @@ export function applyChoreOp(
           kind: op.kind ?? "chore",
           intervalDays: op.intervalDays,
           lastDoneOn: null,
+          points: op.points ?? DEFAULT_TASK_POINTS,
           householdId: op.householdId,
           createdAt: now,
         },
@@ -59,6 +67,7 @@ function definedOnly(change: ChoreUpdate): Partial<Chore> {
   const result: Partial<Chore> = {}
   if (change.name !== undefined) result.name = change.name
   if (change.intervalDays !== undefined) result.intervalDays = change.intervalDays
+  if (change.points !== undefined) result.points = change.points
   if (change.lastDoneOn !== undefined) result.lastDoneOn = change.lastDoneOn
   return result
 }

@@ -81,6 +81,10 @@
     "highlight_one": "{{count}} tarea pendiente",
     "highlight_other": "{{count}} tareas pendientes"
   },
+  "motivation": {
+    "name": "Motivación",
+    "description": "Puntos, rachas e insignias por hacer las cosas, y retos para el hogar."
+  },
   "chores": {
     "name": "Labores",
     "description": "Tareas del hogar que vuelven pasados unos días.",

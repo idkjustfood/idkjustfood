@@ -18,7 +18,7 @@ import {
 } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 
-import { findTimers, stepsInOrder } from "@workspace/schemas"
+import { findTimers, localDay, stepsInOrder } from "@workspace/schemas"
 
 import {
   IngredientList,
@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
 import { Sheet } from "@/components/ui/sheet"
 import { useAppState } from "@/lib/app-state"
+import { useMotivation } from "@/lib/gamification"
 import { activeTimers, firstIdle, startTimer, stopTimer } from "@/lib/cook-timers"
 import { useRecipe, type Recipe } from "@/lib/recipes"
 import { useKeepScreenOn } from "@/lib/use-keep-awake"
@@ -83,6 +84,7 @@ function Cooking({ recipe }: { recipe: Recipe }) {
   const current = ordered[index]!
   const step = current.step
   const last = index === ordered.length - 1
+  const { report } = useMotivation()
   const close = () =>
     router.canGoBack() ? router.back() : router.replace(`/recipe/${recipe.id}`)
 
@@ -278,7 +280,16 @@ function Cooking({ recipe }: { recipe: Recipe }) {
             icon={last ? undefined : ChevronRight}
             label={last ? t("recipes:cook.done") : t("recipes:cook.next")}
             className="h-16 flex-[2]"
-            onPress={() => (last ? close() : setIndex((i) => i + 1))}
+            onPress={() => {
+              if (!last) return setIndex((i) => i + 1)
+              // Cooking a recipe to the last step earns points once per recipe and day.
+              report(
+                "cooked",
+                `${recipe.id}:${localDay()}`,
+                recipe.householdId
+              )
+              close()
+            }}
           />
         </View>
       </View>

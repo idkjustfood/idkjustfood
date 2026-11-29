@@ -8,7 +8,13 @@ import {
 } from "react"
 import { AppState, Platform } from "react-native"
 
-import { addDays, todayString, type Task } from "@workspace/schemas"
+import {
+  addDays,
+  DEFAULT_TASK_POINTS,
+  localDay,
+  todayString,
+  type Task,
+} from "@workspace/schemas"
 
 import { api, call } from "@/lib/api/client"
 import { useAppState } from "@/lib/app-state"
@@ -33,6 +39,7 @@ async function send(op: TodoOp) {
             title: op.title,
             note: op.note,
             dueDate: op.dueDate,
+            ...(op.points !== undefined && { points: op.points }),
             householdId: op.householdId,
             assigneeId: op.assigneeId,
           },
@@ -74,6 +81,7 @@ function demoDeps(): TodoDeps {
   const today = todayString()
   const base = {
     note: "",
+    points: DEFAULT_TASK_POINTS,
     householdId: null,
     assigneeId: null,
     doneAt: null,
@@ -150,7 +158,12 @@ export function useTodoActions() {
     () => ({
       /** `householdId` null makes a personal task, a household id a task for that household. */
       add: (
-        task: { title: string; note: string; dueDate: string | null },
+        task: {
+          title: string
+          note: string
+          dueDate: string | null
+          points?: number
+        },
         householdId: string | null,
         assigneeId: string | null
       ) =>
@@ -168,10 +181,16 @@ export function useTodoActions() {
           note: string
           dueDate: string | null
           assigneeId: string | null
+          points?: number
         }
       ) => store.dispatch({ type: "update", taskId, change }),
+      /** The day it was done is the date on this device, so the streak follows the person's day. */
       setDone: (taskId: string, done: boolean) =>
-        store.dispatch({ type: "update", taskId, change: { done } }),
+        store.dispatch({
+          type: "update",
+          taskId,
+          change: done ? { done, doneOn: localDay() } : { done },
+        }),
       remove: (taskId: string) => store.dispatch({ type: "remove", taskId }),
       sync: () => store.sync(),
     }),

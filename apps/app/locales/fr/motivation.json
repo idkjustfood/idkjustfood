@@ -1,0 +1,118 @@
+{
+  "title": "Motivation",
+  "subtitle": "Niveau, série, badges et défis",
+  "loading": "Chargement de Motivation",
+  "level": "Niveau {{level}}",
+  "levelProgress": "{{into}} sur {{span}} points avant le niveau {{next}}",
+  "totalPoints_one": "{{points}} point au total",
+  "totalPoints_other": "{{points}} points au total",
+  "streak_one": "{{count}} jour de suite",
+  "streak_other": "{{count}} jours de suite",
+  "streakNone": "Terminez une chose aujourd'hui pour lancer une série.",
+  "keepGoing": "Terminez une chose aujourd'hui pour garder votre série.",
+  "doneToday": "Vous avez fait quelque chose aujourd'hui. Bravo !",
+  "longest_one": "Plus longue série : {{count}} jour",
+  "longest_other": "Plus longue série : {{count}} jours",
+  "restDay": "Un jour de repos par semaine n'interrompt pas votre série.",
+  "card": {
+    "open": "Ouvrir Motivation"
+  },
+  "off": {
+    "title": "Motivation est désactivée",
+    "message": "Activez-la dans les réglages pour gagner des points, garder une série et collectionner des badges.",
+    "action": "Ouvrir les réglages"
+  },
+  "points": {
+    "label": "Points",
+    "value_one": "{{count}} point",
+    "value_other": "{{count}} points",
+    "hint": "Les tâches plus longues peuvent valoir plus de points."
+  },
+  "badges": {
+    "title": "Badges",
+    "earned": "Obtenu",
+    "locked": "Pas encore",
+    "first_step": {
+      "name": "Premier pas",
+      "description": "Terminez votre première tâche."
+    },
+    "streak_7": {
+      "name": "Une semaine d'affilée",
+      "description": "Faites quelque chose 7 jours de suite."
+    },
+    "streak_30": {
+      "name": "Un mois d'habitudes",
+      "description": "Faites quelque chose 30 jours de suite."
+    },
+    "tasks_25": {
+      "name": "Machine à tâches",
+      "description": "Terminez 25 tâches et corvées."
+    },
+    "cooked_10": {
+      "name": "Cuisinier maison",
+      "description": "Cuisinez 10 recettes en mode cuisine."
+    },
+    "points_500": {
+      "name": "500 points",
+      "description": "Gagnez 500 points au total."
+    }
+  },
+  "challenges": {
+    "title": "Défis du foyer",
+    "noHousehold": "Les défis sont pour les foyers. Rejoignez ou créez un foyer pour les utiliser.",
+    "noneTaking": "Vous ne participez encore avec aucun foyer.",
+    "choose": "Choisir des foyers",
+    "new": "Nouveau défi",
+    "loadError": "Impossible de charger les défis",
+    "emptyOwner": "Pas encore de défi. Fixez un objectif ensemble et choisissez une récompense.",
+    "emptyMember": "Pas encore de défi. Un propriétaire du foyer peut fixer un objectif et une récompense.",
+    "given": "Récompense donnée",
+    "reached": "Atteint",
+    "progress": "{{points}} sur {{target}} points",
+    "daysLeft_one": "Encore {{count}} jour",
+    "daysLeft_other": "Encore {{count}} jours",
+    "starts_one": "Commence dans {{count}} jour",
+    "starts_other": "Commence dans {{count}} jours",
+    "ended": "Terminé",
+    "reward": "Récompense : {{reward}}",
+    "markGiven": "Récompense donnée",
+    "takeBack": "Annuler",
+    "delete": "Supprimer le défi",
+    "form": {
+      "title": "Nouveau défi",
+      "name": "Nom",
+      "namePlaceholder": "Semaine ménage",
+      "target": "Points à atteindre ensemble",
+      "period": "Quand",
+      "week": "Cette semaine",
+      "month": "Ce mois-ci",
+      "reward": "Récompense",
+      "rewardPlaceholder": "Soirée pizza",
+      "hint": "La récompense n'est qu'une note pour le foyer. L'appli n'achète et ne commande jamais rien.",
+      "create": "Créer le défi"
+    }
+  },
+  "errors": {
+    "save": "Enregistrement impossible. Vérifiez votre connexion et réessayez.",
+    "try": "Vérifiez votre connexion et réessayez."
+  },
+  "settings": {
+    "title": "Motivation",
+    "subtitle": "Points, séries et défis facultatifs",
+    "row": "Motivation",
+    "on": "Activée",
+    "off": "Désactivée",
+    "switch": "Utiliser Motivation",
+    "switchHint": "Gagnez des points pour les tâches, corvées, factures, repas cuisinés et courses terminés, gardez une série et collectionnez des badges.",
+    "offNote": "Désactivée par défaut. La désactiver masque tout, et vos points et badges sont conservés.",
+    "households": "Foyers",
+    "householdsHint": "Les défis ne comptent et ne s'affichent que pour les personnes qui participent.",
+    "noHouseholds": "Vous n'êtes dans aucun foyer.",
+    "takePart": "Participer avec {{name}}",
+    "chooseTitle": "Choisir des foyers",
+    "chooseMessage": "Avec quels foyers voulez-vous participer ? Vous pourrez changer plus tard.",
+    "cancel": "Annuler",
+    "turnOn": "Activer",
+    "demo": "Motivation n'est pas disponible dans la démo."
+  }
+}

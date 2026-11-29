@@ -6,6 +6,7 @@ import { CalendarProvider } from "@/lib/calendar"
 import { ChoreProvider } from "@/lib/chores"
 import { ContactProvider } from "@/lib/contacts"
 import { isCloud } from "@/lib/edition"
+import { MotivationProvider } from "@/lib/gamification"
 import { InventoryProvider } from "@/lib/inventory"
 import { MoneyProvider } from "@/lib/money"
 import { NoteProvider } from "@/lib/notes"
@@ -53,6 +54,7 @@ export default function AppLayout() {
   useSharedLink()
 
   return (
+    <MotivationProvider>
     <ShoppingProvider>
       <ChoreProvider>
       <CalendarProvider>
@@ -85,5 +87,6 @@ export default function AppLayout() {
       </CalendarProvider>
       </ChoreProvider>
     </ShoppingProvider>
+    </MotivationProvider>
   )
 }

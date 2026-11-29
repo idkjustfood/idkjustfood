@@ -7974,7 +7974,7 @@ export interface components {
         };
         GameEventInput: {
             /** @enum {string} */
-            action: "shopping" | "cooked" | "plan";
+            action: "shopping" | "cooked";
             key: string;
             day: string;
             householdId?: string | null;
