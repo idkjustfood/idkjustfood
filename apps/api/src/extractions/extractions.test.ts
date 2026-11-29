@@ -264,6 +264,29 @@ describe("reading a job", () => {
     expect((await job(started.id)).recipe).toBeNull()
   })
 
+  test("polling while the service restarts answers 502, and works again when it is back", async () => {
+    const { job: started } = await body<{ job: Job }>(await startLink(reel))
+    let down = true
+    const real = service.client.getJob
+    service.client.getJob = async (jobId, who) => {
+      if (down) {
+        throw new ExtractionsFailure(502, "The service is restarting.", "service_unavailable")
+      }
+      return real(jobId, who)
+    }
+    const res = await api.get(`/api/extractions/${started.id}`, olivia)
+    expect(res.status).toBe(502)
+    expect((await body<{ code: string }>(res)).code).toBe("service_unavailable")
+    // The app keeps polling. Once the service is back, the same job is read as normal,
+    // and a job that never finished is then reported as failed.
+    down = false
+    service.set(started.id, {
+      status: "running",
+      updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    })
+    expect(await job(started.id)).toMatchObject({ status: "failed" })
+  })
+
   test("a job that never finished is reported as failed", async () => {
     const { job: started } = await body<{ job: Job }>(await startLink(reel))
     service.set(started.id, {

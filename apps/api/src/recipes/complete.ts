@@ -119,16 +119,19 @@ export function completeRoutes(
     const found = await store.access(c.req.valid("param").recipeId, user.id)
     if (!found) return c.json({ error: "Recipe not found" }, 404)
     try {
-      const result = await client.completeRecipe({
+      const result = await client.completeRecipe(
+        {
         recipe: {
           title: found.row.title,
           servings: found.row.servings,
           ingredients: found.row.ingredients,
           steps: found.row.steps,
         },
-        message,
-        language,
-      })
+          message,
+          language,
+        },
+        c.get("requestId")
+      )
       return c.json(result as CompletedRecipe, 200)
     } catch (cause) {
       if (!(cause instanceof ExtractionsFailure)) throw cause

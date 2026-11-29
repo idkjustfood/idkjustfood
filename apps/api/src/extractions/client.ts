@@ -37,10 +37,15 @@ export interface ExtractionsClient {
   startImage(fields: RecipeImageFields, image: Upload): Promise<RecipeJob>
   /** The job, or undefined when it doesn't exist or isn't that person's. */
   getJob(jobId: string, userId: string): Promise<RecipeJob | undefined>
-  completeRecipe(request: RecipeCompleteRequest): Promise<CompletedRecipe>
+  /** `requestId` is the ID of the API request, so the logs of both services can be linked. */
+  completeRecipe(
+    request: RecipeCompleteRequest,
+    requestId?: string
+  ): Promise<CompletedRecipe>
   readReceipt(
     image: Upload,
-    categories: readonly ReceiptLineCategory[]
+    categories: readonly ReceiptLineCategory[],
+    requestId?: string
   ): Promise<ReceiptDetails>
 }
 
@@ -70,7 +75,7 @@ export function createExtractionsClient(
   /** One call. Answers the JSON body, or throws an `ExtractionsFailure`. */
   async function call<T>(
     path: string,
-    init: { method: "GET" | "POST"; body?: FormData | object }
+    init: { method: "GET" | "POST"; body?: FormData | object; requestId?: string }
   ): Promise<T> {
     const form = init.body instanceof FormData
     let response: Response
@@ -79,6 +84,7 @@ export function createExtractionsClient(
         method: init.method,
         headers: {
           [extractionsSecretHeader]: options.secret,
+          ...(init.requestId ? { "x-request-id": init.requestId } : {}),
           ...(init.body && !form ? { "content-type": "application/json" } : {}),
         },
         body: !init.body
@@ -94,18 +100,18 @@ export function createExtractionsClient(
     const payload = (await response.json().catch(() => undefined)) as
       | { error?: string; code?: string }
       | undefined
-    if (response.ok) return payload as T
+    if (response.ok) {
+      // A 2xx answer that is not JSON (for example a proxy page) is no answer of ours.
+      if (payload === undefined || payload === null) throw unavailable()
+      return payload as T
+    }
     // These answers are about the input or the AI, and the person should see them.
     const status = response.status
     if (
       payload?.error &&
-      (status === 400 || status === 404 || status === 502 || status === 503) &&
-      payload.code !== undefined
+      (status === 400 || status === 404 || status === 502 || status === 503)
     ) {
       throw new ExtractionsFailure(status, payload.error, payload.code)
-    }
-    if (status === 404 && payload?.error) {
-      throw new ExtractionsFailure(404, payload.error)
     }
     // A wrong secret (401) or a crash (500) is a problem of the setup, not of the input.
     throw unavailable()
@@ -130,6 +136,7 @@ export function createExtractionsClient(
         await call<{ job: RecipeJob }>("/recipe/link", {
           method: "POST",
           body: request,
+          requestId: request.requestId,
         })
       ).job
     },
@@ -138,6 +145,7 @@ export function createExtractionsClient(
         await call<{ job: RecipeJob }>("/recipe/text", {
           method: "POST",
           body: request,
+          requestId: request.requestId,
         })
       ).job
     },
@@ -146,6 +154,7 @@ export function createExtractionsClient(
         await call<{ job: RecipeJob }>("/recipe/image", {
           method: "POST",
           body: imageForm(fields, image),
+          requestId: fields.requestId,
         })
       ).job
     },
@@ -164,16 +173,18 @@ export function createExtractionsClient(
         throw cause
       }
     },
-    completeRecipe(request) {
+    completeRecipe(request, requestId) {
       return call<CompletedRecipe>("/recipe/complete", {
         method: "POST",
         body: request,
+        requestId,
       })
     },
-    readReceipt(image, categories) {
+    readReceipt(image, categories, requestId) {
       return call<ReceiptDetails>("/money/receipt", {
         method: "POST",
         body: imageForm({ categories: JSON.stringify(categories) }, image),
+        requestId,
       })
     },
   }

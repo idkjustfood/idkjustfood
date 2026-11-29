@@ -22,6 +22,7 @@ flowchart LR
   screen opens.
 - **Which link is it?** `lib/shared-link.ts` takes the address the other app found, or the first
   address in the shared text, and decides between a video (`/add/video`) and a website
-  (`/add/website`). Photos and plain words that hold no link are ignored.
+  (`/add/website`). Plain words with no link open "paste text" with the words filled in (a copied recipe, for
+  example), and anything else (a photo) opens the list of ways to add a recipe.
 - **Router.** `app/+native-intent.tsx` keeps the share deep link from being shown as an unknown
   screen.

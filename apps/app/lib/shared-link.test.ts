@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 
-import { linkFromShare, methodForLink } from "./shared-link"
+import { linkFromShare, methodForLink, textFromShare } from "./shared-link"
 
 describe("linkFromShare", () => {
   test("uses the address the other app found", () => {
@@ -23,6 +23,15 @@ describe("linkFromShare", () => {
     )
     expect(linkFromShare({ text: "https://example.com/pasta," })).toBe(
       "https://example.com/pasta"
+    )
+  })
+
+  test("keeps a closing bracket that belongs to the address", () => {
+    expect(linkFromShare({ text: "https://en.wikipedia.org/wiki/Pasta_(food)" })).toBe(
+      "https://en.wikipedia.org/wiki/Pasta_(food)"
+    )
+    expect(linkFromShare({ text: "(see https://en.wikipedia.org/wiki/Pasta_(food))." })).toBe(
+      "https://en.wikipedia.org/wiki/Pasta_(food)"
     )
   })
 
@@ -61,5 +70,24 @@ describe("methodForLink", () => {
       "website"
     )
     expect(methodForLink("https://notinstagram.com/reel/1")).toBe("website")
+  })
+})
+
+describe("textFromShare", () => {
+  test("is the shared words when there is no link", () => {
+    expect(textFromShare({ text: "  Pancakes: 200 g flour, 300 ml milk  " })).toBe(
+      "Pancakes: 200 g flour, 300 ml milk"
+    )
+  })
+
+  test("is null when a link was shared, or nothing", () => {
+    expect(textFromShare({ text: "Try https://example.com/pasta" })).toBeNull()
+    expect(textFromShare({ webUrl: "https://example.com/pasta" })).toBeNull()
+    expect(textFromShare({ text: "   " })).toBeNull()
+    expect(textFromShare({})).toBeNull()
+  })
+
+  test("a very long share is cut to what the API accepts", () => {
+    expect(textFromShare({ text: "x".repeat(30_000) })!.length).toBe(20_000)
   })
 })

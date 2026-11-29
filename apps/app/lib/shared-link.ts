@@ -10,10 +10,22 @@ export function isVideoPlatformLink(link: string) {
   return videoPlatform.test(link.trim())
 }
 
-/** The first web address in a text, without the punctuation that follows it in a sentence. */
+/**
+ * The first web address in a text, without the punctuation that follows it in a sentence. A
+ * closing bracket stays when the address has its own opening one (`.../Pasta_(food)`).
+ */
 function firstLink(text: string) {
   const found = /https?:\/\/[^\s<>"']+/i.exec(text)
-  return found ? found[0].replace(/[.,;:!?)\]}]+$/, "") : null
+  if (!found) return null
+  let link = found[0]
+  for (;;) {
+    const last = link.at(-1)
+    if (!last) return null
+    const count = (char: string) => link.split(char).length - 1
+    const closes = last === ")" && count(")") > count("(")
+    if (/[.,;:!?\]}]/.test(last) || closes) link = link.slice(0, -1)
+    else return link
+  }
 }
 
 /**
@@ -29,6 +41,22 @@ export function linkFromShare(shared: {
     firstLink(shared.webUrl ?? "") ?? firstLink(shared.text ?? "") ?? null
   )
 }
+
+/**
+ * What was shared as plain words, when it holds no link (a copied recipe, for example). Null for
+ * an empty share. The add screen takes it as the text of a recipe, and the person checks it.
+ */
+export function textFromShare(shared: {
+  webUrl?: string | null
+  text?: string | null
+}) {
+  if (linkFromShare(shared)) return null
+  const text = (shared.text ?? "").trim()
+  return text ? text.slice(0, maxSharedText) : null
+}
+
+/** The same limit as the API's `maxTextLength`, so a long share is cut instead of refused. */
+const maxSharedText = 20_000
 
 /** Which way to add a recipe fits a shared link: a video, or a recipe website. */
 export function methodForLink(link: string): "video" | "website" {

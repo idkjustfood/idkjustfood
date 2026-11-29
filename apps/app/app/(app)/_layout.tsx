@@ -10,13 +10,14 @@ import { InventoryProvider } from "@/lib/inventory"
 import { MoneyProvider } from "@/lib/money"
 import { NoteProvider } from "@/lib/notes"
 import { takePendingInvite } from "@/lib/pending-invite"
-import { linkFromShare, methodForLink } from "@/lib/shared-link"
+import { linkFromShare, methodForLink, textFromShare } from "@/lib/shared-link"
 import { ShoppingProvider } from "@/lib/shopping"
 import { TodoProvider } from "@/lib/todos"
 import { WishPersonProvider, WishProvider } from "@/lib/wishlists"
 
 /**
- * A reel (or any link) shared into the app opens the add screen with the link filled in. This
+ * A reel (or any link) shared into the app opens the add screen with the link filled in, and shared words
+ * open "paste text". Anything else opens the list of ways to add a recipe. This
  * layout only exists for signed-in people, so something shared while signed out waits here
  * until they have signed in.
  */
@@ -27,11 +28,18 @@ function useSharedLink() {
     if (!hasShareIntent) return
     const link = linkFromShare(shareIntent)
     resetShareIntent()
+    const text = textFromShare(shareIntent)
     if (link) {
       router.push({
         pathname: "/add/[method]",
         params: { method: methodForLink(link), link },
       })
+    } else if (text) {
+      // Words without a link may be a recipe: open "paste text" with them filled in.
+      router.push({ pathname: "/add/[method]", params: { method: "text", text } })
+    } else {
+      // A photo or something empty was shared: start where a person adds a recipe.
+      router.push("/add")
     }
   }, [hasShareIntent, shareIntent, resetShareIntent])
 }

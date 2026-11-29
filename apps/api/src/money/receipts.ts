@@ -314,7 +314,8 @@ export function receiptRoutes(
     try {
       const details = await client.readReceipt(
         { data, mediaType: mimeType },
-        await spaceCategories(userId, householdId)
+        await spaceCategories(userId, householdId),
+        c.get("requestId")
       )
       reading = { status: "ready", error: null, ...details }
     } catch (cause) {

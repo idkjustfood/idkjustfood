@@ -57,6 +57,17 @@ saves the finished recipe in the database for the person, so the API only has to
 Without Docker, run the API and the service next to each other with the same `EXTRACTIONS_SECRET`
 (`bun run dev` starts both). `yt-dlp` and `ffmpeg` must be on the `PATH` of the service.
 
+## Upgrading from the separate worker
+
+Older installs ran a `worker` service. It is gone: the extractions service runs the jobs.
+
+1. Set `EXTRACTIONS_SECRET` in your `.env` (for example `openssl rand -base64 32`). Compose refuses
+   to start without it.
+2. Run `docker compose up -d --build --remove-orphans`. The `--remove-orphans` stops the old
+   `worker` container.
+3. The `AI_*` settings now belong to `extractions`. They stay in the same `.env`, so nothing else
+   changes. Jobs that were queued under the old worker are picked up by the new service.
+
 ## Layout
 
 ```text

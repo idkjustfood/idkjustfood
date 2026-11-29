@@ -36,7 +36,10 @@ export function fakeExtractions(overrides: Partial<ExtractionsClient> = {}) {
     receipt: [] as {
       image: Upload
       categories: Parameters<ExtractionsClient["readReceipt"]>[1]
+      requestId?: string
     }[],
+    /** The request ID the API passed on with each of these calls. */
+    completeRequestIds: [] as (string | undefined)[],
   }
   const jobs = new Map<string, RecipeJob & { userId: string }>()
 
@@ -63,8 +66,9 @@ export function fakeExtractions(overrides: Partial<ExtractionsClient> = {}) {
       const job = jobs.get(jobId)
       return job && job.userId === userId ? job : undefined
     },
-    async completeRecipe(request) {
+    async completeRecipe(request, requestId) {
       calls.complete.push(request)
+      calls.completeRequestIds.push(requestId)
       return {
         ingredients: request.recipe.ingredients,
         steps: request.recipe.steps,
@@ -72,8 +76,8 @@ export function fakeExtractions(overrides: Partial<ExtractionsClient> = {}) {
         addedSteps: [],
       } satisfies CompletedRecipe
     },
-    async readReceipt(image, categories) {
-      calls.receipt.push({ image, categories })
+    async readReceipt(image, categories, requestId) {
+      calls.receipt.push({ image, categories, requestId })
       return {
         shop: "Lidl",
         date: "2026-11-20",

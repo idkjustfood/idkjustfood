@@ -136,7 +136,7 @@ sign-in works without anything else. To add Google or GitHub sign-in, set that p
 `<API_URL>/api/auth/callback/<provider>`. Signed-in people change their own password in the app
 under Settings → Account → Change password (current password plus a new one of at least 8
 characters). No email is needed or sent, so this works without an email setup. A one-shot `migrate` service creates the database tables
-before `api` and `extractions` start. `extractions` is only reached by `api`: do not route to it from the proxy.
+before `api` and `extractions` start. Coming from the old `worker` service? See [upgrading](docs/extractions.md#upgrading-from-the-separate-worker). `extractions` is only reached by `api`: do not route to it from the proxy.
 `API_URL` is baked into the web build, so rebuild `web` after changing it.
 
 #### Who can register (`SIGNUP_MODE`)

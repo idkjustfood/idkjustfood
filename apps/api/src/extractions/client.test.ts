@@ -127,6 +127,50 @@ describe("the extractions client", () => {
     }
   })
 
+  test("an error answer without a code keeps its message", async () => {
+    const { client } = stub(() => ok({ error: "Something specific went wrong." }, 503))
+    const failure = await client
+      .startText({ text: "Pancakes", userId: "u1" })
+      .catch((cause) => cause)
+    expect(failure).toMatchObject({ status: 503, message: "Something specific went wrong." })
+  })
+
+  test("a 200 answer that is not JSON is a 502, not an empty result", async () => {
+    for (const answer of [
+      () => new Response("<html>proxy page</html>", { status: 200 }),
+      () => new Response("", { status: 200 }),
+      () => new Response("null", { status: 200 }),
+    ]) {
+      const { client } = stub(answer)
+      const failure = await client
+        .startText({ text: "Pancakes", userId: "u1" })
+        .catch((cause) => cause)
+      expect(failure).toMatchObject({ status: 502, code: "service_unavailable" })
+    }
+  })
+
+  test("the request ID of the API request is sent to the service", async () => {
+    const { client, seen } = stub(() => ok({ job }, 202))
+    await client.startLink({ url: "https://x.test/r", userId: "u1", requestId: "api-request-1234" })
+    expect(seen[0]!.headers.get("x-request-id")).toBe("api-request-1234")
+
+    const result = { ingredients: [], steps: [], addedIngredients: [], addedSteps: [] }
+    const completing = stub(() => ok(result))
+    await completing.client.completeRecipe(
+      { recipe: { title: "Pasta", servings: 2, ingredients: [], steps: [] }, message: "add salt" },
+      "api-request-5678"
+    )
+    expect(completing.seen[0]!.headers.get("x-request-id")).toBe("api-request-5678")
+
+    const reading = stub(() => ok({ shop: null, date: null, totalCents: null, items: [] }))
+    await reading.client.readReceipt({ data: new Uint8Array([1]), mediaType: "image/png" }, [], "api-request-9012")
+    expect(reading.seen[0]!.headers.get("x-request-id")).toBe("api-request-9012")
+
+    const without = stub(() => ok({ job }, 202))
+    await without.client.startText({ text: "Pancakes", userId: "u1" })
+    expect(without.seen[0]!.headers.has("x-request-id")).toBe(false)
+  })
+
   test("a wrong secret, a crash or a service that is down is a 502 with a code of its own", async () => {
     const answers: (() => Response | Promise<Response>)[] = [
       () => ok({ error: "Unauthorized" }, 401),

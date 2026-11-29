@@ -316,6 +316,26 @@ describe("receipts", () => {
     expect(data.expenses[0]!.receiptId).toBeNull()
   })
 
+  test("the request ID is passed on to the service", async () => {
+    const seen: (string | undefined)[] = []
+    const { client: extractions } = fakeExtractions({
+      async readReceipt(_image, _categories, requestId) {
+        seen.push(requestId)
+        return { shop: null, date: null, totalCents: null, items: [] }
+      },
+    })
+    const bare = client(
+      createApp(await createTestDb(), testEnv, { extractions, storage: memoryStorage() })
+    )
+    const cookie = await bare.signUp("Ann")
+    const res = await bare.app.request("/api/money/receipts", {
+      method: "POST",
+      headers: { origin: testEnv.BETTER_AUTH_URL, cookie },
+      body: form(),
+    })
+    expect(seen).toEqual([res.headers.get("x-request-id")!])
+  })
+
   test("when the service has no AI key the receipt is saved and says so", async () => {
     reading = "no-key"
     const receipt = await addReceipt()
