@@ -1,4 +1,4 @@
-// One small logger for the API and the worker. It writes JSON lines to the standard
+// One small logger for the API and the extractions service. It writes JSON lines to the standard
 // output, so it works without any logging service. See docs/logging.md.
 
 export type LogLevel = "debug" | "info" | "warn" | "error"

@@ -1,6 +1,8 @@
 # Self-hosted idkjustfood. Works with `docker compose up` and as a Coolify resource.
 # No host ports are published: put a reverse proxy in front (Coolify does this for you).
 # The proxy routes to `api` on port 3001 and to `web` on port 80.
+# `extractions` (links, photos, text and receipts, plus its background jobs) is only reached by
+# `api`, inside the compose network: do not route to it from the proxy.
 
 services:
   postgres:
@@ -18,7 +20,7 @@ services:
       timeout: 5s
       retries: 10
 
-  # Runs the database migrations once, then exits. The api and worker wait for it.
+  # Runs the database migrations once, then exits. The api and extractions wait for it.
   migrate:
     build:
       context: .
@@ -39,7 +41,7 @@ services:
     command: ["bun", "apps/api/src/index.ts"]
     volumes:
       - files-data:/data/files
-    environment: &server-env
+    environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-idkjustfood}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-idkjustfood}
       PORT: 3001
       APP_URL: ${APP_URL:-}
@@ -55,6 +57,33 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
       GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      # The extractions service reads links, photos, text and receipts (docs/extractions.md).
+      EXTRACTIONS_URL: http://extractions:3002
+      EXTRACTIONS_SECRET: ${EXTRACTIONS_SECRET:?Set EXTRACTIONS_SECRET}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://localhost:3001/health'); process.exit(r.ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Turns links, photos and text into recipes and reads receipts. It runs its own background jobs
+  # (the queue lives in Postgres), so there is no separate worker. The AI settings live here.
+  extractions:
+    build:
+      context: .
+      dockerfile: docker/extractions.Dockerfile
+    restart: unless-stopped
+    command: ["bun", "apps/extractions/src/index.ts"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-idkjustfood}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-idkjustfood}
+      PORT: 3002
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Must be the same value as in the api.
+      EXTRACTIONS_SECRET: ${EXTRACTIONS_SECRET:?Set EXTRACTIONS_SECRET}
       AI_PROVIDER: ${AI_PROVIDER:-openrouter}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_BASE_URL: ${AI_BASE_URL:-}
@@ -75,26 +104,8 @@ services:
       migrate:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "bun", "-e", "const r = await fetch('http://localhost:3001/health'); process.exit(r.ok ? 0 : 1)"]
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://localhost:3002/health'); process.exit(r.ok ? 0 : 1)"]
       interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
-
-  worker:
-    build:
-      context: .
-      dockerfile: docker/server.Dockerfile
-    restart: unless-stopped
-    command: ["bun", "apps/worker/src/index.ts"]
-    environment: *server-env
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
-    healthcheck:
-      # The worker has no HTTP port, so check that it can reach the database.
-      test: ["CMD", "bun", "-e", "const sql = (await import('postgres')).default(process.env.DATABASE_URL); await sql`select 1`; process.exit(0)"]
-      interval: 15s
       timeout: 5s
       retries: 5
       start_period: 10s

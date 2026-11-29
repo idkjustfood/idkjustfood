@@ -83,8 +83,11 @@ TypeScript everywhere, in one monorepo.
 
 - **API:** Hono on Bun, Zod schemas, OpenAPI. The app uses a typed client generated from it.
 - **Database:** PostgreSQL with Drizzle.
-- **Background jobs:** pg-boss (the queue lives in Postgres, no Redis). The worker is the same
-  code run as its own process.
+- **Background jobs:** pg-boss (the queue lives in Postgres, no Redis). They run inside the
+  extractions service (`apps/extractions`), which has no separate worker.
+- **Extractions service (`apps/extractions`):** a second Hono on Bun service next to the API. It owns
+  the prompts, the AI providers, the input modules and the jobs, with `/recipe/*` and `/money/*`
+  endpoints. Only the API calls it, with a shared secret. See `docs/extractions.md`.
 - **App (`apps/app`):** Expo (React Native) for iOS, Android and web, with Expo Router and
   TanStack Query. Styling is NativeWind (Tailwind) with React Native Reusables (shadcn-style
   components), so all platforms share one set of components and design tokens. Sharing a reel into
@@ -92,16 +95,18 @@ TypeScript everywhere, in one monorepo.
 - **Auth:** Better Auth, including organizations for households.
 - **AI:** Vercel AI SDK behind our own provider interface.
 - **Payments:** Stripe, as a cloud-only module.
-- **Marketing page:** Astro in `apps/marketing`, cloud only. The self-host setup (`api`, `worker`,
+- **Marketing page:** Astro in `apps/marketing`, cloud only. The self-host setup (`api`, `extractions`,
   `app` as a static web build, `postgres` in Docker Compose) does not contain it, and neither billing nor pricing screens.
 - **Shared schemas:** `packages/schemas` holds the Zod recipe, ingredient and list schemas.
 
 ## Where we are
 
-- The API has auth, households, recipes (manual entry) and recipe extraction. The extraction
-  pipeline lives in `packages/extraction`: input modules (Instagram, TikTok, YouTube Shorts,
-  websites, photos, text), swappable AI providers (OpenRouter built in) and the pg-boss job that
-  the worker runs. See `README.md`, `docs/adding-an-input.md` and `docs/ai-providers.md`.
+- The API has auth, households, recipes (manual entry) and recipe extraction. The extraction work
+  lives in its own service, `apps/extractions` (`/recipe/*` and `/money/*` endpoints, background
+  jobs inside it, no separate worker): input modules (Instagram, TikTok, YouTube Shorts, websites,
+  photos, text), swappable AI providers (OpenRouter built in) and the prompts. The API only checks
+  who is asking and calls it. See `README.md`, `docs/extractions.md`, `docs/adding-an-input.md`
+  and `docs/ai-providers.md`.
 - Shopping lists (personal and household) work end to end, including merging ingredients and
   offline use on the phone. See `docs/shopping-lists.md`.
 - The meal planner works end to end: personal and household plans, three meals a day for any
@@ -133,8 +138,9 @@ TypeScript everywhere, in one monorepo.
 - The app is built from a module registry with five areas (Today, Plan, Food, Money, More), a
   "+" quick add and a Modules switch in settings. Planned modules without a feature yet show
   a placeholder. See `docs/adding-a-module.md`.
-- The app has all its screens; adding a recipe from a link, photo or text is not connected to the
-  extraction endpoints yet.
+- The app has all its screens. Adding a recipe from a link, photo or text works through the API's
+  extraction endpoints, and on mobile a reel shared from Instagram opens the same flow
+  (`expo-share-intent`, in our own builds, not Expo Go).
 
 ## Modular by design
 

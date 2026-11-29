@@ -2,15 +2,10 @@ import { OpenAPIHono } from "@hono/zod-openapi"
 import { cors } from "hono/cors"
 
 import type { Database } from "@workspace/database"
-import {
-  createAi,
-  type Ai,
-  type InputModule,
-  type JobQueue,
-} from "@workspace/extraction"
 import { silentLogger, type Logger } from "@workspace/logger"
 
 import { createAuth, socialProvidersFromEnv, type AuthEnv } from "./auth.js"
+import { extractionsClientFromEnv, type ExtractionsClient } from "./extractions/client.js"
 import { calendarRoutes } from "./calendar/routes.js"
 import { taskRoutes } from "./tasks/routes.js"
 import { receiptRoutes } from "./money/receipts.js"
@@ -50,22 +45,15 @@ export const openApiConfig = {
 }
 
 export type AppDeps = {
-  /** Where extraction jobs are queued. The server uses pg-boss; tests use a fake. */
-  queue?: JobQueue
-  /** Input modules to use instead of the built-in ones (tests). */
-  modules?: InputModule[]
-  /** The AI used to complete recipes. Defaults to the one the settings describe; tests pass a fake. */
-  ai?: Ai
+  /**
+   * The extractions service, which reads links, photos and text and receipts. Defaults to the
+   * one `EXTRACTIONS_URL` and `EXTRACTIONS_SECRET` describe; tests pass a fake.
+   */
+  extractions?: ExtractionsClient
   /** Where the bytes of uploaded files are kept. Defaults to a folder on this server's disk (`FILES_DIR`). */
   storage?: FileStorage
   /** Where requests and errors are logged. Defaults to a logger that writes nothing. */
   logger?: Logger
-}
-
-const noQueue: JobQueue = {
-  enqueue: async () => {
-    throw new Error("No job queue is configured")
-  },
 }
 
 /** Builds the API. Takes the database and settings so tests can use their own. */
@@ -73,6 +61,7 @@ export function createApp(db: Database, env: AuthEnv, deps: AppDeps = {}) {
   const policy = signupPolicy(db, signupModeFromEnv(env))
   const auth = createAuth(db, env, policy)
   const logger = deps.logger ?? silentLogger
+  const extractions = deps.extractions ?? extractionsClientFromEnv(env)
   const app = new OpenAPIHono<{
     Variables: Partial<AuthVariables & LogVariables>
   }>()
@@ -138,26 +127,14 @@ export function createApp(db: Database, env: AuthEnv, deps: AppDeps = {}) {
   // Meal plans: personal or household, three meals a day for any number of weeks.
   app.route("/api", plannerRoutes(db, auth))
 
-  // Receipts: a photo is stored and the AI reads the shop, the date and the total.
-  app.route(
-    "/api",
-    receiptRoutes(db, auth, env, deps.ai ?? createAi(env), !deps.ai, deps.storage)
-  )
+  // Receipts: a photo is stored and the extractions service reads the shop, the date and the total.
+  app.route("/api", receiptRoutes(db, auth, env, extractions, deps.storage))
 
-  // Complete a partial recipe with AI (merges the AI's additions, saves nothing).
-  app.route(
-    "/api",
-    completeRoutes(db, auth, env, deps.ai ?? createAi(env), !deps.ai)
-  )
+  // Complete a partial recipe with AI (the service merges the additions, nothing is saved).
+  app.route("/api", completeRoutes(db, auth, extractions))
 
-  // Recipe extraction: add a recipe from a link, a photo or text (runs in the worker).
-  app.route(
-    "/api",
-    extractionRoutes(db, auth, env, {
-      queue: deps.queue ?? noQueue,
-      modules: deps.modules,
-    })
-  )
+  // Recipe extraction: add a recipe from a link, a photo or text (the service runs the job).
+  app.route("/api", extractionRoutes(db, auth, { client: extractions }))
 
   app.openAPIRegistry.registerComponent("securitySchemes", "cookieAuth", {
     type: "apiKey",

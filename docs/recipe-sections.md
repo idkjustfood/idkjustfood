@@ -58,7 +58,7 @@ meal planner either.
 ## Extraction
 
 - **AI (video, photo, text, websites without recipe data):** the parsing prompt
-  (`parseRecipeSystem` in `packages/extraction/src/ai/prompts.ts`) asks for a `section` on each
+  (`parseRecipeSystem` in `apps/extractions/src/recipe/prompts.ts`) asks for a `section` on each
   ingredient and step only when the material clearly splits the recipe into named parts ("For the
   dough", "For the sauce"). Otherwise `section` is `null` everywhere. The AI must not invent parts.
 - **A recipe with only one part has no sections.** `readExtractedRecipe` removes the section when

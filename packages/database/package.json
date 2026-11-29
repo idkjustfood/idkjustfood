@@ -20,9 +20,12 @@
     "@workspace/typescript-config": "workspace:*",
     "drizzle-kit": "^0.31.0",
     "eslint": "^10",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@electric-sql/pglite": "^0.5.16",
+    "@types/bun": "latest"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
   }
 }

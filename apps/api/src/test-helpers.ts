@@ -1,58 +1,14 @@
-import { PGlite } from "@electric-sql/pglite"
-import { readdirSync, readFileSync } from "node:fs"
-import { drizzle } from "drizzle-orm/pglite"
-
-import { schema, type Database } from "@workspace/database"
+import { createTestDb } from "@workspace/database/testing"
 
 import { createApp } from "./app.js"
+
+export { createTestDb }
 
 export const testEnv = {
   BETTER_AUTH_URL: "http://localhost:3001",
   BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret-00",
   // Most tests create several users, so they run with open registration.
   SIGNUP_MODE: "open",
-}
-
-const migrationsDir = new URL(
-  "../../../packages/database/drizzle/",
-  import.meta.url
-)
-
-async function migratedPg() {
-  const pg = new PGlite()
-  const files = readdirSync(migrationsDir)
-    .filter((file) => file.endsWith(".sql"))
-    .sort()
-  for (const file of files) {
-    const sql = readFileSync(new URL(file, migrationsDir), "utf8")
-    for (const statement of sql.split("--> statement-breakpoint")) {
-      await pg.exec(statement)
-    }
-  }
-  const { rows } = await pg.query<{ tablename: string }>(
-    "SELECT tablename FROM pg_tables WHERE schemaname = 'public'"
-  )
-  // Foreign key checks are off while emptying, so the order does not matter.
-  const empty = [
-    "SET session_replication_role = replica",
-    ...rows.map(({ tablename }) => `DELETE FROM "${tablename}"`),
-    "SET session_replication_role = DEFAULT",
-  ].join(";")
-  return { pg, empty }
-}
-
-let shared: ReturnType<typeof migratedPg> | undefined
-
-/**
- * An empty in-memory Postgres with all migrations applied. All tests share one
- * database, because starting one is slow: each call deletes every row, so a
- * database from an earlier call is empty too.
- */
-export async function createTestDb() {
-  shared ??= migratedPg()
-  const { pg, empty } = await shared
-  await pg.exec(empty)
-  return drizzle(pg, { schema }) as unknown as Database
 }
 
 type App = ReturnType<typeof createApp>

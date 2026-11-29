@@ -38,9 +38,10 @@ const samples: Partial<Record<AddMethod, { good: string; bad: string }>> = {
 }
 
 export default function AddInput() {
-  const { method } = useLocalSearchParams<{ method: string }>()
+  // `link` is filled in when a link was shared into the app (see `lib/shared-link.ts`).
+  const { method, link } = useLocalSearchParams<{ method: string; link?: string }>()
   if (!isAddMethod(method)) return <Redirect href="/add" />
-  return <AddForm method={method} />
+  return <AddForm key={link} method={method} initialLink={link} />
 }
 
 function pickedImage(asset: ImagePicker.ImagePickerAsset): PickedImage {
@@ -53,12 +54,18 @@ function pickedImage(asset: ImagePicker.ImagePickerAsset): PickedImage {
   }
 }
 
-function AddForm({ method }: { method: AddMethod }) {
+function AddForm({
+  method,
+  initialLink,
+}: {
+  method: AddMethod
+  initialLink?: string
+}) {
   const { t } = useTranslation()
   const info = addMethods[method]
   const { demo } = useAppState()
   const start = useStartExtraction()
-  const [link, setLink] = useState("")
+  const [link, setLink] = useState(initialLink ?? "")
   const [text, setText] = useState("")
   const [photo, setPhoto] = useState<PickedImage | null>(null)
   const [problem, setProblem] = useState<string | null>(null)

@@ -1,9 +1,12 @@
 import "../global.css"
 import "@/lib/i18n"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import Constants, { ExecutionEnvironment } from "expo-constants"
 import { Stack, ThemeProvider } from "expo-router"
+import { ShareIntentProvider } from "expo-share-intent"
 import { StatusBar } from "expo-status-bar"
 import { useMemo } from "react"
+import { Platform } from "react-native"
 
 import { AppStateProvider, useAppState } from "@/lib/app-state"
 import { authClient } from "@/lib/auth-client"
@@ -15,11 +18,24 @@ import {
   useTheme,
 } from "@/lib/theme"
 
+/**
+ * Sharing a reel into the app needs native code, which the web build and Expo Go do not have.
+ * Our own app builds do. `ShareIntentProvider` keeps what was shared until a signed-in person
+ * can be taken to the add screen (see `(app)/_layout.tsx`).
+ */
+const shareIntentOptions = {
+  disabled:
+    Platform.OS === "web" ||
+    Constants.executionEnvironment === ExecutionEnvironment.StoreClient,
+}
+
 export default function RootLayout() {
   return (
-    <AppStateProvider>
-      <Root />
-    </AppStateProvider>
+    <ShareIntentProvider options={shareIntentOptions}>
+      <AppStateProvider>
+        <Root />
+      </AppStateProvider>
+    </ShareIntentProvider>
   )
 }
 

@@ -1,15 +1,16 @@
 import { beforeEach, describe, expect, test } from "bun:test"
 
-import { fakeAi } from "@workspace/extraction/testing"
 import type { Recipe, RecipeInput } from "@workspace/schemas"
 
 import { createApp } from "../app.js"
+import { ExtractionsFailure } from "../extractions/client.js"
+import { fakeExtractions } from "../extractions/testing.js"
 import { client, createTestDb, testEnv } from "../test-helpers.js"
 
 let api: ReturnType<typeof client>
 let olivia: string
 let omar: string
-let asked: { material: string; language?: string }[]
+let asked: { message: string; language?: string; title: string }[]
 let answer: unknown
 
 const dough = {
@@ -43,13 +44,32 @@ const complete = (id: string, body: object, cookie = olivia) =>
 beforeEach(async () => {
   asked = []
   answer = dough
-  const ai = fakeAi({
-    parseRecipe: async (material, options) => {
-      asked.push({ material, language: options?.language })
-      return answer
+  const { client: extractions } = fakeExtractions({
+    async completeRecipe(request) {
+      asked.push({
+        message: request.message,
+        language: request.language,
+        title: request.recipe.title,
+      })
+      const ingredients = [...request.recipe.ingredients, ...(answer as typeof dough).ingredients]
+      const steps = [...request.recipe.steps, ...(answer as typeof dough).steps]
+      const added = (answer as typeof dough).ingredients.length + (answer as typeof dough).steps.length
+      if (added === 0) {
+        throw new ExtractionsFailure(400, "The AI had nothing to add.", "nothing_to_add")
+      }
+      return {
+        ingredients,
+        steps,
+        addedIngredients: (answer as typeof dough).ingredients.map(
+          (_, i) => request.recipe.ingredients.length + i
+        ),
+        addedSteps: (answer as typeof dough).steps.map(
+          (_, i) => request.recipe.steps.length + i
+        ),
+      } as never
     },
   })
-  api = client(createApp(await createTestDb(), testEnv, { ai }))
+  api = client(createApp(await createTestDb(), testEnv, { extractions }))
   olivia = await api.signUp("Olivia")
   omar = await api.signUp("Omar")
 })
@@ -73,7 +93,7 @@ describe("POST /recipes/:id/complete", () => {
     expect(result.addedIngredients).toEqual([1, 2])
     expect(result.addedSteps).toEqual([1])
     expect(asked[0]?.language).toBe("de")
-    expect(asked[0]?.material).toContain("add a pizza dough")
+    expect(asked[0]).toMatchObject({ message: "add a pizza dough", title: "Pizza sauce" })
 
     const saved = await api.get(`/api/recipes/${recipe.id}`, olivia)
     const { recipe: after } = (await saved.json()) as { recipe: Recipe }
@@ -96,16 +116,17 @@ describe("POST /recipes/:id/complete", () => {
   })
 
   test("a failed AI call is reported as 502", async () => {
-    const { ExtractionError } = await import("@workspace/extraction")
-    const ai = fakeAi({
-      parseRecipe: async () => {
-        throw new ExtractionError("ai_failed", "The AI provider could not be reached.")
+    const { client: extractions } = fakeExtractions({
+      completeRecipe: async () => {
+        throw new ExtractionsFailure(502, "The AI provider could not be reached.", "ai_failed")
       },
     })
-    api = client(createApp(await createTestDb(), testEnv, { ai }))
+    api = client(createApp(await createTestDb(), testEnv, { extractions }))
     olivia = await api.signUp("Olivia")
     const recipe = await create()
-    expect((await complete(recipe.id, { message: "add rice" })).status).toBe(502)
+    const res = await complete(recipe.id, { message: "add rice" })
+    expect(res.status).toBe(502)
+    expect(((await res.json()) as { code: string }).code).toBe("ai_failed")
   })
 
   test("someone else's recipe is not found, and you must be signed in", async () => {
@@ -114,14 +135,23 @@ describe("POST /recipes/:id/complete", () => {
     expect((await complete(recipe.id, { message: "add rice" }, "")).status).toBe(401)
   })
 
-  test("without a fake AI and without a key it answers 503", async () => {
-    const real = client(createApp(await createTestDb(), testEnv))
-    const cookie = await real.signUp("Olivia")
-    const res = await real.post("/api/recipes", cookie, sauce)
-    const { recipe } = (await res.json()) as { recipe: Recipe }
-    const done = await real.post(`/api/recipes/${recipe.id}/complete`, cookie, {
-      message: "add rice",
+  test("when the service has no AI key it answers 503", async () => {
+    const { client: extractions } = fakeExtractions({
+      completeRecipe: async () => {
+        throw new ExtractionsFailure(503, "No AI key is set.", "ai_not_configured")
+      },
     })
-    expect(done.status).toBe(503)
+    api = client(createApp(await createTestDb(), testEnv, { extractions }))
+    olivia = await api.signUp("Olivia")
+    const recipe = await create()
+    expect((await complete(recipe.id, { message: "add rice" })).status).toBe(503)
+  })
+
+  test("the recipe is sent to the service as it is saved", async () => {
+    const recipe = await create()
+    await complete(recipe.id, { message: "add a pizza dough" })
+    expect(asked).toEqual([
+      { message: "add a pizza dough", language: undefined, title: "Pizza sauce" },
+    ])
   })
 })

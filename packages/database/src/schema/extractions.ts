@@ -15,8 +15,8 @@ const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({
 
 /**
  * One request to turn a link, a photo or a text into a recipe. The API adds a
- * row and queues it; the worker does the work and fills in `status` and `recipeId`.
- * The input (`url`, `text`, `image`) is only needed while the job runs: the worker
+ * row and queues it; the extractions service does the work and fills in `status` and `recipeId`.
+ * The input (`url`, `text`, `image`) is only needed while the job runs: the service
  * clears `text` and `image` when it is done, so uploads are not kept.
  */
 export const extractionJob = pgTable(

@@ -3,19 +3,15 @@ import { bodyLimit } from "hono/body-limit"
 
 import type { Database } from "@workspace/database"
 import {
-  aiConfigured,
-  completeRecipe,
-  ExtractionError,
-  type Ai,
-} from "@workspace/extraction"
-import {
   IngredientSchema,
+  type CompletedRecipe,
   maxCompletionMessage,
   RecipeLanguageSchema,
   StepSchema,
 } from "@workspace/schemas"
 
 import type { Auth } from "../auth.js"
+import { ExtractionsFailure, type ExtractionsClient } from "../extractions/client.js"
 import type { LogVariables } from "../logging.js"
 import { requireSession, type AuthVariables } from "../session.js"
 import { recipeStore } from "./store.js"
@@ -88,14 +84,11 @@ const complete = createRoute({
 
 type Env = { Variables: AuthVariables & Partial<LogVariables> }
 
-/** Completes a recipe with AI. Mounted under /api. */
+/** Completes a recipe with AI. The extractions service does the AI part. Mounted under /api. */
 export function completeRoutes(
   db: Database,
   auth: Auth,
-  env: Record<string, string | undefined>,
-  ai: Ai,
-  /** Tests pass a fake `ai`, which needs no key. */
-  needsKey = true
+  client: ExtractionsClient
 ) {
   const store = recipeStore(db)
   const app = new OpenAPIHono<Env>({
@@ -125,39 +118,25 @@ export function completeRoutes(
     const { message, language } = c.req.valid("json")
     const found = await store.access(c.req.valid("param").recipeId, user.id)
     if (!found) return c.json({ error: "Recipe not found" }, 404)
-    if (needsKey && !aiConfigured(env)) {
-      return c.json(
-        {
-          error:
-            "No AI key is set on this server. Ask the admin to set AI_PROVIDER and AI_API_KEY.",
-          code: "ai_not_configured",
-        },
-        503
-      )
-    }
     try {
-      const result = await completeRecipe(
-        ai,
-        {
+      const result = await client.completeRecipe({
+        recipe: {
           title: found.row.title,
           servings: found.row.servings,
           ingredients: found.row.ingredients,
           steps: found.row.steps,
         },
         message,
-        language
-      )
-      return c.json(result, 200)
+        language,
+      })
+      return c.json(result as CompletedRecipe, 200)
     } catch (cause) {
-      if (!(cause instanceof ExtractionError)) throw cause
+      if (!(cause instanceof ExtractionsFailure)) throw cause
       c.get("log")?.warn("recipe completion failed", { code: cause.code })
-      const status =
-        cause.code === "ai_not_configured"
-          ? 503
-          : cause.code === "ai_failed"
-            ? 502
-            : 400
-      return c.json({ error: cause.message, code: cause.code }, status)
+      return c.json(
+        { error: cause.message, code: cause.code },
+        cause.status === 404 ? 502 : cause.status
+      )
     }
   })
 

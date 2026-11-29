@@ -6981,6 +6981,15 @@ export interface paths {
                         "application/json": components["schemas"]["ExtractionError"];
                     };
                 };
+                /** @description The extractions service could not be reached or did not answer as expected */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExtractionError"];
+                    };
+                };
                 /** @description No AI key is set on this server */
                 503: {
                     headers: {
@@ -7052,6 +7061,15 @@ export interface paths {
                 };
                 /** @description Household not found, or you are not a member */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExtractionError"];
+                    };
+                };
+                /** @description The extractions service could not be reached or did not answer as expected */
+                502: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -7137,6 +7155,15 @@ export interface paths {
                         "application/json": components["schemas"]["ExtractionError"];
                     };
                 };
+                /** @description The extractions service could not be reached or did not answer as expected */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExtractionError"];
+                    };
+                };
                 /** @description No AI key is set on this server */
                 503: {
                     headers: {
@@ -7198,6 +7225,15 @@ export interface paths {
                 };
                 /** @description The job doesn't exist, or it is not yours */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExtractionError"];
+                    };
+                };
+                /** @description The extractions service could not be reached or did not answer as expected */
+                502: {
                     headers: {
                         [name: string]: unknown;
                     };
