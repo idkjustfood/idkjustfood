@@ -42,7 +42,7 @@ When an item on a shopping list is ticked off, the app adds it to the pantry sto
 space (the household of the list, or the person) with the same name, quantity and unit. The expiry
 date stays empty until the person sets one.
 
-- The pantry item's id is made from the shopping item's id (`shopping-<id>`), so ticking the same
+- The pantry item's id is made from the space and the shopping item's id (another person cannot take it first) (`shopping-<space>-<id>`, where the space is the household or the person), so ticking the same
   item off twice, also offline and after a retry, never creates a second pantry item.
 - The behaviour is a device setting, **on by default**. Switch it off with the checkbox "Add
   ticked-off shopping items" at the bottom of the Pantry stock screen.

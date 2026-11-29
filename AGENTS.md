@@ -128,6 +128,9 @@ TypeScript everywhere, in one monorepo.
   back after a number of days, one shared engine with a `kind`), and the due ones show on Today.
   Home inventory and Contacts are lists, personal or for a household, offline on the phone. See
   `docs/household-tasks.md`, `docs/home-inventory.md` and `docs/contacts.md`.
+- Pantry stock works end to end (Food): food at home with optional amount and expiry date,
+  personal or for a household, offline on the phone. Ticking off a shopping list item adds it (can
+  be switched off). Separate from the pantry staples. See `docs/pantry.md`.
 - Documents (warranties, contracts, scans) can be uploaded, personal or shared with a household.
   Files are stored on the server's own disk, never in a cloud. See `docs/files.md`.
 - Notes and Wishlists work end to end (Life): plain notes, and wishes per person or at the

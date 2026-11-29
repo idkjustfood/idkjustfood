@@ -87,7 +87,7 @@ how offline works.
 
 The food at home with optional expiry dates, personal or for a household, offline on the phone.
 Food that expires soon comes first, and ticking off a shopping list item adds it (this can be
-switched off). See [pantry stock](docs/pantry-stock.md).
+switched off). See [pantry stock](docs/pantry.md).
 
 ## Calendar
 

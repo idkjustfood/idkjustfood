@@ -12,14 +12,15 @@ export type StockFromShopping = {
 
 /**
  * The pantry item for a shopping list item that was just ticked off: same name, quantity and
- * unit, no expiry date (the person can set one later). The id comes from the shopping item, so
+ * unit, no expiry date (the person can set one later). The id comes from the space and the shopping item, so
  * ticking it off again changes nothing.
  */
 export function stockFromShoppingItem(
+  space: string,
   item: Pick<ShoppingItem, "id" | "name" | "quantity" | "unit">
 ): StockFromShopping {
   return {
-    id: stockIdForShoppingItem(item.id),
+    id: stockIdForShoppingItem(space, item.id),
     fields: {
       name: item.name,
       quantity: item.quantity,
@@ -34,11 +35,12 @@ export function shouldAddToPantry(options: {
   enabled: boolean
   checked: boolean
   stockIds: ReadonlySet<string>
+  space: string
   shoppingItemId: string
 }): boolean {
   return (
     options.enabled &&
     options.checked &&
-    !options.stockIds.has(stockIdForShoppingItem(options.shoppingItemId))
+    !options.stockIds.has(stockIdForShoppingItem(options.space, options.shoppingItemId))
   )
 }

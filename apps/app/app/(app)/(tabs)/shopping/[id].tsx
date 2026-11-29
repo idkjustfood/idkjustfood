@@ -110,18 +110,20 @@ function ListView({ list }: { list: ShoppingList }) {
   // Ticking an item off adds it to the pantry stock of the list's space (same name, quantity and
   // unit, no expiry date). The id comes from the item, so ticking it twice adds it once.
   function addToStock(item: ShoppingItem) {
+    const space = list.householdId ?? myUserId ?? "me"
     const stockIds = new Set(stockItems.map((s) => s.id))
     if (
       !shouldAddToPantry({
         enabled: addToPantry,
         checked: true,
         stockIds,
+        space,
         shoppingItemId: item.id,
       })
     ) {
       return
     }
-    const { id, fields } = stockFromShoppingItem(item)
+    const { id, fields } = stockFromShoppingItem(space, item)
     stockActions.add(fields, list.householdId, id)
   }
 

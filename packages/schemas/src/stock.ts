@@ -131,7 +131,11 @@ export function searchPantryStock<T extends Pick<PantryStockItem, "name">>(
   })
 }
 
-/** The id of the pantry item made when a shopping list item is ticked off. Ticking twice gives the same id. */
-export function stockIdForShoppingItem(shoppingItemId: string): string {
-  return `shopping-${shoppingItemId}`
+/**
+ * The id of the pantry item made when a shopping list item is ticked off. Ticking twice gives the
+ * same id. The space (household id, or the person's user id) is part of it, because ids are
+ * unique across all users and nobody else may be able to take it first.
+ */
+export function stockIdForShoppingItem(space: string, shoppingItemId: string): string {
+  return `shopping-${space}-${shoppingItemId}`
 }

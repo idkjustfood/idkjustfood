@@ -75,6 +75,13 @@ describe("pantry stock", () => {
     expect((await api.post("/api/pantry-stock", olivia, { name: "X", expiresOn: "2026-02-31" })).status).toBe(400)
   })
 
+  test("a new expiry date can be set, a wrong one is refused", async () => {
+    const created = await add()
+    const set = await patch(created.id, { expiresOn: "2026-12-31" })
+    expect((await body<{ item: PantryStockItem }>(set)).item.expiresOn).toBe("2026-12-31")
+    expect((await patch(created.id, { expiresOn: "2026-13-01" })).status).toBe(400)
+  })
+
   test("the expiry date can be set and cleared again", async () => {
     const created = await add({ expiresOn: "2026-12-24" })
     const set = await patch(created.id, { expiresOn: null })

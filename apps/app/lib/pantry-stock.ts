@@ -59,7 +59,10 @@ export const usePantryStockActions = stock.useActions
 // Whether ticking off a shopping item adds it to the pantry stock. A device setting, on by default.
 let addToPantry = true
 const listeners = new Set<() => void>()
+let chosen = false
 void loadAddToPantry().then((value) => {
+  // A choice made before the saved one was read wins.
+  if (chosen) return
   addToPantry = value
   for (const listener of listeners) listener()
 })
@@ -73,6 +76,7 @@ const subscribe = (listener: () => void) => {
 export const useAddToPantry = () => {
   const value = useSyncExternalStore(subscribe, () => addToPantry, () => true)
   const set = (next: boolean) => {
+    chosen = true
     addToPantry = next
     for (const listener of listeners) listener()
     void saveAddToPantry(next)

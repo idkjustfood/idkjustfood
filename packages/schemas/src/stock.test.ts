@@ -55,6 +55,7 @@ describe("pantry stock", () => {
   })
 
   test("a shopping item always gives the same pantry id", () => {
-    expect(stockIdForShoppingItem("abc")).toBe(stockIdForShoppingItem("abc"))
+    expect(stockIdForShoppingItem("u1", "abc")).toBe(stockIdForShoppingItem("u1", "abc"))
+    expect(stockIdForShoppingItem("u1", "abc")).not.toBe(stockIdForShoppingItem("u2", "abc"))
   })
 })
