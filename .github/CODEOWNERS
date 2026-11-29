@@ -1,0 +1,3 @@
+# Only a human changes the policies used by the blast-radius and compliance skills.
+/.claude/skills/blast-radius/policies/ @0clank
+/.claude/skills/compliance/policies/ @0clank
