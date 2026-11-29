@@ -11,7 +11,7 @@
 #   so no hook, agent or skill from the pull request runs. The agents are also read straight
 #   from the base commit.
 # - The agent job has a read-only token. Only the finish job, which runs no agent, can
-#   comment, label and merge.
+#   comment, label, merge and set commit statuses.
 # - Pull requests from forks are skipped: they never get the sign-in secret or a write token.
 #
 # Order: the "Pipeline" workflow (ci.yml) runs lint, test and build first. This workflow
@@ -43,6 +43,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       pull-requests: read
+      statuses: write
     outputs:
       number: ${{ steps.pr.outputs.number }}
       head_sha: ${{ steps.pr.outputs.head_sha }}
@@ -74,6 +75,22 @@ jobs:
             echo "base_sha=$(jq -r .base.sha <<< "${pr}")"
             echo "base_ref=$(jq -r .base.ref <<< "${pr}")"
           } >> "${GITHUB_OUTPUT}"
+
+      # A run started by `workflow_run` is not listed on the pull request. Commit statuses are.
+      - name: Show the checks as pending on the pull request
+        if: ${{ steps.pr.outputs.number != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          for title in 'Review' 'Security' 'Compliance' 'Blast radius'; do
+            gh api -X POST "repos/${REPO}/statuses/${HEAD_SHA}" -f state=pending \
+              -f context="PR agent / ${title}" -f description='Waiting for the PR agent' \
+              -f target_url="${RUN_URL}" > /dev/null
+          done
 
   check:
     name: Run checks
@@ -107,10 +124,10 @@ jobs:
         run: |
           set -euo pipefail
           # A mistyped variable must not break every run: use the default and warn.
-          model="${MODEL_VAR:-claude-opus-5-5}"
+          model="${MODEL_VAR:-claude-sonnet-5-5}"
           if ! [[ "${model}" =~ ^claude-(opus|sonnet|haiku|fable|mythos)(-[0-9]+)+$ ]]; then
-            echo "::warning::PR_AGENT_MODEL is '${model}', which is not a model ID (for example claude-sonnet-5-5). Using claude-opus-5-5."
-            model=claude-opus-5-5
+            echo "::warning::PR_AGENT_MODEL is '${model}', which is not a model ID (for example claude-opus-5-5). Using claude-sonnet-5-5."
+            model=claude-sonnet-5-5
           fi
           budget="${BUDGET_VAR:-10}"
           if ! [[ "${budget}" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
@@ -192,7 +209,7 @@ jobs:
           echo "subagents=${list}" >> "${GITHUB_OUTPUT}"
 
   finish:
-    name: Comment and merge
+    name: Report, comment and merge
     needs: [context, check]
     # Skipped together with `context` when a pipeline job failed.
     if: ${{ !cancelled() && needs.context.outputs.number != '' }}
@@ -202,25 +219,48 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ needs.context.outputs.head_sha }}
+      CHECK_JOB: ${{ needs.check.result }}
+      RESULT: ${{ needs.check.outputs.result }}
+      SUBAGENTS: ${{ needs.check.outputs.subagents }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - name: Check out the risk policy from the base branch
+      - name: Check out the risk policy and report script from the base branch
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.context.outputs.base_sha }}
           persist-credentials: false
-          sparse-checkout: .claude/skills/blast-radius/policies
+          sparse-checkout: |
+            .claude/skills/blast-radius/policies
+            .github/pr-agent
+
+      # One step per check, so each result is visible here and on the pull request. A step
+      # fails when its check is not clean; the other steps still run.
+      - name: Review
+        if: ${{ !cancelled() }}
+        run: bash .github/pr-agent/report-check.sh review
+
+      - name: Security
+        if: ${{ !cancelled() }}
+        run: bash .github/pr-agent/report-check.sh security
+
+      - name: Compliance
+        if: ${{ !cancelled() }}
+        run: bash .github/pr-agent/report-check.sh compliance
+
+      - name: Blast radius
+        if: ${{ !cancelled() }}
+        run: bash .github/pr-agent/report-check.sh blast_radius
 
       - name: Comment, label and merge
+        if: ${{ !cancelled() }}
         env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
           PR: ${{ needs.context.outputs.number }}
-          HEAD_SHA: ${{ needs.context.outputs.head_sha }}
-          CHECK_JOB: ${{ needs.check.result }}
-          RESULT: ${{ needs.check.outputs.result }}
-          SUBAGENTS: ${{ needs.check.outputs.subagents }}
           POLICY: .claude/skills/blast-radius/policies/risk-policy.yml
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           marker='<!-- pr-agent-report -->'

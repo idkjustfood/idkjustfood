@@ -31,16 +31,27 @@ All of these must hold. Otherwise the pull request gets a comment and the `needs
 
 Pull requests from forks are skipped.
 
+## Where the results show
+
+- **On the pull request:** four commit statuses, `PR agent / Review`, `Security`, `Compliance` and
+  `Blast radius`. They are pending while the agent runs.
+- **In the workflow run:** the job `Report, comment and merge` has one step per check, with its report.
+  A step fails when its check is not clean, so a pull request that needs a human shows a red run.
+- **As a comment:** the decision and all four reports.
+
+A run started by `workflow_run` is not listed among the pull request's own checks, which is why the
+workflow sets the statuses itself.
+
 ## Setup
 
 | Setting | Kind | Meaning |
 | --- | --- | --- |
 | `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | secret | Sign-in for Claude. One is required. |
-| `PR_AGENT_MODEL` | variable | Model ID. Default `claude-opus-5-5`. |
+| `PR_AGENT_MODEL` | variable | Model ID. Default `claude-sonnet-5-5`. |
 | `PR_AGENT_MAX_BUDGET_USD` | variable | Spending limit per run. Default `10`. |
 
 The PR agent and its agents are read from the base branch, so a change to them takes effect only
-after it is on `main`.
+after it is on `main`. The pull request that first adds the workflow shows only the pipeline.
 
 ## Policies
 
