@@ -22,7 +22,11 @@
   "area": {
     "emptyTitle": "Alle Module sind ausgeschaltet",
     "emptyMessage": "Schalte Module in den Einstellungen ein, damit sie hier erscheinen.",
-    "manage": "Module verwalten"
+    "manage": "Module verwalten",
+    "pin": "{{name}} oben anheften",
+    "unpin": "{{name}} lösen",
+    "pinned": "Angeheftet",
+    "all": "Alle"
   },
   "today": {
     "loading": "Heute wird geladen",
@@ -65,29 +69,39 @@
   "calendar": {
     "name": "Kalender",
     "description": "Kalender mit Einträgen für dich und deinen Haushalt, mit Monatsansicht.",
-    "quickAction": "Eintrag hinzufügen"
+    "quickAction": "Eintrag hinzufügen",
+    "highlight_one": "{{count}} Termin heute",
+    "highlight_other": "{{count}} Termine heute"
   },
   "tasks": {
     "name": "Aufgaben",
     "description": "To-dos, persönlich und gemeinsam.",
     "soon": "Führe To-do-Listen für dich und den Haushalt und hake sie ab.",
-    "quickAction": "Aufgabe hinzufügen"
+    "quickAction": "Aufgabe hinzufügen",
+    "highlight_one": "{{count}} Aufgabe fällig",
+    "highlight_other": "{{count}} Aufgaben fällig"
   },
   "chores": {
     "name": "Haushaltsaufgaben",
     "description": "Haushaltsaufgaben, die nach einigen Tagen wiederkommen.",
     "soon": "Teilt die Hausarbeit fair: Aufgaben wechseln und zeigen, wer als Nächstes dran ist.",
-    "quickAction": "Haushaltsaufgabe hinzufügen"
+    "quickAction": "Haushaltsaufgabe hinzufügen",
+    "highlight_one": "{{count}} Haushaltsaufgabe fällig",
+    "highlight_other": "{{count}} Haushaltsaufgaben fällig"
   },
   "planner": {
     "name": "Essensplan",
     "description": "Frühstück, Mittag und Nachmittag planen.",
-    "quickAction": "Mahlzeit planen"
+    "quickAction": "Mahlzeit planen",
+    "highlight_one": "{{count}} Mahlzeit heute",
+    "highlight_other": "{{count}} Mahlzeiten heute"
   },
   "maintenance": {
     "name": "Instandhaltung",
     "description": "Wiederkehrende Arbeiten wie Filter und Rauchmelder.",
-    "soon": "Vergiss keine wiederkehrende Arbeit im Haus: Filter, Rauchmelder und mehr."
+    "soon": "Vergiss keine wiederkehrende Arbeit im Haus: Filter, Rauchmelder und mehr.",
+    "highlight_one": "{{count}} Arbeit fällig",
+    "highlight_other": "{{count}} Arbeiten fällig"
   },
   "documents": {
     "name": "Dokumente",
@@ -108,12 +122,16 @@
   "plants": {
     "name": "Pflanzen",
     "description": "Pflanzen gießen und pflegen.",
-    "soon": "Merke dir, wann die Pflanzen Wasser brauchen."
+    "soon": "Merke dir, wann die Pflanzen Wasser brauchen.",
+    "highlight_one": "{{count}} Pflanze zu versorgen",
+    "highlight_other": "{{count}} Pflanzen zu versorgen"
   },
   "pets": {
     "name": "Haustiere",
     "description": "Haustiere versorgen.",
-    "soon": "Merke dir, wann das Haustier Pflege braucht."
+    "soon": "Merke dir, wann das Haustier Pflege braucht.",
+    "highlight_one": "{{count}} Haustieraufgabe fällig",
+    "highlight_other": "{{count}} Haustieraufgaben fällig"
   },
   "recipes": {
     "name": "Rezepte",
@@ -123,7 +141,9 @@
   "shopping": {
     "name": "Einkaufslisten",
     "description": "Persönliche und geteilte Listen, auch offline.",
-    "quickAction": "Zur Einkaufsliste hinzufügen"
+    "quickAction": "Zur Einkaufsliste hinzufügen",
+    "highlight_one": "{{count}} offene Liste",
+    "highlight_other": "{{count}} offene Listen"
   },
   "pantry": {
     "name": "Vorrat",
@@ -140,7 +160,9 @@
   },
   "bills": {
     "name": "Rechnungen und Abos",
-    "description": "Rechnungen, die wiederkommen, mit ihren Fälligkeitstagen."
+    "description": "Rechnungen, die wiederkommen, mit ihren Fälligkeitstagen.",
+    "highlight_one": "{{count}} Rechnung fällig",
+    "highlight_other": "{{count}} Rechnungen fällig"
   },
   "savings": {
     "name": "Sparziele",

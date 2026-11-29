@@ -22,7 +22,11 @@
   "area": {
     "emptyTitle": "Tutti i moduli sono disattivati",
     "emptyMessage": "Attiva i moduli nelle impostazioni per vederli qui.",
-    "manage": "Gestisci moduli"
+    "manage": "Gestisci moduli",
+    "pin": "Fissa {{name}} in alto",
+    "unpin": "Rimuovi {{name}} dai fissati",
+    "pinned": "Fissati",
+    "all": "Tutti"
   },
   "today": {
     "loading": "Caricamento di oggi",
@@ -65,29 +69,39 @@
   "calendar": {
     "name": "Calendario",
     "description": "Calendario con voci per te e per la tua casa, con vista mensile.",
-    "quickAction": "Aggiungi voce"
+    "quickAction": "Aggiungi voce",
+    "highlight_one": "{{count}} evento oggi",
+    "highlight_other": "{{count}} eventi oggi"
   },
   "tasks": {
     "name": "Attività",
     "description": "Cose da fare, personali e condivise.",
     "soon": "Tieni liste di cose da fare per te e per la famiglia e spuntale.",
-    "quickAction": "Aggiungi attività"
+    "quickAction": "Aggiungi attività",
+    "highlight_one": "{{count}} attività in scadenza",
+    "highlight_other": "{{count}} attività in scadenza"
   },
   "chores": {
     "name": "Faccende",
     "description": "Faccende di casa che tornano dopo alcuni giorni.",
     "soon": "Dividete le faccende in modo equo: ruotano e mostrano a chi tocca.",
-    "quickAction": "Aggiungi faccenda"
+    "quickAction": "Aggiungi faccenda",
+    "highlight_one": "{{count}} faccenda da fare",
+    "highlight_other": "{{count}} faccende da fare"
   },
   "planner": {
     "name": "Planner dei pasti",
     "description": "Pianifica colazione, mezzogiorno e pomeriggio.",
-    "quickAction": "Pianifica un pasto"
+    "quickAction": "Pianifica un pasto",
+    "highlight_one": "{{count}} pasto oggi",
+    "highlight_other": "{{count}} pasti oggi"
   },
   "maintenance": {
     "name": "Manutenzione della casa",
     "description": "Lavori ricorrenti come filtri e rilevatori di fumo.",
-    "soon": "Non dimenticare nessun lavoro ricorrente in casa: filtri, rilevatori di fumo e altro."
+    "soon": "Non dimenticare nessun lavoro ricorrente in casa: filtri, rilevatori di fumo e altro.",
+    "highlight_one": "{{count}} lavoro da fare",
+    "highlight_other": "{{count}} lavori da fare"
   },
   "documents": {
     "name": "Documenti",
@@ -108,12 +122,16 @@
   "plants": {
     "name": "Piante",
     "description": "Annaffia e cura le tue piante.",
-    "soon": "Ricorda quando annaffiare le piante."
+    "soon": "Ricorda quando annaffiare le piante.",
+    "highlight_one": "{{count}} pianta da curare",
+    "highlight_other": "{{count}} piante da curare"
   },
   "pets": {
     "name": "Animali",
     "description": "Prenditi cura dei tuoi animali.",
-    "soon": "Ricorda quando l'animale ha bisogno di cure."
+    "soon": "Ricorda quando l'animale ha bisogno di cure.",
+    "highlight_one": "{{count}} cura per gli animali",
+    "highlight_other": "{{count}} cure per gli animali"
   },
   "recipes": {
     "name": "Ricette",
@@ -123,7 +141,9 @@
   "shopping": {
     "name": "Liste della spesa",
     "description": "Liste personali e condivise, anche offline.",
-    "quickAction": "Aggiungi alla lista della spesa"
+    "quickAction": "Aggiungi alla lista della spesa",
+    "highlight_one": "{{count}} lista aperta",
+    "highlight_other": "{{count}} liste aperte"
   },
   "pantry": {
     "name": "Dispensa",
@@ -140,7 +160,9 @@
   },
   "bills": {
     "name": "Bollette e abbonamenti",
-    "description": "Bollette ricorrenti, con le scadenze."
+    "description": "Bollette ricorrenti, con le scadenze.",
+    "highlight_one": "{{count}} bolletta da pagare",
+    "highlight_other": "{{count}} bollette da pagare"
   },
   "savings": {
     "name": "Obiettivi di risparmio",

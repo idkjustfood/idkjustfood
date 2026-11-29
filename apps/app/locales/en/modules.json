@@ -22,7 +22,11 @@
   "area": {
     "emptyTitle": "All modules are switched off",
     "emptyMessage": "Switch modules on in the settings to see them here.",
-    "manage": "Manage modules"
+    "manage": "Manage modules",
+    "pin": "Pin {{name}} to the top",
+    "unpin": "Unpin {{name}}",
+    "pinned": "Pinned",
+    "all": "All"
   },
   "today": {
     "loading": "Loading today",
@@ -65,29 +69,39 @@
   "calendar": {
     "name": "Calendar",
     "description": "Calendar entries for you and your household, with a month view.",
-    "quickAction": "Add event"
+    "quickAction": "Add event",
+    "highlight_one": "{{count}} event today",
+    "highlight_other": "{{count}} events today"
   },
   "tasks": {
     "name": "Tasks",
     "description": "To-dos, personal and shared.",
     "soon": "Keep to-do lists for yourself and for the household, and tick them off.",
-    "quickAction": "Add task"
+    "quickAction": "Add task",
+    "highlight_one": "{{count}} task due",
+    "highlight_other": "{{count}} tasks due"
   },
   "chores": {
     "name": "Chores",
     "description": "Chores that come back after a number of days.",
     "soon": "Share the housework fairly: chores rotate and show who is next.",
-    "quickAction": "Add chore"
+    "quickAction": "Add chore",
+    "highlight_one": "{{count}} chore due",
+    "highlight_other": "{{count}} chores due"
   },
   "planner": {
     "name": "Meal planner",
     "description": "Plan breakfast, midday and afternoon meals.",
-    "quickAction": "Plan a meal"
+    "quickAction": "Plan a meal",
+    "highlight_one": "{{count}} meal today",
+    "highlight_other": "{{count}} meals today"
   },
   "maintenance": {
     "name": "Home maintenance",
     "description": "Recurring jobs like filters and smoke detectors.",
-    "soon": "Never forget a recurring job in the house: filters, smoke detectors and more."
+    "soon": "Never forget a recurring job in the house: filters, smoke detectors and more.",
+    "highlight_one": "{{count}} job due",
+    "highlight_other": "{{count}} jobs due"
   },
   "documents": {
     "name": "Documents",
@@ -108,12 +122,16 @@
   "plants": {
     "name": "Plants",
     "description": "Water and care for your plants.",
-    "soon": "Remember when to water the plants."
+    "soon": "Remember when to water the plants.",
+    "highlight_one": "{{count}} plant to care for",
+    "highlight_other": "{{count}} plants to care for"
   },
   "pets": {
     "name": "Pets",
     "description": "Care for your pets.",
-    "soon": "Remember when the pet needs care."
+    "soon": "Remember when the pet needs care.",
+    "highlight_one": "{{count}} pet task due",
+    "highlight_other": "{{count}} pet tasks due"
   },
   "recipes": {
     "name": "Recipes",
@@ -123,7 +141,9 @@
   "shopping": {
     "name": "Shopping lists",
     "description": "Personal and shared lists, also offline.",
-    "quickAction": "Add to shopping list"
+    "quickAction": "Add to shopping list",
+    "highlight_one": "{{count}} open list",
+    "highlight_other": "{{count}} open lists"
   },
   "pantry": {
     "name": "Pantry",
@@ -140,7 +160,9 @@
   },
   "bills": {
     "name": "Bills and subscriptions",
-    "description": "Bills that come back, with their due days."
+    "description": "Bills that come back, with their due days.",
+    "highlight_one": "{{count}} bill due",
+    "highlight_other": "{{count}} bills due"
   },
   "savings": {
     "name": "Savings goals",

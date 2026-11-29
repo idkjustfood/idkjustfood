@@ -22,7 +22,11 @@
   "area": {
     "emptyTitle": "Todos los módulos están desactivados",
     "emptyMessage": "Activa módulos en los ajustes para verlos aquí.",
-    "manage": "Gestionar módulos"
+    "manage": "Gestionar módulos",
+    "pin": "Fijar {{name}} arriba",
+    "unpin": "Desfijar {{name}}",
+    "pinned": "Fijados",
+    "all": "Todos"
   },
   "today": {
     "loading": "Cargando hoy",
@@ -65,29 +69,39 @@
   "calendar": {
     "name": "Calendario",
     "description": "Calendario con entradas para ti y tu hogar, con vista mensual.",
-    "quickAction": "Añadir entrada"
+    "quickAction": "Añadir entrada",
+    "highlight_one": "{{count}} evento hoy",
+    "highlight_other": "{{count}} eventos hoy"
   },
   "tasks": {
     "name": "Tareas",
     "description": "Pendientes, personales y compartidos.",
     "soon": "Lleva listas de pendientes para ti y para el hogar y márcalos como hechos.",
-    "quickAction": "Añadir tarea"
+    "quickAction": "Añadir tarea",
+    "highlight_one": "{{count}} tarea pendiente",
+    "highlight_other": "{{count}} tareas pendientes"
   },
   "chores": {
     "name": "Labores",
     "description": "Tareas del hogar que vuelven pasados unos días.",
     "soon": "Repartid las tareas del hogar con justicia: las labores rotan y muestran a quién le toca.",
-    "quickAction": "Añadir labor"
+    "quickAction": "Añadir labor",
+    "highlight_one": "{{count}} tarea del hogar pendiente",
+    "highlight_other": "{{count}} tareas del hogar pendientes"
   },
   "planner": {
     "name": "Planificador de comidas",
     "description": "Planifica desayuno, mediodía y tarde.",
-    "quickAction": "Planificar una comida"
+    "quickAction": "Planificar una comida",
+    "highlight_one": "{{count}} comida hoy",
+    "highlight_other": "{{count}} comidas hoy"
   },
   "maintenance": {
     "name": "Mantenimiento del hogar",
     "description": "Tareas periódicas como filtros y detectores de humo.",
-    "soon": "No olvides ninguna tarea periódica de la casa: filtros, detectores de humo y más."
+    "soon": "No olvides ninguna tarea periódica de la casa: filtros, detectores de humo y más.",
+    "highlight_one": "{{count}} trabajo pendiente",
+    "highlight_other": "{{count}} trabajos pendientes"
   },
   "documents": {
     "name": "Documentos",
@@ -108,12 +122,16 @@
   "plants": {
     "name": "Plantas",
     "description": "Riega y cuida tus plantas.",
-    "soon": "Recuerda cuándo regar las plantas."
+    "soon": "Recuerda cuándo regar las plantas.",
+    "highlight_one": "{{count}} planta que cuidar",
+    "highlight_other": "{{count}} plantas que cuidar"
   },
   "pets": {
     "name": "Mascotas",
     "description": "Cuida a tus mascotas.",
-    "soon": "Recuerda cuándo necesita cuidados la mascota."
+    "soon": "Recuerda cuándo necesita cuidados la mascota.",
+    "highlight_one": "{{count}} cuidado de mascota pendiente",
+    "highlight_other": "{{count}} cuidados de mascotas pendientes"
   },
   "recipes": {
     "name": "Recetas",
@@ -123,7 +141,9 @@
   "shopping": {
     "name": "Listas de la compra",
     "description": "Listas personales y compartidas, también sin conexión.",
-    "quickAction": "Añadir a la lista de la compra"
+    "quickAction": "Añadir a la lista de la compra",
+    "highlight_one": "{{count}} lista abierta",
+    "highlight_other": "{{count}} listas abiertas"
   },
   "pantry": {
     "name": "Despensa",
@@ -140,7 +160,9 @@
   },
   "bills": {
     "name": "Facturas y suscripciones",
-    "description": "Facturas que se repiten, con sus fechas de vencimiento."
+    "description": "Facturas que se repiten, con sus fechas de vencimiento.",
+    "highlight_one": "{{count}} factura por pagar",
+    "highlight_other": "{{count}} facturas por pagar"
   },
   "savings": {
     "name": "Metas de ahorro",

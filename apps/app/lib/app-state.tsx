@@ -12,14 +12,17 @@ import {
 import type { Units } from "@/lib/format"
 import type { Space } from "@/lib/mock-data"
 import i18n, { deviceLanguage, supportedLanguages } from "@/lib/i18n"
+import { parsePinned, togglePin } from "@/lib/area-hub"
 import { parseDisabled, toggleModule } from "@/lib/modules"
 import {
   loadDisabledModules,
+  loadPinnedModules,
   loadLanguage,
   loadSpace,
   loadTheme,
   loadUnits,
   saveDisabledModules,
+  savePinnedModules,
   saveLanguage,
   saveSpace,
   saveTheme,
@@ -56,6 +59,10 @@ type AppState = {
   /** Ids of the modules switched off. Remembered on this device (see `lib/modules.ts`). */
   disabledModules: string[]
   setModuleEnabled: (id: string, on: boolean) => void
+  /** Ids of the modules pinned to the top of their area, in pin order. Remembered on this device. */
+  pinnedModules: string[]
+  /** Pins a module, or unpins it when it is already pinned. */
+  togglePinned: (id: string) => void
   listState: ListState
   setListState: (value: ListState) => void
   offline: boolean
@@ -75,6 +82,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [themeId, setThemeIdState] = useState(DEFAULT_THEME_ID)
   const [householdId, setHouseholdIdState] = useState<string | null>(null)
   const [disabledModules, setDisabledModules] = useState<string[]>([])
+  const [pinnedModules, setPinnedModules] = useState<string[]>([])
   const [listState, setListState] = useState<ListState>("ready")
   const [offline, setOffline] = useState(false)
   const space: Space = householdId ? "household" : "personal"
@@ -137,6 +145,22 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  // So do the pinned modules.
+  useEffect(() => {
+    loadPinnedModules().then((saved) => {
+      const ids = parsePinned(saved)
+      // A pin made before the saved value arrived is kept.
+      if (ids.length) setPinnedModules((now) => [...new Set([...ids, ...now])])
+    })
+  }, [])
+  const togglePinned = useCallback((id: string) => {
+    setPinnedModules((now) => {
+      const next = togglePin(now, id)
+      void savePinnedModules(next)
+      return next
+    })
+  }, [])
+
   // So does the selected space. A choice made before it has loaded wins.
   const touched = useRef(false)
   useEffect(() => {
@@ -172,6 +196,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       fallBackToPersonal,
       disabledModules,
       setModuleEnabled,
+      pinnedModules,
+      togglePinned,
       listState,
       setListState,
       offline,
@@ -192,6 +218,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       fallBackToPersonal,
       disabledModules,
       setModuleEnabled,
+      pinnedModules,
+      togglePinned,
       listState,
       offline,
     ]
