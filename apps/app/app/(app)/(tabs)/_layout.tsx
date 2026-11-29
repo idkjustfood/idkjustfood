@@ -32,6 +32,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="shopping" />
         <Tabs.Screen name="add" />
         <Tabs.Screen name="planner" />
+        <Tabs.Screen name="dinner" />
         <Tabs.Screen name="calendar" />
         <Tabs.Screen name="tasks" />
         <Tabs.Screen name="motivation" />
@@ -40,6 +41,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="plants" />
         <Tabs.Screen name="pets" />
         <Tabs.Screen name="inventory" />
+        <Tabs.Screen name="pantry-stock" />
         <Tabs.Screen name="contacts" />
         <Tabs.Screen name="documents" />
         <Tabs.Screen name="expenses" />

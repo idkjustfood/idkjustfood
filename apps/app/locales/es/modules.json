@@ -100,6 +100,11 @@
     "highlight_one": "{{count}} comida hoy",
     "highlight_other": "{{count}} comidas hoy"
   },
+  "dinner": {
+    "name": "¿Qué hay de cena?",
+    "description": "Desliza recetas guardadas, solo o en grupo.",
+    "quickAction": "Elegir la cena"
+  },
   "maintenance": {
     "name": "Mantenimiento del hogar",
     "description": "Tareas periódicas como filtros y detectores de humo.",
@@ -152,6 +157,10 @@
   "pantry": {
     "name": "Despensa",
     "description": "Básicos que siempre tienes en casa."
+  },
+  "pantryStock": {
+    "name": "Despensa",
+    "description": "La comida en casa y cuándo caduca."
   },
   "budget": {
     "name": "Presupuesto",

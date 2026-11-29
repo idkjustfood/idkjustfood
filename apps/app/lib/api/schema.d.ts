@@ -6013,6 +6013,247 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/pantry-stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List pantry stock
+         * @description Your own items and the items of your households. With `householdId`, only the items of that household.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    householdId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The items */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: components["schemas"]["PantryStockItem"][];
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you are not a member */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Add a pantry item
+         * @description `householdId` shares the item with a household; without it the item is personal. You may choose the `id`. Sending an id that already exists returns that item and changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PantryStockItemInput"];
+                };
+            };
+            responses: {
+                /** @description Added, or already there */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            item: components["schemas"]["PantryStockItem"];
+                        };
+                    };
+                };
+                /** @description Invalid item */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you are not a member */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description That id is already used by someone else's item */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pantry-stock/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a pantry item
+         * @description Everyone who can see the item can delete it.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    itemId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The item doesn't exist, or you can't see it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a pantry item
+         * @description Everyone who can see the item can change it.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    itemId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PantryStockItemUpdate"];
+                };
+            };
+            responses: {
+                /** @description The changed item */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            item: components["schemas"]["PantryStockItem"];
+                        };
+                    };
+                };
+                /** @description Invalid change */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The item doesn't exist, or you can't see it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/api/meal-plans": {
         parameters: {
             query?: never;
@@ -6889,6 +7130,434 @@ export interface paths {
                 };
                 /** @description The plan or the list doesn't exist, or you can't see it */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dinner-rounds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List your dinner rounds
+         * @description The rounds of your own space, or of a household you are in.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The household's rounds. Leave out for your own. */
+                    householdId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Rounds, oldest first */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            rounds: components["schemas"]["DinnerRound"][];
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you are not a member */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Start a dinner round
+         * @description A round is a deck of your saved recipes to swipe through, alone or with a household. `tag` and `maxMinutes` narrow the deck. No AI is used.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DinnerRoundInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            round: components["schemas"]["DinnerRound"];
+                        };
+                    };
+                };
+                /** @description Invalid round */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you are not a member */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description That id is already used by another round */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dinner-rounds/{roundId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a round: your deck, who swiped and the matches
+         * @description The deck holds the recipes you haven't swiped yet, so a skipped recipe doesn't come back. A match is a recipe every participant liked; in a household it needs two participants.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    roundId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The round */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DinnerRoundDetail"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The round doesn't exist, or you can't see it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /**
+         * End a round
+         * @description Only the person who started it, or a household owner or admin, can end it.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    roundId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Only who started the round can end it */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The round doesn't exist, or you can't see it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Narrow the deck
+         * @description Changes the tag and the longest time. Swipes already made are kept.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    roundId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DinnerFilters"];
+                };
+            };
+            responses: {
+                /** @description The round */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            round: components["schemas"]["DinnerRound"];
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The round doesn't exist, or you can't see it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/dinner-rounds/{roundId}/votes/{recipeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Like or skip a recipe
+         * @description Sending another answer for the same recipe changes your vote.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    roundId: string;
+                    recipeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DinnerVote"];
+                };
+            };
+            responses: {
+                /** @description Saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            liked: boolean;
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The round or the recipe isn't there, or you can't see it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dinner-rounds/{roundId}/matches/{recipeId}/choose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put a match in the meal plan
+         * @description Adds the recipe to a slot of a meal plan (dinner is `afternoon`). Meals that are planned already stay. With `onlyIfEmpty` the slot must be empty, otherwise nothing is changed.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    roundId: string;
+                    recipeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChooseMatch"];
+                };
+            };
+            responses: {
+                /** @description Planned */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            planId: string;
+                            date: string;
+                            slot: string;
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The round, the match or the plan isn't there, or you can't use it */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description The slot is not empty */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -8337,6 +9006,32 @@ export interface components {
             /** @enum {string} */
             language?: "en" | "de" | "es" | "fr" | "it";
         };
+        PantryStockItem: {
+            id: string;
+            name: string;
+            quantity: number | null;
+            /** @enum {string|null} */
+            unit: "g" | "kg" | "mg" | "ml" | "l" | "tsp" | "tbsp" | "cup" | "oz" | "lb" | "fl_oz" | "piece" | "pinch" | "clove" | "bunch" | "slice" | "can" | "pack" | null;
+            expiresOn: string | null;
+            householdId: string | null;
+            createdAt: string;
+        };
+        PantryStockItemInput: {
+            id?: string;
+            name: string;
+            quantity?: number | null;
+            /** @enum {string|null} */
+            unit?: "g" | "kg" | "mg" | "ml" | "l" | "tsp" | "tbsp" | "cup" | "oz" | "lb" | "fl_oz" | "piece" | "pinch" | "clove" | "bunch" | "slice" | "can" | "pack" | null;
+            expiresOn?: string | null;
+            householdId?: string | null;
+        };
+        PantryStockItemUpdate: {
+            name?: string;
+            quantity?: number | null;
+            /** @enum {string|null} */
+            unit?: "g" | "kg" | "mg" | "ml" | "l" | "tsp" | "tbsp" | "cup" | "oz" | "lb" | "fl_oz" | "piece" | "pinch" | "clove" | "bunch" | "slice" | "can" | "pack" | null;
+            expiresOn?: string | null;
+        };
         MealPlan: {
             id: string;
             name: string;
@@ -8476,6 +9171,74 @@ export interface components {
             listId: string;
             from?: string;
             to?: string;
+        };
+        DinnerRound: {
+            id: string;
+            householdId: string | null;
+            tag: string | null;
+            maxMinutes: number | null;
+            createdAt: string;
+        };
+        DinnerRoundInput: {
+            /** @enum {string|null} */
+            tag?: "italian" | "french" | "spanish" | "greek" | "mediterranean" | "german" | "american" | "mexican" | "turkish" | "middle_eastern" | "indian" | "thai" | "vietnamese" | "chinese" | "japanese" | "korean" | "pasta" | "pizza" | "salad" | "soup" | "stew" | "curry" | "rice" | "noodles" | "burger" | "sandwich" | "bread" | "bake" | "sauce" | "dessert" | "cake" | "drink" | "vegetarian" | "vegan" | "gluten_free" | "dairy_free" | "high_protein" | "low_carb" | "low_calorie" | "low_fat" | "under_15_min" | "under_30_min" | "under_45_min" | "under_60_min" | "under_90_min" | "breakfast" | "midday" | "afternoon" | "snack" | null;
+            maxMinutes?: number | null;
+            id?: string;
+            householdId?: string | null;
+        };
+        DinnerRoundDetail: {
+            round: {
+                id: string;
+                householdId: string | null;
+                tag: string | null;
+                maxMinutes: number | null;
+                createdAt: string;
+            };
+            deck: {
+                id: string;
+                title: string;
+                description: string;
+                tags: string[];
+                prepMinutes: number | null;
+                cookMinutes: number | null;
+                servings: number;
+            }[];
+            participants: {
+                userId: string;
+                name: string;
+            }[];
+            matches: {
+                id: string;
+                title: string;
+                description: string;
+                tags: string[];
+                prepMinutes: number | null;
+                cookMinutes: number | null;
+                servings: number;
+            }[];
+            swiped: number;
+            total: number;
+        };
+        DinnerFilters: {
+            /** @enum {string|null} */
+            tag?: "italian" | "french" | "spanish" | "greek" | "mediterranean" | "german" | "american" | "mexican" | "turkish" | "middle_eastern" | "indian" | "thai" | "vietnamese" | "chinese" | "japanese" | "korean" | "pasta" | "pizza" | "salad" | "soup" | "stew" | "curry" | "rice" | "noodles" | "burger" | "sandwich" | "bread" | "bake" | "sauce" | "dessert" | "cake" | "drink" | "vegetarian" | "vegan" | "gluten_free" | "dairy_free" | "high_protein" | "low_carb" | "low_calorie" | "low_fat" | "under_15_min" | "under_30_min" | "under_45_min" | "under_60_min" | "under_90_min" | "breakfast" | "midday" | "afternoon" | "snack" | null;
+            maxMinutes?: number | null;
+        };
+        DinnerVote: {
+            like: boolean;
+        };
+        ChooseMatch: {
+            planId: string;
+            date: string;
+            /**
+             * @default afternoon
+             * @enum {string}
+             */
+            slot: "breakfast" | "midday" | "afternoon";
+            /** @default 2 */
+            servings: number;
+            /** @default false */
+            onlyIfEmpty: boolean;
         };
         ReceiptUpload: {
             /**

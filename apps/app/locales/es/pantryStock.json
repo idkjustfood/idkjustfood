@@ -1,0 +1,47 @@
+{
+  "title": "Despensa",
+  "ownItems": "Tu propia comida en casa",
+  "sharedWith": "Compartido con {{name}}",
+  "add": "Añadir alimento",
+  "loading": "Cargando la despensa",
+  "search": "Buscar alimentos",
+  "expires": "Caduca el {{date}}",
+  "expired": "Caducado",
+  "today": "Hoy",
+  "inDays_one": "En {{count}} día",
+  "inDays_other": "En {{count}} días",
+  "fromShopping": "Añadir lo marcado en la compra",
+  "fromShoppingHint": "Cuando marcas un artículo en una lista de la compra, se añade aquí. Después puedes poner una fecha de caducidad.",
+  "noMatch": {
+    "title": "No se encontró nada",
+    "message": "Ningún alimento coincide con tu búsqueda."
+  },
+  "loadError": {
+    "title": "No se pudo cargar la despensa",
+    "message": "Tu despensa se guarda en este teléfono una vez cargada. Inténtalo de nuevo cuando tengas conexión."
+  },
+  "empty": {
+    "title": "Aún no hay nada",
+    "message": "Añade la comida que tienes en casa y cuándo caduca, o marca artículos en una lista de la compra."
+  },
+  "form": {
+    "newTitle": "Nuevo alimento",
+    "editTitle": "Editar alimento",
+    "name": "Nombre",
+    "placeholder": "Por ejemplo: Leche",
+    "amount": "Cantidad",
+    "unit": "Unidad",
+    "amountError": "Escribe un número, como 500 o 1,5.",
+    "expiresOn": "Caduca el (AAAA-MM-DD)",
+    "datePlaceholder": "2026-12-24",
+    "dateError": "Escribe una fecha real como 2026-12-24 o déjalo vacío.",
+    "inDays_one": "En {{count}} día",
+    "inDays_other": "En {{count}} días",
+    "noDate": "Sin fecha",
+    "visiblePersonal": "Solo tú puedes verlo.",
+    "visibleHousehold": "Todos en {{name}} pueden verlo y cambiarlo.",
+    "create": "Añadir",
+    "save": "Guardar",
+    "delete": "Eliminar"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Garde-manger",
+  "ownItems": "Vos propres aliments à la maison",
+  "sharedWith": "Partagé avec {{name}}",
+  "add": "Ajouter un aliment",
+  "loading": "Chargement du garde-manger",
+  "search": "Rechercher un aliment",
+  "expires": "Expire le {{date}}",
+  "expired": "Périmé",
+  "today": "Aujourd'hui",
+  "inDays_one": "Dans {{count}} jour",
+  "inDays_other": "Dans {{count}} jours",
+  "fromShopping": "Ajouter les articles cochés des courses",
+  "fromShoppingHint": "Quand vous cochez un article d'une liste de courses, il est ajouté ici. Vous pouvez ensuite indiquer une date de péremption.",
+  "noMatch": {
+    "title": "Aucun résultat",
+    "message": "Aucun aliment ne correspond à votre recherche."
+  },
+  "loadError": {
+    "title": "Impossible de charger le garde-manger",
+    "message": "Votre garde-manger est enregistré sur ce téléphone une fois chargé. Réessayez quand vous êtes en ligne."
+  },
+  "empty": {
+    "title": "Rien pour l'instant",
+    "message": "Ajoutez ce que vous avez à la maison et sa date de péremption, ou cochez des articles d'une liste de courses."
+  },
+  "form": {
+    "newTitle": "Nouvel aliment",
+    "editTitle": "Modifier l'aliment",
+    "name": "Nom",
+    "placeholder": "Par exemple : Lait",
+    "amount": "Quantité",
+    "unit": "Unité",
+    "amountError": "Saisissez un nombre, comme 500 ou 1,5.",
+    "expiresOn": "Expire le (AAAA-MM-JJ)",
+    "datePlaceholder": "2026-12-24",
+    "dateError": "Saisissez une vraie date comme 2026-12-24, ou laissez vide.",
+    "inDays_one": "Dans {{count}} jour",
+    "inDays_other": "Dans {{count}} jours",
+    "noDate": "Pas de date",
+    "visiblePersonal": "Vous seul pouvez le voir.",
+    "visibleHousehold": "Tous les membres de {{name}} peuvent le voir et le modifier.",
+    "create": "Ajouter",
+    "save": "Enregistrer",
+    "delete": "Supprimer"
+  }
+}

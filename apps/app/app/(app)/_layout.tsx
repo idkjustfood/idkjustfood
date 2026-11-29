@@ -10,6 +10,7 @@ import { MotivationProvider } from "@/lib/gamification"
 import { InventoryProvider } from "@/lib/inventory"
 import { MoneyProvider } from "@/lib/money"
 import { NoteProvider } from "@/lib/notes"
+import { PantryStockProvider } from "@/lib/pantry-stock"
 import { takePendingInvite } from "@/lib/pending-invite"
 import { linkFromShare, methodForLink, textFromShare } from "@/lib/shared-link"
 import { ShoppingProvider } from "@/lib/shopping"
@@ -60,6 +61,7 @@ export default function AppLayout() {
       <CalendarProvider>
       <TodoProvider>
       <InventoryProvider>
+      <PantryStockProvider>
       <ContactProvider>
       <MoneyProvider>
       <NoteProvider>
@@ -82,6 +84,7 @@ export default function AppLayout() {
       </NoteProvider>
       </MoneyProvider>
       </ContactProvider>
+      </PantryStockProvider>
       </InventoryProvider>
       </TodoProvider>
       </CalendarProvider>

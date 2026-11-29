@@ -100,6 +100,11 @@
     "highlight_one": "{{count}} meal today",
     "highlight_other": "{{count}} meals today"
   },
+  "dinner": {
+    "name": "What's for dinner",
+    "description": "Swipe saved recipes, alone or together.",
+    "quickAction": "Pick tonight's dinner"
+  },
   "maintenance": {
     "name": "Home maintenance",
     "description": "Recurring jobs like filters and smoke detectors.",
@@ -152,6 +157,10 @@
   "pantry": {
     "name": "Pantry",
     "description": "Staples you always have at home."
+  },
+  "pantryStock": {
+    "name": "Pantry stock",
+    "description": "Food at home and when it expires."
   },
   "budget": {
     "name": "Budget",

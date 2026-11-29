@@ -100,6 +100,11 @@
     "highlight_one": "{{count}} repas aujourd’hui",
     "highlight_other": "{{count}} repas aujourd’hui"
   },
+  "dinner": {
+    "name": "Qu'est-ce qu'on mange",
+    "description": "Fais défiler les recettes enregistrées, seul ou à plusieurs.",
+    "quickAction": "Choisir le dîner"
+  },
   "maintenance": {
     "name": "Entretien de la maison",
     "description": "Travaux récurrents comme les filtres et les détecteurs de fumée.",
@@ -152,6 +157,10 @@
   "pantry": {
     "name": "Garde-manger",
     "description": "Les basiques toujours à la maison."
+  },
+  "pantryStock": {
+    "name": "Garde-manger",
+    "description": "Les aliments à la maison et leur date de péremption."
   },
   "budget": {
     "name": "Budget",

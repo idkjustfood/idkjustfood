@@ -15,6 +15,7 @@ import { contactRoutes } from "./contacts/routes.js"
 import { noteRoutes } from "./notes/routes.js"
 import { wishlistRoutes } from "./wishlists/routes.js"
 import { inventoryRoutes } from "./inventory/routes.js"
+import { pantryStockRoutes } from "./pantry/stock-routes.js"
 import { choreRoutes } from "./chores/routes.js"
 import { completeRoutes } from "./recipes/complete.js"
 import { fileRoutes } from "./files/routes.js"
@@ -26,6 +27,7 @@ import {
   requestLogging,
   type LogVariables,
 } from "./logging.js"
+import { dinnerSwipeRoutes } from "./dinner-swipe/routes.js"
 import { plannerRoutes } from "./planner/routes.js"
 import { recipeRoutes } from "./recipes/routes.js"
 import { pantryRoutes } from "./pantry/routes.js"
@@ -126,9 +128,14 @@ export function createApp(db: Database, env: AuthEnv, deps: AppDeps = {}) {
 
   // Pantry staples: what a person or household always has at home.
   app.route("/api", pantryRoutes(db, auth))
+  // Pantry stock: food at home with optional expiry dates, personal or for a household.
+  app.route("/api", pantryStockRoutes(db, auth))
 
   // Meal plans: personal or household, three meals a day for any number of weeks.
   app.route("/api", plannerRoutes(db, auth))
+
+  // "What's for dinner": swipe saved recipes alone or with a household, matches go to the plan.
+  app.route("/api", dinnerSwipeRoutes(db, auth))
 
   // Receipts: a photo is stored and the extractions service reads the shop, the date and the total.
   app.route("/api", receiptRoutes(db, auth, env, extractions, deps.storage))

@@ -1,0 +1,47 @@
+{
+  "title": "Vorrat",
+  "ownItems": "Dein eigener Vorrat",
+  "sharedWith": "Geteilt mit {{name}}",
+  "add": "Lebensmittel hinzufügen",
+  "loading": "Vorrat wird geladen",
+  "search": "Lebensmittel suchen",
+  "expires": "Läuft ab am {{date}}",
+  "expired": "Abgelaufen",
+  "today": "Heute",
+  "inDays_one": "In {{count}} Tag",
+  "inDays_other": "In {{count}} Tagen",
+  "fromShopping": "Abgehakte Einkäufe übernehmen",
+  "fromShoppingHint": "Wenn du auf einer Einkaufsliste etwas abhakst, landet es hier. Ein Ablaufdatum kannst du danach eintragen.",
+  "noMatch": {
+    "title": "Nichts gefunden",
+    "message": "Kein Lebensmittel passt zu deiner Suche."
+  },
+  "loadError": {
+    "title": "Vorrat konnte nicht geladen werden",
+    "message": "Dein Vorrat wird auf diesem Handy gespeichert, sobald er geladen ist. Versuche es erneut, wenn du online bist."
+  },
+  "empty": {
+    "title": "Noch nichts da",
+    "message": "Trage ein, was du zu Hause hast und wann es abläuft, oder hake Artikel auf einer Einkaufsliste ab."
+  },
+  "form": {
+    "newTitle": "Neues Lebensmittel",
+    "editTitle": "Lebensmittel bearbeiten",
+    "name": "Name",
+    "placeholder": "Zum Beispiel: Milch",
+    "amount": "Menge",
+    "unit": "Einheit",
+    "amountError": "Gib eine Zahl ein, etwa 500 oder 1,5.",
+    "expiresOn": "Läuft ab am (JJJJ-MM-TT)",
+    "datePlaceholder": "2026-12-24",
+    "dateError": "Gib ein echtes Datum wie 2026-12-24 ein oder lass das Feld leer.",
+    "inDays_one": "In {{count}} Tag",
+    "inDays_other": "In {{count}} Tagen",
+    "noDate": "Kein Datum",
+    "visiblePersonal": "Nur du siehst das.",
+    "visibleHousehold": "Alle in {{name}} können das sehen und ändern.",
+    "create": "Hinzufügen",
+    "save": "Speichern",
+    "delete": "Löschen"
+  }
+}
