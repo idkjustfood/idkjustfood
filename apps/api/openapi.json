@@ -3886,6 +3886,409 @@
           "listId"
         ]
       },
+      "DinnerRound": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "householdId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "maxMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "householdId",
+          "tag",
+          "maxMinutes",
+          "createdAt"
+        ]
+      },
+      "DinnerRoundInput": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "italian",
+              "french",
+              "spanish",
+              "greek",
+              "mediterranean",
+              "german",
+              "american",
+              "mexican",
+              "turkish",
+              "middle_eastern",
+              "indian",
+              "thai",
+              "vietnamese",
+              "chinese",
+              "japanese",
+              "korean",
+              "pasta",
+              "pizza",
+              "salad",
+              "soup",
+              "stew",
+              "curry",
+              "rice",
+              "noodles",
+              "burger",
+              "sandwich",
+              "bread",
+              "bake",
+              "sauce",
+              "dessert",
+              "cake",
+              "drink",
+              "vegetarian",
+              "vegan",
+              "gluten_free",
+              "dairy_free",
+              "high_protein",
+              "low_carb",
+              "low_calorie",
+              "low_fat",
+              "under_15_min",
+              "under_30_min",
+              "under_45_min",
+              "under_60_min",
+              "under_90_min",
+              "breakfast",
+              "midday",
+              "afternoon",
+              "snack",
+              null
+            ]
+          },
+          "maxMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "householdId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DinnerRoundDetail": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "householdId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tag": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "maxMinutes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "householdId",
+              "tag",
+              "maxMinutes",
+              "createdAt"
+            ]
+          },
+          "deck": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prepMinutes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "cookMinutes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "tags",
+                "prepMinutes",
+                "cookMinutes",
+                "servings"
+              ]
+            }
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "userId",
+                "name"
+              ]
+            }
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "prepMinutes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "cookMinutes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "tags",
+                "prepMinutes",
+                "cookMinutes",
+                "servings"
+              ]
+            }
+          },
+          "swiped": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "round",
+          "deck",
+          "participants",
+          "matches",
+          "swiped",
+          "total"
+        ]
+      },
+      "DinnerFilters": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "italian",
+              "french",
+              "spanish",
+              "greek",
+              "mediterranean",
+              "german",
+              "american",
+              "mexican",
+              "turkish",
+              "middle_eastern",
+              "indian",
+              "thai",
+              "vietnamese",
+              "chinese",
+              "japanese",
+              "korean",
+              "pasta",
+              "pizza",
+              "salad",
+              "soup",
+              "stew",
+              "curry",
+              "rice",
+              "noodles",
+              "burger",
+              "sandwich",
+              "bread",
+              "bake",
+              "sauce",
+              "dessert",
+              "cake",
+              "drink",
+              "vegetarian",
+              "vegan",
+              "gluten_free",
+              "dairy_free",
+              "high_protein",
+              "low_carb",
+              "low_calorie",
+              "low_fat",
+              "under_15_min",
+              "under_30_min",
+              "under_45_min",
+              "under_60_min",
+              "under_90_min",
+              "breakfast",
+              "midday",
+              "afternoon",
+              "snack",
+              null
+            ]
+          },
+          "maxMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 1000
+          }
+        }
+      },
+      "DinnerVote": {
+        "type": "object",
+        "properties": {
+          "like": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "like"
+        ]
+      },
+      "ChooseMatch": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "midday",
+              "afternoon"
+            ],
+            "default": "afternoon"
+          },
+          "servings": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 2
+          },
+          "onlyIfEmpty": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "planId",
+          "date"
+        ]
+      },
       "ReceiptUpload": {
         "type": "object",
         "properties": {
@@ -12549,6 +12952,524 @@
           },
           "404": {
             "description": "The plan or the list doesn't exist, or you can't see it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dinner-rounds": {
+      "get": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "List your dinner rounds",
+        "description": "The rounds of your own space, or of a household you are in.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "The household's rounds. Leave out for your own."
+            },
+            "required": false,
+            "description": "The household's rounds. Leave out for your own.",
+            "name": "householdId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rounds, oldest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rounds": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DinnerRound"
+                      }
+                    }
+                  },
+                  "required": [
+                    "rounds"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Household not found, or you are not a member",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Start a dinner round",
+        "description": "A round is a deck of your saved recipes to swipe through, alone or with a household. `tag` and `maxMinutes` narrow the deck. No AI is used.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DinnerRoundInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "round": {
+                      "$ref": "#/components/schemas/DinnerRound"
+                    }
+                  },
+                  "required": [
+                    "round"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid round",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Household not found, or you are not a member",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "That id is already used by another round",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dinner-rounds/{roundId}": {
+      "get": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Get a round: your deck, who swiped and the matches",
+        "description": "The deck holds the recipes you haven't swiped yet, so a skipped recipe doesn't come back. A match is a recipe every participant liked; in a household it needs two participants.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "roundId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The round",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DinnerRoundDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The round doesn't exist, or you can't see it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Narrow the deck",
+        "description": "Changes the tag and the longest time. Swipes already made are kept.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "roundId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DinnerFilters"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The round",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "round": {
+                      "$ref": "#/components/schemas/DinnerRound"
+                    }
+                  },
+                  "required": [
+                    "round"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The round doesn't exist, or you can't see it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "End a round",
+        "description": "Only the person who started it, or a household owner or admin, can end it.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "roundId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only who started the round can end it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The round doesn't exist, or you can't see it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dinner-rounds/{roundId}/votes/{recipeId}": {
+      "put": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Like or skip a recipe",
+        "description": "Sending another answer for the same recipe changes your vote.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "roundId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "recipeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DinnerVote"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "liked": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "liked"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The round or the recipe isn't there, or you can't see it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dinner-rounds/{roundId}/matches/{recipeId}/choose": {
+      "post": {
+        "tags": [
+          "Dinner swipe"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Put a match in the meal plan",
+        "description": "Adds the recipe to a slot of a meal plan (dinner is `afternoon`). Meals that are planned already stay. With `onlyIfEmpty` the slot must be empty, otherwise nothing is changed.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "roundId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "recipeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChooseMatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Planned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "planId": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "slot": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "planId",
+                    "date",
+                    "slot"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The round, the match or the plan isn't there, or you can't use it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The slot is not empty",
             "content": {
               "application/json": {
                 "schema": {

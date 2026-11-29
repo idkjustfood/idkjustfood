@@ -137,6 +137,13 @@ export const modules: readonly AppModule[] = [
     highlight: true,
   },
   {
+    id: "dinner",
+    area: "food",
+    route: "/dinner",
+    built: true,
+    quickAction: { route: "/dinner" },
+  },
+  {
     id: "shopping",
     area: "food",
     route: "/shopping",
@@ -300,6 +307,7 @@ export function areaOfRoute(
     case "shopping":
     case "add":
     case "planner":
+    case "dinner":
     case "pantry-stock":
       return "food"
     case "calendar":

@@ -1,0 +1,71 @@
+{
+  "title": "What's for dinner",
+  "ownDeck": "Swipe through your saved recipes",
+  "sharedWith": "Swiping with {{name}}",
+  "loading": "Loading your recipes",
+  "loadError": {
+    "title": "Could not load the swipe deck",
+    "message": "Check your connection and try again."
+  },
+  "start": {
+    "title": "Can't decide?",
+    "message": "Swipe through your saved recipes. Like or skip each one. With a household, a recipe everyone likes becomes a match.",
+    "button": "Start swiping"
+  },
+  "noRecipes": {
+    "title": "No recipes to swipe",
+    "message": "Save some recipes first, or widen the filters."
+  },
+  "filters": {
+    "open": "Narrow the deck",
+    "title": "Narrow the deck",
+    "tag": "Tag",
+    "anyTag": "Any tag",
+    "time": "Longest time",
+    "anyTime": "Any time",
+    "apply": "Apply"
+  },
+  "card": {
+    "minutes": "{{time}}",
+    "noTime": "No time given",
+    "servings_one": "{{count}} serving",
+    "servings_other": "{{count}} servings"
+  },
+  "deck": {
+    "like": "Like",
+    "skip": "Skip",
+    "hint": "Swipe right to like, left to skip, or use the buttons.",
+    "progress": "{{done}} of {{total}} swiped",
+    "likeLabel": "Like {{title}}",
+    "skipLabel": "Skip {{title}}",
+    "doneTitle": "You've swiped everything",
+    "doneAlone": "Your likes are below. Start a new round to see skipped recipes again.",
+    "doneShared": "Waiting for the others. Matches show up below when everyone has liked a recipe.",
+    "error": "Could not save your answer. Try again."
+  },
+  "participants": "Swiping: {{names}}",
+  "matches": {
+    "title": "Matches",
+    "none": "No matches yet.",
+    "waiting": "A match needs at least two people to swipe.",
+    "tonight": "Cook tonight",
+    "pick": "Pick a day"
+  },
+  "choose": {
+    "title": "Plan {{title}}",
+    "day": "Day",
+    "slot": "Meal",
+    "add": "Fill this slot",
+    "noPlan": "Make a meal plan first in the meal planner.",
+    "plan": "Meal plan",
+    "full": "That slot already has a meal. Pick another one.",
+    "error": "Could not plan this recipe."
+  },
+  "end": {
+    "button": "End this round",
+    "title": "End this round?",
+    "message": "The swipes of everyone are removed.",
+    "confirm": "End round"
+  },
+  "cancel": "Cancel"
+}

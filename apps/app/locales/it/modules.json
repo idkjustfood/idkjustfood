@@ -96,6 +96,11 @@
     "highlight_one": "{{count}} pasto oggi",
     "highlight_other": "{{count}} pasti oggi"
   },
+  "dinner": {
+    "name": "Cosa c'è per cena",
+    "description": "Scorri le ricette salvate, da solo o insieme.",
+    "quickAction": "Scegli la cena"
+  },
   "maintenance": {
     "name": "Manutenzione della casa",
     "description": "Lavori ricorrenti come filtri e rilevatori di fumo.",

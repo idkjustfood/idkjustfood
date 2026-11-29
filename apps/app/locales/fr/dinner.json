@@ -1,0 +1,71 @@
+{
+  "title": "Qu'est-ce qu'on mange ce soir",
+  "ownDeck": "Fais défiler tes recettes enregistrées",
+  "sharedWith": "On swipe avec {{name}}",
+  "loading": "Chargement de tes recettes",
+  "loadError": {
+    "title": "Impossible de charger le paquet",
+    "message": "Vérifie ta connexion et réessaie."
+  },
+  "start": {
+    "title": "Pas d'idée ?",
+    "message": "Fais défiler tes recettes enregistrées. Aime ou passe chacune. Dans un foyer, une recette que tout le monde aime devient un match.",
+    "button": "Commencer"
+  },
+  "noRecipes": {
+    "title": "Aucune recette à swiper",
+    "message": "Enregistre d'abord des recettes ou élargis les filtres."
+  },
+  "filters": {
+    "open": "Affiner le paquet",
+    "title": "Affiner le paquet",
+    "tag": "Étiquette",
+    "anyTag": "Toute étiquette",
+    "time": "Durée maximale",
+    "anyTime": "Toute durée",
+    "apply": "Appliquer"
+  },
+  "card": {
+    "minutes": "{{time}}",
+    "noTime": "Durée non indiquée",
+    "servings_one": "{{count}} portion",
+    "servings_other": "{{count}} portions"
+  },
+  "deck": {
+    "like": "J'aime",
+    "skip": "Passer",
+    "hint": "Glisse à droite pour aimer, à gauche pour passer, ou utilise les boutons.",
+    "progress": "{{done}} sur {{total}} swipées",
+    "likeLabel": "Aimer {{title}}",
+    "skipLabel": "Passer {{title}}",
+    "doneTitle": "Tu as tout parcouru",
+    "doneAlone": "Tes recettes aimées sont ci-dessous. Lance une nouvelle manche pour revoir celles que tu as passées.",
+    "doneShared": "On attend les autres. Les matchs apparaissent ci-dessous quand tout le monde aime une recette.",
+    "error": "Impossible d'enregistrer ta réponse. Réessaie."
+  },
+  "participants": "Participent : {{names}}",
+  "matches": {
+    "title": "Matchs",
+    "none": "Pas encore de match.",
+    "waiting": "Un match demande au moins deux personnes.",
+    "tonight": "Cuisiner ce soir",
+    "pick": "Choisir un jour"
+  },
+  "choose": {
+    "title": "Planifier {{title}}",
+    "day": "Jour",
+    "slot": "Repas",
+    "add": "Remplir ce créneau",
+    "noPlan": "Crée d'abord un plan de repas dans le planificateur.",
+    "plan": "Plan de repas",
+    "full": "Ce créneau a déjà un repas. Choisis-en un autre.",
+    "error": "Impossible de planifier cette recette."
+  },
+  "end": {
+    "button": "Terminer cette manche",
+    "title": "Terminer cette manche ?",
+    "message": "Les votes de tout le monde sont supprimés.",
+    "confirm": "Terminer la manche"
+  },
+  "cancel": "Annuler"
+}

@@ -96,6 +96,11 @@
     "highlight_one": "{{count}} repas aujourd’hui",
     "highlight_other": "{{count}} repas aujourd’hui"
   },
+  "dinner": {
+    "name": "Qu'est-ce qu'on mange",
+    "description": "Fais défiler les recettes enregistrées, seul ou à plusieurs.",
+    "quickAction": "Choisir le dîner"
+  },
   "maintenance": {
     "name": "Entretien de la maison",
     "description": "Travaux récurrents comme les filtres et les détecteurs de fumée.",

@@ -183,6 +183,13 @@
       "when": 1795989396768,
       "tag": "0025_ancient_white_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795991500775,
+      "tag": "0026_nice_mattie_franklin",
+      "breakpoints": true
     }
   ]
 }
