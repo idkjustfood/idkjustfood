@@ -51,3 +51,11 @@ export function formatFileSize(bytes: number) {
   const { value, unit } = sizeParts(bytes)
   return i18n.t(`documents:size.${unit}`, { value: formatNumber(value) })
 }
+
+/** A calendar day (`YYYY-MM-DD`) written the way the current language writes dates. */
+export function formatDay(day: string) {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number]
+  return new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" }).format(
+    new Date(y, m - 1, d)
+  )
+}

@@ -150,6 +150,12 @@ export const modules: readonly AppModule[] = [
     route: "/settings/pantry",
     built: true,
   },
+  {
+    id: "pantryStock",
+    area: "food",
+    route: "/pantry-stock",
+    built: true,
+  },
   // Money
   {
     id: "budget",
@@ -294,6 +300,7 @@ export function areaOfRoute(
     case "shopping":
     case "add":
     case "planner":
+    case "pantry-stock":
       return "food"
     case "calendar":
     case "notes":

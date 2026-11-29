@@ -186,3 +186,28 @@ export async function savePinnedModules(ids: readonly string[]) {
     // Not saved this time.
   }
 }
+
+const ADD_TO_PANTRY_KEY = "idkjustfood.add-to-pantry"
+
+/** Whether ticking off a shopping list item adds it to the pantry stock. On unless switched off. */
+export async function loadAddToPantry(): Promise<boolean> {
+  try {
+    const value =
+      Platform.OS === "web"
+        ? globalThis.localStorage?.getItem(ADD_TO_PANTRY_KEY)
+        : await SecureStore.getItemAsync(ADD_TO_PANTRY_KEY)
+    return value !== "off"
+  } catch {
+    return true
+  }
+}
+
+export async function saveAddToPantry(on: boolean) {
+  try {
+    if (Platform.OS === "web")
+      globalThis.localStorage?.setItem(ADD_TO_PANTRY_KEY, on ? "on" : "off")
+    else await SecureStore.setItemAsync(ADD_TO_PANTRY_KEY, on ? "on" : "off")
+  } catch {
+    // Not saved this time.
+  }
+}

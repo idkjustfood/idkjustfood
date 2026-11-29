@@ -83,6 +83,12 @@ Personal and household shopping lists that work offline on the phone, with recip
 merged into one line per ingredient. See [shopping lists](docs/shopping-lists.md) for the API and
 how offline works.
 
+## Pantry stock
+
+The food at home with optional expiry dates, personal or for a household, offline on the phone.
+Food that expires soon comes first, and ticking off a shopping list item adds it (this can be
+switched off). See [pantry stock](docs/pantry-stock.md).
+
 ## Calendar
 
 Entries with a title and a colour on a day, in a month view. Personal or for a household, offline on

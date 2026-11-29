@@ -149,6 +149,10 @@
     "name": "Dispensa",
     "description": "Gli ingredienti base che hai sempre in casa."
   },
+  "pantryStock": {
+    "name": "Dispensa",
+    "description": "Il cibo in casa e quando scade."
+  },
   "budget": {
     "name": "Budget",
     "description": "Budget mensili, in totale e per categoria."

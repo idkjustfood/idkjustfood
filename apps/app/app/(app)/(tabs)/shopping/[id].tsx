@@ -39,6 +39,15 @@ import { UnitPicker } from "@/components/ui/unit-picker"
 import { useAppState } from "@/lib/app-state"
 import { formatAmount } from "@/lib/format"
 import { isOwner, useHouseholdById, useMyUserId } from "@/lib/households"
+import {
+  shouldAddToPantry,
+  stockFromShoppingItem,
+} from "@/lib/pantry-stock-ops"
+import {
+  useAddToPantry,
+  usePantryStockActions,
+  usePantryStockState,
+} from "@/lib/pantry-stock"
 import { useAllRecipes } from "@/lib/recipes"
 import { OfflineError } from "@/lib/shopping-store"
 import {
@@ -82,6 +91,9 @@ function ListView({ list }: { list: ShoppingList }) {
   const myUserId = useMyUserId()
   const kindLabel = useListKind()(list)
   const actions = useShoppingActions()
+  const stockActions = usePantryStockActions()
+  const { items: stockItems } = usePantryStockState()
+  const [addToPantry] = useAddToPantry()
   const [draft, setDraft] = useState("")
   const [amount, setAmount] = useState("")
   const [unit, setUnit] = useState<UnitKey | null>(null)
@@ -94,6 +106,24 @@ function ListView({ list }: { list: ShoppingList }) {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
   const [moveOpen, setMoveOpen] = useState(false)
   const store = useSupermarket()
+
+  // Ticking an item off adds it to the pantry stock of the list's space (same name, quantity and
+  // unit, no expiry date). The id comes from the item, so ticking it twice adds it once.
+  function addToStock(item: ShoppingItem) {
+    const stockIds = new Set(stockItems.map((s) => s.id))
+    if (
+      !shouldAddToPantry({
+        enabled: addToPantry,
+        checked: true,
+        stockIds,
+        shoppingItemId: item.id,
+      })
+    ) {
+      return
+    }
+    const { id, fields } = stockFromShoppingItem(item)
+    stockActions.add(fields, list.householdId, id)
+  }
 
   // A supermarket without items has no view any more, so it falls back to all items.
   const shown = validView(view, list.items)
@@ -360,9 +390,10 @@ function ListView({ list }: { list: ShoppingList }) {
               selected={selected.has(item.id)}
               onSelect={() => toggleSelected(item.id)}
               onLongPress={() => startSelecting(item.id)}
-              onToggle={() =>
+              onToggle={() => {
                 actions.updateItem(list.id, item.id, { checked: true })
-              }
+                addToStock(item)
+              }}
               onRemove={() => actions.removeItem(list.id, item.id)}
             />
           ))}

@@ -149,6 +149,10 @@
     "name": "Garde-manger",
     "description": "Les basiques toujours à la maison."
   },
+  "pantryStock": {
+    "name": "Garde-manger",
+    "description": "Les aliments à la maison et leur date de péremption."
+  },
   "budget": {
     "name": "Budget",
     "description": "Budgets mensuels, au total et par catégorie."
