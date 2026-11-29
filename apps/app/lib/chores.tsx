@@ -10,6 +10,7 @@ import {
 import { AppState, Platform } from "react-native"
 
 import {
+  DEFAULT_TASK_POINTS,
   localDay,
   type Chore,
   type ChoreDay,
@@ -40,6 +41,7 @@ async function send(op: ChoreOp) {
             name: op.name,
             kind: op.kind,
             intervalDays: op.intervalDays,
+            ...(op.points !== undefined && { points: op.points }),
             householdId: op.householdId,
           },
         })
@@ -79,6 +81,7 @@ function serverDeps(userId: string | undefined): ChoreDeps {
 function demoDeps(): ChoreDeps {
   const base = {
     kind: "chore" as const,
+    points: DEFAULT_TASK_POINTS,
     householdId: null,
     createdAt: "2026-01-01T00:00:00.000Z",
   }
@@ -160,7 +163,8 @@ export function useChoreActions() {
         name: string,
         intervalDays: number,
         householdId: string | null,
-        kind: ChoreKind = "chore"
+        kind: ChoreKind = "chore",
+        points?: number
       ) =>
         store.dispatch({
           type: "add",
@@ -168,6 +172,7 @@ export function useChoreActions() {
           name,
           kind,
           intervalDays,
+          ...(points !== undefined && { points }),
           householdId,
         }),
       /** Checks a chore off today (the date on this device). */
@@ -184,7 +189,10 @@ export function useChoreActions() {
           choreId,
           change: { lastDoneOn: null },
         }),
-      edit: (choreId: string, change: { name: string; intervalDays: number }) =>
+      edit: (
+        choreId: string,
+        change: { name: string; intervalDays: number; points?: number }
+      ) =>
         store.dispatch({ type: "update", choreId, change }),
       remove: (choreId: string) => store.dispatch({ type: "remove", choreId }),
       sync: () => store.sync(),

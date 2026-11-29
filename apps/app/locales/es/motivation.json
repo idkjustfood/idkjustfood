@@ -1,0 +1,118 @@
+{
+  "title": "Motivación",
+  "subtitle": "Nivel, racha, insignias y retos",
+  "loading": "Cargando Motivación",
+  "level": "Nivel {{level}}",
+  "levelProgress": "{{into}} de {{span}} puntos para el nivel {{next}}",
+  "totalPoints_one": "{{points}} punto en total",
+  "totalPoints_other": "{{points}} puntos en total",
+  "streak_one": "{{count}} día seguido",
+  "streak_other": "{{count}} días seguidos",
+  "streakNone": "Termina algo hoy para empezar una racha.",
+  "keepGoing": "Termina algo hoy para mantener tu racha.",
+  "doneToday": "Hoy has hecho algo. ¡Bien hecho!",
+  "longest_one": "Racha más larga: {{count}} día",
+  "longest_other": "Racha más larga: {{count}} días",
+  "restDay": "Un día libre a la semana no rompe tu racha.",
+  "card": {
+    "open": "Abrir Motivación"
+  },
+  "off": {
+    "title": "Motivación está desactivada",
+    "message": "Actívala en los ajustes para ganar puntos, mantener una racha y conseguir insignias.",
+    "action": "Abrir ajustes"
+  },
+  "points": {
+    "label": "Puntos",
+    "value_one": "{{count}} punto",
+    "value_other": "{{count}} puntos",
+    "hint": "Las tareas más grandes pueden valer más puntos."
+  },
+  "badges": {
+    "title": "Insignias",
+    "earned": "Conseguida",
+    "locked": "Aún no",
+    "first_step": {
+      "name": "Primer paso",
+      "description": "Termina tu primera tarea."
+    },
+    "streak_7": {
+      "name": "Una semana seguida",
+      "description": "Haz algo 7 días seguidos."
+    },
+    "streak_30": {
+      "name": "Un mes de hábitos",
+      "description": "Haz algo 30 días seguidos."
+    },
+    "tasks_25": {
+      "name": "Máquina de tareas",
+      "description": "Termina 25 tareas y tareas del hogar."
+    },
+    "cooked_10": {
+      "name": "Cocinero en casa",
+      "description": "Cocina 10 recetas en el modo cocina."
+    },
+    "points_500": {
+      "name": "500 puntos",
+      "description": "Consigue 500 puntos en total."
+    }
+  },
+  "challenges": {
+    "title": "Retos del hogar",
+    "noHousehold": "Los retos son para hogares. Únete a un hogar o crea uno para usarlos.",
+    "noneTaking": "Todavía no participas con ningún hogar.",
+    "choose": "Elegir hogares",
+    "new": "Nuevo reto",
+    "loadError": "No se pudieron cargar los retos",
+    "emptyOwner": "Aún no hay retos. Fijad una meta juntos y elegid una recompensa.",
+    "emptyMember": "Aún no hay retos. Quien administra el hogar puede fijar una meta y una recompensa.",
+    "given": "Recompensa entregada",
+    "reached": "Conseguido",
+    "progress": "{{points}} de {{target}} puntos",
+    "daysLeft_one": "Queda {{count}} día",
+    "daysLeft_other": "Quedan {{count}} días",
+    "starts_one": "Empieza en {{count}} día",
+    "starts_other": "Empieza en {{count}} días",
+    "ended": "Terminado",
+    "reward": "Recompensa: {{reward}}",
+    "markGiven": "Recompensa entregada",
+    "takeBack": "Deshacer",
+    "delete": "Eliminar reto",
+    "form": {
+      "title": "Nuevo reto",
+      "name": "Nombre",
+      "namePlaceholder": "Semana de limpieza",
+      "target": "Puntos que conseguir juntos",
+      "period": "Cuándo",
+      "week": "Esta semana",
+      "month": "Este mes",
+      "reward": "Recompensa",
+      "rewardPlaceholder": "Noche de pizza",
+      "hint": "La recompensa es solo una nota para el hogar. La app nunca compra ni pide nada.",
+      "create": "Crear reto"
+    }
+  },
+  "errors": {
+    "save": "No se pudo guardar. Comprueba tu conexión e inténtalo de nuevo.",
+    "try": "Comprueba tu conexión e inténtalo de nuevo."
+  },
+  "settings": {
+    "title": "Motivación",
+    "subtitle": "Puntos, rachas y retos opcionales",
+    "row": "Motivación",
+    "on": "Activada",
+    "off": "Desactivada",
+    "switch": "Usar Motivación",
+    "switchHint": "Gana puntos por tareas, tareas del hogar, facturas, cocinar y compras terminadas, mantén una racha y consigue insignias.",
+    "offNote": "Desactivada por defecto. Al desactivarla se oculta todo y se conservan tus puntos e insignias.",
+    "households": "Hogares",
+    "householdsHint": "Los retos solo cuentan y se muestran a quienes participan.",
+    "noHouseholds": "No estás en ningún hogar.",
+    "takePart": "Participar con {{name}}",
+    "chooseTitle": "Elegir hogares",
+    "chooseMessage": "¿Con qué hogares quieres participar? Puedes cambiarlo más tarde.",
+    "cancel": "Cancelar",
+    "turnOn": "Activar",
+    "demo": "Motivación no está disponible en la demo."
+  }
+}

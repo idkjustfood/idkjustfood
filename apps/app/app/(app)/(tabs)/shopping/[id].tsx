@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from "lucide-react-native"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native"
 
@@ -37,6 +37,8 @@ import { Input } from "@/components/ui/input"
 import { Sheet } from "@/components/ui/sheet"
 import { UnitPicker } from "@/components/ui/unit-picker"
 import { useAppState } from "@/lib/app-state"
+import { useToday } from "@/lib/chores"
+import { useMotivation } from "@/lib/gamification"
 import { formatAmount } from "@/lib/format"
 import { isOwner, useHouseholdById, useMyUserId } from "@/lib/households"
 import {
@@ -106,6 +108,20 @@ function ListView({ list }: { list: ShoppingList }) {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
   const [moveOpen, setMoveOpen] = useState(false)
   const store = useSupermarket()
+  const { report } = useMotivation()
+  const today = useToday()
+
+  // Checking off the last open item finishes the shopping trip: points once per list and day.
+  // A list that is already finished when it opens does not count.
+  const allChecked =
+    list.items.length > 0 && list.items.every((item) => item.checked)
+  const wasAllChecked = useRef(allChecked)
+  useEffect(() => {
+    if (allChecked && !wasAllChecked.current) {
+      report("shopping", `${list.id}:${today}`, list.householdId)
+    }
+    wasAllChecked.current = allChecked
+  }, [allChecked, list.id, list.householdId, today, report])
 
   // Ticking an item off adds it to the pantry stock of the list's space (same name, quantity and
   // unit, no expiry date). The id comes from the item, so ticking it twice adds it once.

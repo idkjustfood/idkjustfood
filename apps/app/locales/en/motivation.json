@@ -1,0 +1,118 @@
+{
+  "title": "Motivation",
+  "subtitle": "Level, streak, badges and challenges",
+  "loading": "Loading Motivation",
+  "level": "Level {{level}}",
+  "levelProgress": "{{into}} of {{span}} points to level {{next}}",
+  "totalPoints_one": "{{points}} point in total",
+  "totalPoints_other": "{{points}} points in total",
+  "streak_one": "{{count}} day in a row",
+  "streak_other": "{{count}} days in a row",
+  "streakNone": "Finish one thing today to start a streak.",
+  "keepGoing": "Finish one thing today to keep your streak.",
+  "doneToday": "You did something today. Well done!",
+  "longest_one": "Longest streak: {{count}} day",
+  "longest_other": "Longest streak: {{count}} days",
+  "restDay": "One day off a week does not break your streak.",
+  "card": {
+    "open": "Open Motivation"
+  },
+  "off": {
+    "title": "Motivation is off",
+    "message": "Switch it on in the settings to earn points, keep a streak and collect badges.",
+    "action": "Open settings"
+  },
+  "points": {
+    "label": "Points",
+    "value_one": "{{count}} point",
+    "value_other": "{{count}} points",
+    "hint": "Bigger jobs can be worth more points."
+  },
+  "badges": {
+    "title": "Badges",
+    "earned": "Earned",
+    "locked": "Not yet",
+    "first_step": {
+      "name": "First step",
+      "description": "Finish your first task."
+    },
+    "streak_7": {
+      "name": "One week strong",
+      "description": "Do something 7 days in a row."
+    },
+    "streak_30": {
+      "name": "A month of habits",
+      "description": "Do something 30 days in a row."
+    },
+    "tasks_25": {
+      "name": "Task machine",
+      "description": "Finish 25 tasks and chores."
+    },
+    "cooked_10": {
+      "name": "Home cook",
+      "description": "Cook 10 recipes in cooking mode."
+    },
+    "points_500": {
+      "name": "500 points",
+      "description": "Earn 500 points in total."
+    }
+  },
+  "challenges": {
+    "title": "Household challenges",
+    "noHousehold": "Challenges are for households. Join or create a household to use them.",
+    "noneTaking": "You don't take part with any household yet.",
+    "choose": "Choose households",
+    "new": "New challenge",
+    "loadError": "Could not load the challenges",
+    "emptyOwner": "No challenges yet. Set a goal together and choose a reward.",
+    "emptyMember": "No challenges yet. A household owner can set a goal and a reward.",
+    "given": "Reward given",
+    "reached": "Reached",
+    "progress": "{{points}} of {{target}} points",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "starts_one": "Starts in {{count}} day",
+    "starts_other": "Starts in {{count}} days",
+    "ended": "Ended",
+    "reward": "Reward: {{reward}}",
+    "markGiven": "Reward given",
+    "takeBack": "Take back",
+    "delete": "Delete challenge",
+    "form": {
+      "title": "New challenge",
+      "name": "Name",
+      "namePlaceholder": "Clean week",
+      "target": "Points to reach together",
+      "period": "When",
+      "week": "This week",
+      "month": "This month",
+      "reward": "Reward",
+      "rewardPlaceholder": "Pizza night",
+      "hint": "The reward is only a note for the household. The app never buys or orders anything.",
+      "create": "Create challenge"
+    }
+  },
+  "errors": {
+    "save": "Could not save. Check your connection and try again.",
+    "try": "Check your connection and try again."
+  },
+  "settings": {
+    "title": "Motivation",
+    "subtitle": "Optional points, streaks and challenges",
+    "row": "Motivation",
+    "on": "On",
+    "off": "Off",
+    "switch": "Use Motivation",
+    "switchHint": "Earn points for finished tasks, chores, bills, cooking and shopping, keep a streak and collect badges.",
+    "offNote": "Off by default. Switching it off hides everything, and your points and badges are kept.",
+    "households": "Households",
+    "householdsHint": "Challenges only count and show for people who take part.",
+    "noHouseholds": "You are not in a household.",
+    "takePart": "Take part with {{name}}",
+    "chooseTitle": "Choose households",
+    "chooseMessage": "Which households do you want to take part in? You can change this later.",
+    "cancel": "Cancel",
+    "turnOn": "Turn on",
+    "demo": "Motivation is not available in the demo."
+  }
+}

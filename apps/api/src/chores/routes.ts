@@ -10,6 +10,7 @@ import {
 } from "@workspace/schemas"
 
 import type { Auth } from "../auth.js"
+import { gamificationStore } from "../gamification/store.js"
 import { requireSession, type AuthVariables } from "../session.js"
 import { choreStore, type ChoreRow } from "./store.js"
 
@@ -127,6 +128,7 @@ const toChore = (row: ChoreRow): Chore => ({
   kind: ChoreKindSchema.catch("chore").parse(row.kind),
   intervalDays: row.intervalDays,
   lastDoneOn: row.lastDoneOn,
+  points: row.points,
   householdId: row.organizationId,
   createdAt: row.createdAt.toISOString(),
 })
@@ -134,6 +136,7 @@ const toChore = (row: ChoreRow): Chore => ({
 /** Chore endpoints. Mounted under /api. */
 export function choreRoutes(db: Database, auth: Auth) {
   const store = choreStore(db)
+  const game = gamificationStore(db)
 
   const app = new OpenAPIHono<Env>({
     defaultHook: (result, c) => {
@@ -181,11 +184,25 @@ export function choreRoutes(db: Database, auth: Auth) {
 
   app.openapi(updateChore, async (c) => {
     const { choreId } = c.req.valid("param")
-    if (!(await store.access(choreId, c.get("user").id))) {
-      return c.json({ error: "Chore not found" }, 404)
-    }
-    const row = await store.update(choreId, c.req.valid("json"))
+    const existing = await store.access(choreId, c.get("user").id)
+    if (!existing) return c.json({ error: "Chore not found" }, 404)
+    const change = c.req.valid("json")
+    const row = await store.update(choreId, change)
     if (!row) return c.json({ error: "Chore not found" }, 404)
+    // A check earns points once per chore and day. Undoing a check sends an earlier day (or
+    // null), which never earns anything.
+    if (
+      change.lastDoneOn &&
+      (!existing.lastDoneOn || change.lastDoneOn > existing.lastDoneOn)
+    ) {
+      await game.record(c.get("user").id, {
+        action: "chore",
+        key: `${row.id}:${change.lastDoneOn}`,
+        points: row.points,
+        day: change.lastDoneOn,
+        householdId: row.organizationId,
+      })
+    }
     return c.json({ chore: toChore(row) }, 200)
   })
 

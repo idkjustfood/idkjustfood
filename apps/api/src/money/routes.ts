@@ -29,9 +29,11 @@ import {
   type Receipt,
   type SavingsEntry,
   type SavingsGoal,
+  fixedPoints,
 } from "@workspace/schemas"
 
 import type { Auth } from "../auth.js"
+import { gamificationStore } from "../gamification/store.js"
 import { requireSession, type AuthVariables } from "../session.js"
 import {
   moneyStore,
@@ -455,6 +457,7 @@ export const toReceipt = (row: ReceiptRow): Receipt => ({
 /** Money endpoints. Mounted under /api. */
 export function moneyRoutes(db: Database, auth: Auth) {
   const store = moneyStore(db)
+  const game = gamificationStore(db)
 
   const app = new OpenAPIHono<Env>({
     defaultHook: (result, c) => {
@@ -676,6 +679,16 @@ export function moneyRoutes(db: Database, auth: Auth) {
       return c.json({ error: "Payer not found" }, 400)
     }
     const result = await store.payBill(userId, bill, pay)
+    // Paying on time (on or before the due day) earns points, once for every due day.
+    if (result.expense && bill.nextDue && pay.date <= bill.nextDue) {
+      await game.record(userId, {
+        action: "bill",
+        key: `${bill.id}:${bill.nextDue}`,
+        points: fixedPoints.bill,
+        day: pay.date,
+        householdId: bill.organizationId,
+      })
+    }
     return c.json(
       {
         bill: toBill(result.bill),

@@ -95,6 +95,7 @@ Entries with a title and a colour on a day, in a month view. Personal or for a h
 the phone. Today shows the entries of today and tomorrow. See [calendar](docs/calendar.md).
 
 Tasks (one-off to-dos, personal or for a household, offline on the phone, assignable in a household) work end to end. See [tasks](docs/tasks.md).
+Motivation (optional gamification: points per task, a daily streak, levels, badges, and shared household challenges with a reward) is off by default, per person and per household. See [gamification](docs/gamification.md).
 
 ## Money
 

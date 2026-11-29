@@ -1,4 +1,4 @@
-import type { Task, TaskUpdate } from "@workspace/schemas"
+import { DEFAULT_TASK_POINTS, type Task, type TaskUpdate } from "@workspace/schemas"
 
 /**
  * A change to the to-do tasks, made on this device. Changes are kept in a queue and sent to the
@@ -12,6 +12,8 @@ export type TodoOp =
       title: string
       note: string
       dueDate: string | null
+      /** Left out in changes saved before points existed: that means the default. */
+      points?: number
       /** The household the task is for, or null for a personal task. */
       householdId: string | null
       assigneeId: string | null
@@ -35,6 +37,7 @@ export function applyTodoOp(
           title: op.title,
           note: op.note,
           dueDate: op.dueDate,
+          points: op.points ?? DEFAULT_TASK_POINTS,
           householdId: op.householdId,
           assigneeId: op.householdId ? op.assigneeId : null,
           doneAt: null,
@@ -61,6 +64,7 @@ function changeTask(task: Task, change: TaskUpdate, now: string): Task {
   if (change.title !== undefined) next.title = change.title
   if (change.note !== undefined) next.note = change.note
   if (change.dueDate !== undefined) next.dueDate = change.dueDate
+  if (change.points !== undefined) next.points = change.points
   if (change.assigneeId !== undefined && task.householdId) {
     next.assigneeId = change.assigneeId
   }

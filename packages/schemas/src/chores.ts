@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { TaskPointsSchema } from "./gamification.js"
+
 /**
  * Household chores: tasks that come back after a number of days ("switch the towels, every
  * 3 days"). A chore is checked off, disappears, and is due again at 00:00 on the day that is
@@ -41,6 +43,8 @@ export const ChoreSchema = z.object({
   intervalDays,
   /** The day it was last checked, or null when it never was (then it is due right away). */
   lastDoneOn: ChoreDaySchema.nullable(),
+  /** What every check is worth when Motivation is on. */
+  points: TaskPointsSchema,
   /** The household it is shared with, or null for the person's own chore. */
   householdId: z.string().nullable(),
   createdAt: z.string(),
@@ -54,6 +58,8 @@ export const ChoreInputSchema = z.object({
   /** Left out means a chore. */
   kind: ChoreKindSchema.optional(),
   intervalDays,
+  /** Left out means `DEFAULT_TASK_POINTS`. */
+  points: TaskPointsSchema.optional(),
   /** Empty (null) means a personal chore. */
   householdId: z.string().nullable().optional(),
 })
@@ -66,6 +72,7 @@ export type ChoreInput = z.infer<typeof ChoreInputSchema>
 export const ChoreUpdateSchema = z.object({
   name: name.optional(),
   intervalDays: intervalDays.optional(),
+  points: TaskPointsSchema.optional(),
   lastDoneOn: ChoreDaySchema.nullable().optional(),
 })
 export type ChoreUpdate = z.infer<typeof ChoreUpdateSchema>

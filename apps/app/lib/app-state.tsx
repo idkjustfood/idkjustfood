@@ -13,7 +13,7 @@ import type { Units } from "@/lib/format"
 import type { Space } from "@/lib/mock-data"
 import i18n, { deviceLanguage, supportedLanguages } from "@/lib/i18n"
 import { parsePinned, togglePin } from "@/lib/area-hub"
-import { parseDisabled, toggleModule } from "@/lib/modules"
+import { optInModuleIds, parseDisabled, toggleModule } from "@/lib/modules"
 import {
   loadDisabledModules,
   loadPinnedModules,
@@ -56,8 +56,14 @@ type AppState = {
   setHouseholdId: (value: string | null) => void
   /** Falls back to the personal space for now, without forgetting the saved choice. */
   fallBackToPersonal: () => void
-  /** Ids of the modules switched off. Remembered on this device (see `lib/modules.ts`). */
+  /**
+   * Ids of the modules switched off. Remembered on this device (see `lib/modules.ts`). Modules
+   * that need an opt-in (Motivation) are in it until the person has opted in.
+   */
   disabledModules: string[]
+  /** Whether the person switched Motivation on. Set by `GamificationProvider`, which knows the server's answer. */
+  motivationOn: boolean
+  setMotivationOn: (value: boolean) => void
   setModuleEnabled: (id: string, on: boolean) => void
   /** Ids of the modules pinned to the top of their area, in pin order. Remembered on this device. */
   pinnedModules: string[]
@@ -81,7 +87,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState("system")
   const [themeId, setThemeIdState] = useState(DEFAULT_THEME_ID)
   const [householdId, setHouseholdIdState] = useState<string | null>(null)
-  const [disabledModules, setDisabledModules] = useState<string[]>([])
+  const [switchedOff, setDisabledModules] = useState<string[]>([])
+  const [motivationOn, setMotivationOn] = useState(false)
+  const disabledModules = useMemo(
+    () => (motivationOn ? switchedOff : [...switchedOff, ...optInModuleIds]),
+    [motivationOn, switchedOff]
+  )
   const [pinnedModules, setPinnedModules] = useState<string[]>([])
   const [listState, setListState] = useState<ListState>("ready")
   const [offline, setOffline] = useState(false)
@@ -195,6 +206,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setHouseholdId,
       fallBackToPersonal,
       disabledModules,
+      motivationOn,
+      setMotivationOn,
       setModuleEnabled,
       pinnedModules,
       togglePinned,
@@ -217,6 +230,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setHouseholdId,
       fallBackToPersonal,
       disabledModules,
+      motivationOn,
       setModuleEnabled,
       pinnedModules,
       togglePinned,

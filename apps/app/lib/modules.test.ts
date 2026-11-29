@@ -9,6 +9,7 @@ import {
   enabledModules,
   getModule,
   moduleIds,
+  optInModuleIds,
   modules,
   modulesInArea,
   parseDisabled,
@@ -32,7 +33,7 @@ describe("module registry", () => {
     expect(ids("home").sort()).toEqual(
       ["chores", "documents", "inventory", "maintenance", "pets", "plants"].sort()
     )
-    expect(ids("life").sort()).toEqual(["calendar", "contacts", "notes", "tasks", "wishlists"])
+    expect(ids("life").sort()).toEqual(["calendar", "contacts", "motivation", "notes", "tasks", "wishlists"])
     expect(ids("food")).toContain("planner")
   })
 
@@ -124,5 +125,23 @@ describe("module texts", () => {
       if (!m.built) expect(texts[m.id]?.soon).toBeTruthy()
       if (m.quickAction) expect(texts[m.id]?.quickAction).toBeTruthy()
     }
+  })
+})
+
+describe("modules that need an opt-in", () => {
+  test("Motivation is the only one, and it is not required", () => {
+    expect(optInModuleIds).toEqual(["motivation"])
+    expect(getModule("motivation")?.required).toBeUndefined()
+  })
+
+  test("until the person opts in, it is treated as switched off everywhere", () => {
+    expect(modulesInArea("life", optInModuleIds).map((m) => m.id)).not.toContain("motivation")
+    expect(enabledModules(optInModuleIds).map((m) => m.id)).not.toContain("motivation")
+    expect(quickActions(optInModuleIds).map((m) => m.id)).not.toContain("motivation")
+  })
+
+  test("after opting in it is in Life, and its screen keeps Life highlighted", () => {
+    expect(modulesInArea("life", []).map((m) => m.id)).toContain("motivation")
+    expect(areaOfRoute("motivation")).toBe("life")
   })
 })

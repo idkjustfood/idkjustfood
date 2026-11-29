@@ -1,0 +1,118 @@
+{
+  "title": "Motivation",
+  "subtitle": "Level, Serie, Abzeichen und Challenges",
+  "loading": "Motivation wird geladen",
+  "level": "Level {{level}}",
+  "levelProgress": "{{into}} von {{span}} Punkten bis Level {{next}}",
+  "totalPoints_one": "{{points}} Punkt insgesamt",
+  "totalPoints_other": "{{points}} Punkte insgesamt",
+  "streak_one": "{{count}} Tag in Folge",
+  "streak_other": "{{count}} Tage in Folge",
+  "streakNone": "Erledige heute eine Sache, um eine Serie zu starten.",
+  "keepGoing": "Erledige heute eine Sache, um deine Serie zu halten.",
+  "doneToday": "Du hast heute etwas geschafft. Super!",
+  "longest_one": "Längste Serie: {{count}} Tag",
+  "longest_other": "Längste Serie: {{count}} Tage",
+  "restDay": "Ein freier Tag pro Woche unterbricht deine Serie nicht.",
+  "card": {
+    "open": "Motivation öffnen"
+  },
+  "off": {
+    "title": "Motivation ist aus",
+    "message": "Schalte sie in den Einstellungen ein, um Punkte zu sammeln, eine Serie zu halten und Abzeichen zu bekommen.",
+    "action": "Einstellungen öffnen"
+  },
+  "points": {
+    "label": "Punkte",
+    "value_one": "{{count}} Punkt",
+    "value_other": "{{count}} Punkte",
+    "hint": "Größere Aufgaben können mehr Punkte wert sein."
+  },
+  "badges": {
+    "title": "Abzeichen",
+    "earned": "Erhalten",
+    "locked": "Noch nicht",
+    "first_step": {
+      "name": "Erster Schritt",
+      "description": "Erledige deine erste Aufgabe."
+    },
+    "streak_7": {
+      "name": "Eine starke Woche",
+      "description": "Tu 7 Tage in Folge etwas."
+    },
+    "streak_30": {
+      "name": "Ein Monat Routine",
+      "description": "Tu 30 Tage in Folge etwas."
+    },
+    "tasks_25": {
+      "name": "Aufgabenprofi",
+      "description": "Erledige 25 Aufgaben und Haushaltsarbeiten."
+    },
+    "cooked_10": {
+      "name": "Hobbykoch",
+      "description": "Koche 10 Rezepte im Kochmodus."
+    },
+    "points_500": {
+      "name": "500 Punkte",
+      "description": "Sammle insgesamt 500 Punkte."
+    }
+  },
+  "challenges": {
+    "title": "Haushalts-Challenges",
+    "noHousehold": "Challenges gibt es für Haushalte. Tritt einem Haushalt bei oder erstelle einen.",
+    "noneTaking": "Du machst noch bei keinem Haushalt mit.",
+    "choose": "Haushalte wählen",
+    "new": "Neue Challenge",
+    "loadError": "Die Challenges konnten nicht geladen werden",
+    "emptyOwner": "Noch keine Challenges. Setzt euch gemeinsam ein Ziel und wählt eine Belohnung.",
+    "emptyMember": "Noch keine Challenges. Ein Haushaltsinhaber kann ein Ziel und eine Belohnung festlegen.",
+    "given": "Belohnung vergeben",
+    "reached": "Erreicht",
+    "progress": "{{points}} von {{target}} Punkten",
+    "daysLeft_one": "Noch {{count}} Tag",
+    "daysLeft_other": "Noch {{count}} Tage",
+    "starts_one": "Startet in {{count}} Tag",
+    "starts_other": "Startet in {{count}} Tagen",
+    "ended": "Beendet",
+    "reward": "Belohnung: {{reward}}",
+    "markGiven": "Belohnung vergeben",
+    "takeBack": "Zurücknehmen",
+    "delete": "Challenge löschen",
+    "form": {
+      "title": "Neue Challenge",
+      "name": "Name",
+      "namePlaceholder": "Putzwoche",
+      "target": "Gemeinsames Punkteziel",
+      "period": "Wann",
+      "week": "Diese Woche",
+      "month": "Diesen Monat",
+      "reward": "Belohnung",
+      "rewardPlaceholder": "Pizza-Abend",
+      "hint": "Die Belohnung ist nur eine Notiz für den Haushalt. Die App kauft oder bestellt nichts.",
+      "create": "Challenge erstellen"
+    }
+  },
+  "errors": {
+    "save": "Speichern nicht möglich. Prüfe deine Verbindung und versuche es erneut.",
+    "try": "Prüfe deine Verbindung und versuche es erneut."
+  },
+  "settings": {
+    "title": "Motivation",
+    "subtitle": "Optionale Punkte, Serien und Challenges",
+    "row": "Motivation",
+    "on": "An",
+    "off": "Aus",
+    "switch": "Motivation verwenden",
+    "switchHint": "Sammle Punkte für erledigte Aufgaben, Haushaltsarbeiten, Rechnungen, Kochen und Einkaufen, halte eine Serie und sammle Abzeichen.",
+    "offNote": "Standardmäßig aus. Wenn du sie ausschaltest, wird alles ausgeblendet. Deine Punkte und Abzeichen bleiben erhalten.",
+    "households": "Haushalte",
+    "householdsHint": "Challenges zählen und erscheinen nur für Personen, die mitmachen.",
+    "noHouseholds": "Du bist in keinem Haushalt.",
+    "takePart": "Bei {{name}} mitmachen",
+    "chooseTitle": "Haushalte wählen",
+    "chooseMessage": "Bei welchen Haushalten möchtest du mitmachen? Du kannst das später ändern.",
+    "cancel": "Abbrechen",
+    "turnOn": "Einschalten",
+    "demo": "Motivation ist in der Demo nicht verfügbar."
+  }
+}

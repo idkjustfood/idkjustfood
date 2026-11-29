@@ -81,6 +81,10 @@
     "highlight_one": "{{count}} Aufgabe fällig",
     "highlight_other": "{{count}} Aufgaben fällig"
   },
+  "motivation": {
+    "name": "Motivation",
+    "description": "Punkte, Serien und Abzeichen fürs Erledigen, dazu Challenges für den Haushalt."
+  },
   "chores": {
     "name": "Haushaltsaufgaben",
     "description": "Haushaltsaufgaben, die nach einigen Tagen wiederkommen.",

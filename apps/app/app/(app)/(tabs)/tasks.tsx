@@ -10,9 +10,15 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Pressable, Text, View } from "react-native"
 
-import { addDays, sortTasks, type Task } from "@workspace/schemas"
+import {
+  addDays,
+  DEFAULT_TASK_POINTS,
+  sortTasks,
+  type Task,
+} from "@workspace/schemas"
 
 import { OfflineBanner } from "@/components/offline-banner"
+import { PointsPicker } from "@/components/points-picker"
 import { Screen } from "@/components/screen"
 import { SpaceSwitcher } from "@/components/space-switcher"
 import { EmptyState, ErrorState, LoadingState } from "@/components/states"
@@ -24,6 +30,7 @@ import { Input } from "@/components/ui/input"
 import { Sheet } from "@/components/ui/sheet"
 import { longDayLabel } from "@/lib/calendar-format"
 import { useToday } from "@/lib/chores"
+import { useMotivation } from "@/lib/gamification"
 import { useHousehold, useMembers } from "@/lib/households"
 import { useIsWide } from "@/lib/layout"
 import { inSpace } from "@/lib/space"
@@ -193,6 +200,7 @@ function TaskRow({
   onEdit: () => void
 }) {
   const { t } = useTranslation("tasks")
+  const { on: motivation } = useMotivation()
   const done = !!task.doneAt
   const late = !done && task.dueDate !== null && task.dueDate < today
   const details = [
@@ -204,6 +212,7 @@ function TaskRow({
           : t("due", { day: longDayLabel(task.dueDate) })
       : null,
     assignee ? t("assignedTo", { name: assignee }) : null,
+    motivation ? t("motivation:points.value", { count: task.points }) : null,
   ].filter(Boolean)
   return (
     <View className="min-h-16 flex-row items-center rounded-lg border border-border bg-card">
@@ -257,6 +266,8 @@ type Values = {
   note: string
   dueDate: string | null
   assigneeId: string | null
+  /** Only given while Motivation is on, so nothing changes for people who don't use it. */
+  points?: number
 }
 
 function TaskForm({
@@ -289,10 +300,18 @@ function TaskForm({
   const [assigneeId, setAssigneeId] = useState<string | null>(
     task?.assigneeId ?? null
   )
+  const { on: motivation } = useMotivation()
+  const [points, setPoints] = useState(task?.points ?? DEFAULT_TASK_POINTS)
   const trimmed = title.trim()
   const save = () => {
     if (trimmed && !disabled) {
-      onSave({ title: trimmed, note: note.trim(), dueDate, assigneeId })
+      onSave({
+        title: trimmed,
+        note: note.trim(),
+        dueDate,
+        assigneeId,
+        ...(motivation && { points }),
+      })
     }
   }
 
@@ -384,6 +403,8 @@ function TaskForm({
           </View>
         </View>
       )}
+
+      {motivation && <PointsPicker value={points} onChange={setPoints} />}
 
       {!task && (
         <View className="flex-row items-center gap-1">

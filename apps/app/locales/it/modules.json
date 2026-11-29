@@ -81,6 +81,10 @@
     "highlight_one": "{{count}} attività in scadenza",
     "highlight_other": "{{count}} attività in scadenza"
   },
+  "motivation": {
+    "name": "Motivazione",
+    "description": "Punti, serie e badge per portare a termine le cose, più sfide per la famiglia."
+  },
   "chores": {
     "name": "Faccende",
     "description": "Faccende di casa che tornano dopo alcuni giorni.",

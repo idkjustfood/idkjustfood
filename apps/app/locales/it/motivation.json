@@ -1,0 +1,118 @@
+{
+  "title": "Motivazione",
+  "subtitle": "Livello, serie, badge e sfide",
+  "loading": "Caricamento di Motivazione",
+  "level": "Livello {{level}}",
+  "levelProgress": "{{into}} di {{span}} punti al livello {{next}}",
+  "totalPoints_one": "{{points}} punto in totale",
+  "totalPoints_other": "{{points}} punti in totale",
+  "streak_one": "{{count}} giorno di fila",
+  "streak_other": "{{count}} giorni di fila",
+  "streakNone": "Completa una cosa oggi per iniziare una serie.",
+  "keepGoing": "Completa una cosa oggi per mantenere la serie.",
+  "doneToday": "Oggi hai fatto qualcosa. Bravo!",
+  "longest_one": "Serie più lunga: {{count}} giorno",
+  "longest_other": "Serie più lunga: {{count}} giorni",
+  "restDay": "Un giorno di pausa a settimana non interrompe la serie.",
+  "card": {
+    "open": "Apri Motivazione"
+  },
+  "off": {
+    "title": "Motivazione è disattivata",
+    "message": "Attivala nelle impostazioni per guadagnare punti, mantenere una serie e raccogliere badge.",
+    "action": "Apri le impostazioni"
+  },
+  "points": {
+    "label": "Punti",
+    "value_one": "{{count}} punto",
+    "value_other": "{{count}} punti",
+    "hint": "I lavori più grandi possono valere più punti."
+  },
+  "badges": {
+    "title": "Badge",
+    "earned": "Ottenuto",
+    "locked": "Non ancora",
+    "first_step": {
+      "name": "Primo passo",
+      "description": "Completa la tua prima attività."
+    },
+    "streak_7": {
+      "name": "Una settimana intera",
+      "description": "Fai qualcosa per 7 giorni di fila."
+    },
+    "streak_30": {
+      "name": "Un mese di abitudini",
+      "description": "Fai qualcosa per 30 giorni di fila."
+    },
+    "tasks_25": {
+      "name": "Macchina da attività",
+      "description": "Completa 25 attività e faccende."
+    },
+    "cooked_10": {
+      "name": "Cuoco di casa",
+      "description": "Cucina 10 ricette in modalità cucina."
+    },
+    "points_500": {
+      "name": "500 punti",
+      "description": "Guadagna 500 punti in totale."
+    }
+  },
+  "challenges": {
+    "title": "Sfide della famiglia",
+    "noHousehold": "Le sfide sono per le famiglie. Unisciti a una famiglia o creane una per usarle.",
+    "noneTaking": "Non partecipi ancora con nessuna famiglia.",
+    "choose": "Scegli le famiglie",
+    "new": "Nuova sfida",
+    "loadError": "Impossibile caricare le sfide",
+    "emptyOwner": "Ancora nessuna sfida. Fissate insieme un obiettivo e scegliete un premio.",
+    "emptyMember": "Ancora nessuna sfida. Un proprietario della famiglia può fissare un obiettivo e un premio.",
+    "given": "Premio consegnato",
+    "reached": "Raggiunto",
+    "progress": "{{points}} di {{target}} punti",
+    "daysLeft_one": "Manca {{count}} giorno",
+    "daysLeft_other": "Mancano {{count}} giorni",
+    "starts_one": "Inizia tra {{count}} giorno",
+    "starts_other": "Inizia tra {{count}} giorni",
+    "ended": "Terminata",
+    "reward": "Premio: {{reward}}",
+    "markGiven": "Premio consegnato",
+    "takeBack": "Annulla",
+    "delete": "Elimina sfida",
+    "form": {
+      "title": "Nuova sfida",
+      "name": "Nome",
+      "namePlaceholder": "Settimana pulizie",
+      "target": "Punti da raggiungere insieme",
+      "period": "Quando",
+      "week": "Questa settimana",
+      "month": "Questo mese",
+      "reward": "Premio",
+      "rewardPlaceholder": "Serata pizza",
+      "hint": "Il premio è solo una nota per la famiglia. L'app non compra né ordina mai nulla.",
+      "create": "Crea sfida"
+    }
+  },
+  "errors": {
+    "save": "Impossibile salvare. Controlla la connessione e riprova.",
+    "try": "Controlla la connessione e riprova."
+  },
+  "settings": {
+    "title": "Motivazione",
+    "subtitle": "Punti, serie e sfide facoltativi",
+    "row": "Motivazione",
+    "on": "Attiva",
+    "off": "Disattiva",
+    "switch": "Usa Motivazione",
+    "switchHint": "Guadagna punti per attività, faccende, bollette, cucina e spesa completate, mantieni una serie e raccogli badge.",
+    "offNote": "Disattivata per impostazione predefinita. Disattivandola si nasconde tutto, e punti e badge restano salvati.",
+    "households": "Famiglie",
+    "householdsHint": "Le sfide contano e si vedono solo per chi partecipa.",
+    "noHouseholds": "Non fai parte di nessuna famiglia.",
+    "takePart": "Partecipa con {{name}}",
+    "chooseTitle": "Scegli le famiglie",
+    "chooseMessage": "Con quali famiglie vuoi partecipare? Puoi cambiare più tardi.",
+    "cancel": "Annulla",
+    "turnOn": "Attiva",
+    "demo": "Motivazione non è disponibile nella demo."
+  }
+}

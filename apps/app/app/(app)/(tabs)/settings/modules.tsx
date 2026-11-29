@@ -12,7 +12,7 @@ const areas: ModuleArea[] = ["life", "home", "food", "money", "more"]
 /** Switch modules on or off. A module that is off is gone from navigation, Today, "+" and search. */
 export default function ModulesSettings() {
   const { t } = useTranslation("modules")
-  const { disabledModules, setModuleEnabled } = useAppState()
+  const { disabledModules, setModuleEnabled, motivationOn } = useAppState()
 
   return (
     <Screen
@@ -22,7 +22,9 @@ export default function ModulesSettings() {
       narrow
     >
       {areas.map((area) => {
-        const items = modules.filter((m) => m.area === area && !m.required)
+        const items = modules.filter(
+          (m) => m.area === area && !m.required && (!m.optIn || motivationOn)
+        )
         if (items.length === 0) return null
         return (
           <ListGroup key={area} title={t(`areas.${area}`)}>

@@ -2291,6 +2291,444 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/gamification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your Motivation settings, points, level, streak and badges
+         * @description `today` is today's date on your device. While Motivation is off, `enabled` is false and everything else is empty or zero.
+         */
+        get: {
+            parameters: {
+                query: {
+                    today: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The summary */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GamificationSummary"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Switch Motivation on or off, and choose the households you take part in
+         * @description Off by default. Switching it off hides everything and keeps your points and badges. `householdIds` replaces the households you take part in (only households you belong to count); leave it out to keep the earlier choice.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GamificationSettingsInput"];
+                };
+            };
+            responses: {
+                /** @description The saved settings */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GamificationSettings"];
+                    };
+                };
+                /** @description Invalid settings */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report something the app finished (cooking, a shopping trip, a planned week)
+         * @description Tasks, chores and bills are counted by their own endpoints. The same `key` counts once. Does nothing while Motivation is off.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GameEventInput"];
+                };
+            };
+            responses: {
+                /** @description Whether points were added */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            recorded: boolean;
+                        };
+                    };
+                };
+                /** @description Invalid event */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you are not a member */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/households/{householdId}/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the challenges of a household
+         * @description Only for members who take part in this household. Everyone else gets a 404.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    householdId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The challenges */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            challenges: components["schemas"]["Challenge"][];
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you don't take part */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Add a challenge (household owners only) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    householdId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChallengeInput"];
+                };
+            };
+            responses: {
+                /** @description Added */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            challenge: components["schemas"]["Challenge"];
+                        };
+                    };
+                };
+                /** @description Invalid challenge */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Only owners of the household can do this */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Household not found, or you don't take part */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/gamification/challenges/{challengeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a challenge (household owners only) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    challengeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Only owners of the household can do this */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Challenge not found, or you don't take part */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Change a challenge or mark its reward as given (household owners only)
+         * @description The reward can only be marked as given once the target is reached.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    challengeId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChallengeUpdate"];
+                };
+            };
+            responses: {
+                /** @description The changed challenge */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            challenge: components["schemas"]["Challenge"];
+                        };
+                    };
+                };
+                /** @description Invalid change */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Only owners of the household can do this */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Challenge not found, or you don't take part */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/api/money": {
         parameters: {
             query?: never;
@@ -8112,6 +8550,7 @@ export interface components {
             kind: "chore" | "maintenance" | "plant" | "pet";
             intervalDays: number;
             lastDoneOn: string | null;
+            points: number;
             householdId: string | null;
             createdAt: string;
         };
@@ -8121,11 +8560,13 @@ export interface components {
             /** @enum {string} */
             kind?: "chore" | "maintenance" | "plant" | "pet";
             intervalDays: number;
+            points?: number;
             householdId?: string | null;
         };
         ChoreUpdate: {
             name?: string;
             intervalDays?: number;
+            points?: number;
             lastDoneOn?: string | null;
         };
         CalendarEntry: {
@@ -8156,6 +8597,7 @@ export interface components {
             title: string;
             note: string;
             dueDate: string | null;
+            points: number;
             householdId: string | null;
             assigneeId: string | null;
             doneAt: string | null;
@@ -8166,6 +8608,7 @@ export interface components {
             title: string;
             note?: string;
             dueDate?: string | null;
+            points?: number;
             householdId?: string | null;
             assigneeId?: string | null;
         };
@@ -8174,7 +8617,61 @@ export interface components {
             note?: string;
             dueDate?: string | null;
             assigneeId?: string | null;
+            points?: number;
             done?: boolean;
+            doneOn?: string;
+        };
+        GamificationSummary: {
+            enabled: boolean;
+            householdIds: string[];
+            totalPoints: number;
+            level: number;
+            levelInto: number;
+            levelSpan: number;
+            streak: number;
+            longestStreak: number;
+            doneToday: boolean;
+            badges: ("first_step" | "streak_7" | "streak_30" | "tasks_25" | "cooked_10" | "points_500")[];
+        };
+        GamificationSettings: {
+            enabled: boolean;
+            householdIds: string[];
+        };
+        GamificationSettingsInput: {
+            enabled: boolean;
+            householdIds?: string[];
+        };
+        GameEventInput: {
+            /** @enum {string} */
+            action: "shopping" | "cooked";
+            key: string;
+            day: string;
+            householdId?: string | null;
+        };
+        Challenge: {
+            id: string;
+            householdId: string;
+            title: string;
+            targetPoints: number;
+            startDate: string;
+            endDate: string;
+            reward: string;
+            points: number;
+            reached: boolean;
+            rewardGivenAt: string | null;
+            createdAt: string;
+        };
+        ChallengeInput: {
+            title: string;
+            targetPoints: number;
+            startDate: string;
+            endDate: string;
+            reward: string;
+        };
+        ChallengeUpdate: {
+            title?: string;
+            reward?: string;
+            rewardGiven?: boolean;
         };
         MoneyOverview: {
             settings: components["schemas"]["MoneySettings"][];

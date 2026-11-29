@@ -80,6 +80,7 @@ export function choreStore(db: Database) {
           name: input.name,
           kind: input.kind ?? "chore",
           intervalDays: input.intervalDays,
+          ...(input.points !== undefined && { points: input.points }),
         })
         .onConflictDoNothing()
         .returning()
@@ -96,6 +97,7 @@ export function choreStore(db: Database) {
           ...(change.intervalDays !== undefined && {
             intervalDays: change.intervalDays,
           }),
+          ...(change.points !== undefined && { points: change.points }),
           ...(change.lastDoneOn !== undefined && {
             lastDoneOn: change.lastDoneOn,
           }),
