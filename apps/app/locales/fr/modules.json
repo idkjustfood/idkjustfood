@@ -22,7 +22,11 @@
   "area": {
     "emptyTitle": "Tous les modules sont désactivés",
     "emptyMessage": "Activez des modules dans les réglages pour les voir ici.",
-    "manage": "Gérer les modules"
+    "manage": "Gérer les modules",
+    "pin": "Épingler {{name}} en haut",
+    "unpin": "Désépingler {{name}}",
+    "pinned": "Épinglés",
+    "all": "Tous"
   },
   "today": {
     "loading": "Chargement d’aujourd’hui",
@@ -65,29 +69,39 @@
   "calendar": {
     "name": "Calendrier",
     "description": "Calendrier avec des entrées pour toi et ton foyer, avec une vue par mois.",
-    "quickAction": "Ajouter une entrée"
+    "quickAction": "Ajouter une entrée",
+    "highlight_one": "{{count}} événement aujourd’hui",
+    "highlight_other": "{{count}} événements aujourd’hui"
   },
   "tasks": {
     "name": "Tâches",
     "description": "Listes de choses à faire, perso et partagées.",
     "soon": "Tenez des listes de choses à faire pour vous et le foyer, et cochez-les.",
-    "quickAction": "Ajouter une tâche"
+    "quickAction": "Ajouter une tâche",
+    "highlight_one": "{{count}} tâche à faire",
+    "highlight_other": "{{count}} tâches à faire"
   },
   "chores": {
     "name": "Corvées",
     "description": "Des tâches ménagères qui reviennent après quelques jours.",
     "soon": "Partagez les tâches ménagères équitablement : les corvées tournent et montrent qui est le suivant.",
-    "quickAction": "Ajouter une corvée"
+    "quickAction": "Ajouter une corvée",
+    "highlight_one": "{{count}} corvée à faire",
+    "highlight_other": "{{count}} corvées à faire"
   },
   "planner": {
     "name": "Planificateur de repas",
     "description": "Planifiez petit-déjeuner, midi et après-midi.",
-    "quickAction": "Planifier un repas"
+    "quickAction": "Planifier un repas",
+    "highlight_one": "{{count}} repas aujourd’hui",
+    "highlight_other": "{{count}} repas aujourd’hui"
   },
   "maintenance": {
     "name": "Entretien de la maison",
     "description": "Travaux récurrents comme les filtres et les détecteurs de fumée.",
-    "soon": "N’oubliez aucun travail récurrent dans la maison : filtres, détecteurs de fumée et plus."
+    "soon": "N’oubliez aucun travail récurrent dans la maison : filtres, détecteurs de fumée et plus.",
+    "highlight_one": "{{count}} travail à faire",
+    "highlight_other": "{{count}} travaux à faire"
   },
   "documents": {
     "name": "Documents",
@@ -108,12 +122,16 @@
   "plants": {
     "name": "Plantes",
     "description": "Arrosez et entretenez vos plantes.",
-    "soon": "Sachez quand arroser les plantes."
+    "soon": "Sachez quand arroser les plantes.",
+    "highlight_one": "{{count}} plante à soigner",
+    "highlight_other": "{{count}} plantes à soigner"
   },
   "pets": {
     "name": "Animaux",
     "description": "Prenez soin de vos animaux.",
-    "soon": "Sachez quand l'animal a besoin de soins."
+    "soon": "Sachez quand l'animal a besoin de soins.",
+    "highlight_one": "{{count}} soin d’animal à faire",
+    "highlight_other": "{{count}} soins d’animaux à faire"
   },
   "recipes": {
     "name": "Recettes",
@@ -123,7 +141,9 @@
   "shopping": {
     "name": "Listes de courses",
     "description": "Listes perso et partagées, même hors ligne.",
-    "quickAction": "Ajouter à la liste de courses"
+    "quickAction": "Ajouter à la liste de courses",
+    "highlight_one": "{{count}} liste ouverte",
+    "highlight_other": "{{count}} listes ouvertes"
   },
   "pantry": {
     "name": "Garde-manger",
@@ -140,7 +160,9 @@
   },
   "bills": {
     "name": "Factures et abonnements",
-    "description": "Factures récurrentes, avec leurs dates d’échéance."
+    "description": "Factures récurrentes, avec leurs dates d’échéance.",
+    "highlight_one": "{{count}} facture à payer",
+    "highlight_other": "{{count}} factures à payer"
   },
   "savings": {
     "name": "Objectifs d’épargne",

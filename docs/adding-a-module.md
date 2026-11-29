@@ -29,6 +29,7 @@ registry entry. No navigation code changes.
      route: "/m/tasks",      // where it lives
      built: false,           // true once the real screen exists
      quickAction: { route: "/m/tasks" }, // optional: shows in the "+" sheet
+     highlight: true,        // optional: a live line on its hub card, see "Area hubs"
    }
    ```
 
@@ -59,6 +60,20 @@ registry entry. No navigation code changes.
 | Today items | `lib/today.ts`, `lib/use-today.ts` | optional |
 
 `bun test lib` in `apps/app` checks the registry and that every module has its texts.
+
+## Area hubs
+
+An area screen is a hub. A person can pin modules (the pin button on a row), and pinned modules
+move to the top as larger cards under "Pinned"; the others stay in a list under "All". Without pins
+the area is just the list. Pins are kept per device next to the on/off choice
+(`lib/preferences.ts`), are not synced between people, and a switched-off module is never shown,
+pinned or not. The ordering logic is in `lib/area-hub.ts`.
+
+A card shows the module's description by default. To show a live line instead ("3 chores due"), set
+`highlight: true` in the registry and add `highlight_one` / `highlight_other` (with `{{count}}`) to
+the module's texts in every language. The count is the module's items on Today
+(`useTodayItems`), so a module needs Today items to have a highlight. With nothing due, the card
+falls back to the description.
 
 ## Area settings
 

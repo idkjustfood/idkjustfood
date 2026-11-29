@@ -30,6 +30,12 @@ export type AppModule = {
   required?: boolean
   /** Has an action in the "+" sheet. */
   quickAction?: { route: string }
+  /**
+   * Shows a short line on its card in the area hub ("3 chores due"), counted from the module's
+   * items on Today (`lib/area-hub.ts`). Texts: `modules:<id>.highlight_one` / `_other`. Without
+   * it the card shows the module's description.
+   */
+  highlight?: boolean
 }
 
 const placeholder = (id: string) => `/m/${id}`
@@ -42,6 +48,7 @@ export const modules: readonly AppModule[] = [
     route: "/calendar",
     built: true,
     quickAction: { route: "/calendar" },
+    highlight: true,
   },
   {
     id: "notes",
@@ -62,6 +69,7 @@ export const modules: readonly AppModule[] = [
     route: "/tasks",
     built: true,
     quickAction: { route: "/tasks" },
+    highlight: true,
   },
   {
     id: "contacts",
@@ -76,12 +84,14 @@ export const modules: readonly AppModule[] = [
     route: "/chores",
     built: true,
     quickAction: { route: "/chores" },
+    highlight: true,
   },
   {
     id: "maintenance",
     area: "home",
     route: "/maintenance",
     built: true,
+    highlight: true,
   },
   {
     id: "documents",
@@ -101,12 +111,14 @@ export const modules: readonly AppModule[] = [
     area: "home",
     route: "/plants",
     built: true,
+    highlight: true,
   },
   {
     id: "pets",
     area: "home",
     route: "/pets",
     built: true,
+    highlight: true,
   },
   // Food
   {
@@ -122,6 +134,7 @@ export const modules: readonly AppModule[] = [
     route: "/planner",
     built: true,
     quickAction: { route: "/planner" },
+    highlight: true,
   },
   {
     id: "shopping",
@@ -129,6 +142,7 @@ export const modules: readonly AppModule[] = [
     route: "/shopping",
     built: true,
     quickAction: { route: "/shopping" },
+    highlight: true,
   },
   {
     id: "pantry",
@@ -155,6 +169,7 @@ export const modules: readonly AppModule[] = [
     area: "money",
     route: "/bills",
     built: true,
+    highlight: true,
   },
   {
     id: "savings",

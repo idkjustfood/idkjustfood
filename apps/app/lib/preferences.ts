@@ -163,3 +163,26 @@ export async function saveDisabledModules(ids: readonly string[]) {
     // Not saved this time.
   }
 }
+
+const PINNED_KEY = "idkjustfood.pinned-modules"
+
+/** The ids of the modules pinned to the top of their area, as saved text (see `parsePinned`). */
+export async function loadPinnedModules(): Promise<string | null> {
+  try {
+    return Platform.OS === "web"
+      ? (globalThis.localStorage?.getItem(PINNED_KEY) ?? null)
+      : await SecureStore.getItemAsync(PINNED_KEY)
+  } catch {
+    return null
+  }
+}
+
+export async function savePinnedModules(ids: readonly string[]) {
+  try {
+    const value = JSON.stringify(ids)
+    if (Platform.OS === "web") globalThis.localStorage?.setItem(PINNED_KEY, value)
+    else await SecureStore.setItemAsync(PINNED_KEY, value)
+  } catch {
+    // Not saved this time.
+  }
+}
