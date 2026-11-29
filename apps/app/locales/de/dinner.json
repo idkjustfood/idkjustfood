@@ -40,7 +40,8 @@
     "skipLabel": "{{title}} überspringen",
     "doneTitle": "Du hast alles durchgewischt",
     "doneAlone": "Deine Favoriten stehen unten. Starte eine neue Runde, um übersprungene Rezepte wieder zu sehen.",
-    "doneShared": "Wir warten auf die anderen. Treffer erscheinen unten, sobald alle ein Rezept mögen."
+    "doneShared": "Wir warten auf die anderen. Treffer erscheinen unten, sobald alle ein Rezept mögen.",
+    "error": "Deine Antwort konnte nicht gespeichert werden. Versuche es erneut."
   },
   "participants": "Dabei: {{names}}",
   "matches": {
@@ -57,7 +58,6 @@
     "add": "Diesen Platz füllen",
     "noPlan": "Erstelle zuerst einen Essensplan im Essensplaner.",
     "plan": "Essensplan",
-    "done": "Zum Essensplan hinzugefügt.",
     "full": "Dieser Platz hat schon eine Mahlzeit. Wähle einen anderen.",
     "error": "Das Rezept konnte nicht eingeplant werden."
   },

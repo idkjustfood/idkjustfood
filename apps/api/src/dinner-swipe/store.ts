@@ -75,15 +75,21 @@ export function dinnerSwipeStore(db: Database) {
         })
         .onConflictDoNothing()
         .returning()
-      return row ?? (await access(roundId, userId))?.row
+      if (row) return row
+      // A retry returns the round it made. An id used by anything else is a conflict.
+      const existing = (await access(roundId, userId))?.row
+      return existing?.organizationId === householdId ? existing : undefined
     },
 
+    /** Changes the filters that are sent; a filter that is left out stays as it is. */
     async setFilters(roundId: string, filters: DinnerFilters) {
       const [row] = await db
         .update(dinnerRound)
         .set({
-          tag: filters.tag ?? null,
-          maxMinutes: filters.maxMinutes ?? null,
+          ...(filters.tag !== undefined && { tag: filters.tag }),
+          ...(filters.maxMinutes !== undefined && {
+            maxMinutes: filters.maxMinutes,
+          }),
         })
         .where(eq(dinnerRound.id, roundId))
         .returning()

@@ -40,7 +40,8 @@
     "skipLabel": "Saltar {{title}}",
     "doneTitle": "Has deslizado todo",
     "doneAlone": "Tus favoritas están abajo. Empieza una ronda nueva para volver a ver las saltadas.",
-    "doneShared": "Esperando a los demás. Las coincidencias aparecen abajo cuando a todos les gusta una receta."
+    "doneShared": "Esperando a los demás. Las coincidencias aparecen abajo cuando a todos les gusta una receta.",
+    "error": "No se pudo guardar tu respuesta. Inténtalo de nuevo."
   },
   "participants": "Participan: {{names}}",
   "matches": {
@@ -57,7 +58,6 @@
     "add": "Llenar este hueco",
     "noPlan": "Crea primero un plan de comidas en el planificador.",
     "plan": "Plan de comidas",
-    "done": "Añadida a tu plan de comidas.",
     "full": "Ese hueco ya tiene una comida. Elige otro.",
     "error": "No se pudo planificar esta receta."
   },

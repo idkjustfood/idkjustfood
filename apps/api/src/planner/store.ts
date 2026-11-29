@@ -254,6 +254,41 @@ export function plannerStore(db: Database) {
       await touch(planId)
     },
 
+    /**
+     * Adds a recipe to a slot only when the slot has no meals. Answers false when it is taken.
+     * Two requests for the same slot can't both win: they wait for each other.
+     */
+    async addMealIfEmpty(
+      planId: string,
+      date: string,
+      slot: MealSlot,
+      recipeId: string,
+      servings: number
+    ) {
+      const added = await db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtext(${`${planId}/${date}/${slot}`}))`
+        )
+        const [taken] = await tx
+          .select({ id: mealPlanMeal.id })
+          .from(mealPlanMeal)
+          .where(slotWhere(planId, date, slot))
+          .limit(1)
+        if (taken) return false
+        await tx.insert(mealPlanMeal).values({
+          id: randomUUID(),
+          planId,
+          date,
+          slot,
+          recipeId,
+          servings,
+        })
+        return true
+      })
+      if (added) await touch(planId)
+      return added
+    },
+
     /** Puts one recipe in a slot and takes out everything else that was there. */
     async replaceSlot(
       planId: string,

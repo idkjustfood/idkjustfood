@@ -1,5 +1,5 @@
 import { Check, Heart, Utensils, X } from "lucide-react-native"
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import {
   Animated,
@@ -44,6 +44,7 @@ import {
   totalMinutes,
 } from "@/lib/dinner-swipe-logic"
 import { formatMinutes } from "@/lib/format"
+import { newId } from "@/lib/shopping-ops"
 import { useHousehold } from "@/lib/households"
 import { useIsWide } from "@/lib/layout"
 import { dayLabel } from "@/lib/planner-format"
@@ -66,6 +67,8 @@ export default function Dinner() {
   const start = useStartRound(householdId)
   const [filters, setFilters] = useState<Filters>({ tag: null, maxMinutes: null })
   const [filterOpen, setFilterOpen] = useState(false)
+  // One id per attempt, so a retry of a lost request doesn't make a second round.
+  const startId = useRef(newId())
 
   // The newest round of the space is the one in play.
   const round = rounds.data?.[rounds.data.length - 1]
@@ -111,7 +114,7 @@ export default function Dinner() {
           <FilterFields filters={filters} onChange={setFilters} />
           <Button
             label={t("start.button")}
-            onPress={() => start.mutate(filters)}
+            onPress={() => start.mutate({ ...filters, id: startId.current })}
             disabled={start.isPending}
           />
         </View>
@@ -202,9 +205,16 @@ function RoundView({
   const [confirmEnd, setConfirmEnd] = useState(false)
   const [choosing, setChoosing] = useState<DinnerCard | null>(null)
   const top = data.deck[0]
+  // A failed swipe brings the card back: a new key makes it start again at the middle.
+  const [failures, setFailures] = useState(0)
 
   const answer = (like: boolean) => {
-    if (top && !swipe.isPending) swipe.mutate({ recipeId: top.id, like })
+    if (top && !swipe.isPending) {
+      swipe.mutate(
+        { recipeId: top.id, like },
+        { onError: () => setFailures((n) => n + 1) }
+      )
+    }
   }
 
   return (
@@ -220,7 +230,12 @@ function RoundView({
           <Text className="text-center text-sm text-muted-foreground">
             {t("deck.progress", { done: data.swiped, total: data.total })}
           </Text>
-          <SwipeCard key={top.id} card={top} onAnswer={answer} />
+          <SwipeCard key={`${top.id}:${failures}`} card={top} onAnswer={answer} />
+          {swipe.isError && (
+            <Text role="alert" className="text-center text-destructive">
+              {t("deck.error")}
+            </Text>
+          )}
           <View className="flex-row gap-3">
             <Button
               className="flex-1"
@@ -409,6 +424,9 @@ function ChooseSheet({
   const [message, setMessage] = useState<string | null>(null)
   const plan = inSpace(plans.data ?? [], shared ? (household?.id ?? null) : null)[0]
 
+  // Start clean each time the sheet opens for a recipe.
+  useEffect(() => setMessage(null), [card])
+
   const send = (when: string, which: MealSlot, onlyIfEmpty: boolean) => {
     if (!card || !plan) return
     setMessage(null)
@@ -416,7 +434,7 @@ function ChooseSheet({
       { recipeId: card.id, planId: plan.id, date: when, slot: which, onlyIfEmpty },
       {
         onSuccess: () => {
-          setMessage(t("choose.done"))
+          setMessage(null)
           onClose()
         },
         onError: (error) =>

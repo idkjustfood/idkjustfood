@@ -156,6 +156,31 @@ describe("dinner swipe", () => {
     ).toEqual(["Quick pasta", "Quick salad"])
   })
 
+  test("changing one filter keeps the other", async () => {
+    const round = await startRound(olivia, { tag: "pasta", maxMinutes: 30 })
+    await api.request("PATCH", `/api/dinner-rounds/${round}`, olivia, {
+      maxMinutes: 45,
+    })
+    const res = await api.get("/api/dinner-rounds", olivia)
+    const { rounds } = await body<{
+      rounds: { tag: string | null; maxMinutes: number | null }[]
+    }>(res)
+    expect(rounds[0]).toMatchObject({ tag: "pasta", maxMinutes: 45 })
+  })
+
+  test("a round id that is used for another space is a conflict, a retry is not", async () => {
+    const home = await household(olivia)
+    const first = await api.post("/api/dinner-rounds", olivia, { id: "r1" })
+    expect(first.status).toBe(201)
+    expect(
+      (await api.post("/api/dinner-rounds", olivia, { id: "r1" })).status
+    ).toBe(201)
+    expect(
+      (await api.post("/api/dinner-rounds", olivia, { id: "r1", householdId: home.id }))
+        .status
+    ).toBe(409)
+  })
+
   test("a recipe outside the round's space can't be swiped", async () => {
     const eve = await api.signUp("Eve")
     const secret = await makeRecipe("Secret", {}, eve)

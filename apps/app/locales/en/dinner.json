@@ -40,7 +40,8 @@
     "skipLabel": "Skip {{title}}",
     "doneTitle": "You've swiped everything",
     "doneAlone": "Your likes are below. Start a new round to see skipped recipes again.",
-    "doneShared": "Waiting for the others. Matches show up below when everyone has liked a recipe."
+    "doneShared": "Waiting for the others. Matches show up below when everyone has liked a recipe.",
+    "error": "Could not save your answer. Try again."
   },
   "participants": "Swiping: {{names}}",
   "matches": {
@@ -57,7 +58,6 @@
     "add": "Fill this slot",
     "noPlan": "Make a meal plan first in the meal planner.",
     "plan": "Meal plan",
-    "done": "Added to your meal plan.",
     "full": "That slot already has a meal. Pick another one.",
     "error": "Could not plan this recipe."
   },

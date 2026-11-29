@@ -323,11 +323,17 @@ export function dinnerSwipeRoutes(db: Database, auth: Auth) {
       return c.json({ error: "Meal plan not found" }, 404)
     }
     if (onlyIfEmpty) {
-      const taken = (await planner.meals(plan.row.id, { from: date, to: date }))
-        .some(({ meal }) => meal.slot === slot)
-      if (taken) return c.json({ error: "That slot is not empty" }, 409)
+      const added = await planner.addMealIfEmpty(
+        plan.row.id,
+        date,
+        slot,
+        recipeId,
+        servings
+      )
+      if (!added) return c.json({ error: "That slot is not empty" }, 409)
+    } else {
+      await planner.addMeal(plan.row.id, date, slot, recipeId, servings)
     }
-    await planner.addMeal(plan.row.id, date, slot, recipeId, servings)
     return c.json({ planId: plan.row.id, date, slot }, 200)
   })
 

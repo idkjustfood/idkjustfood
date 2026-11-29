@@ -53,11 +53,16 @@ export function useRound(roundId: string | undefined, shared: boolean) {
 export function useStartRound(householdId: string | null) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: async (filters: { tag: string | null; maxMinutes: number | null }) =>
+    mutationFn: async (filters: {
+      id: string
+      tag: string | null
+      maxMinutes: number | null
+    }) =>
       (
         await call(
           api.POST("/api/dinner-rounds", {
             body: {
+              id: filters.id,
               householdId,
               tag: filters.tag as never,
               maxMinutes: filters.maxMinutes,

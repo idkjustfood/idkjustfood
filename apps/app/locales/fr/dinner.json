@@ -40,7 +40,8 @@
     "skipLabel": "Passer {{title}}",
     "doneTitle": "Tu as tout parcouru",
     "doneAlone": "Tes recettes aimées sont ci-dessous. Lance une nouvelle manche pour revoir celles que tu as passées.",
-    "doneShared": "On attend les autres. Les matchs apparaissent ci-dessous quand tout le monde aime une recette."
+    "doneShared": "On attend les autres. Les matchs apparaissent ci-dessous quand tout le monde aime une recette.",
+    "error": "Impossible d'enregistrer ta réponse. Réessaie."
   },
   "participants": "Participent : {{names}}",
   "matches": {
@@ -57,7 +58,6 @@
     "add": "Remplir ce créneau",
     "noPlan": "Crée d'abord un plan de repas dans le planificateur.",
     "plan": "Plan de repas",
-    "done": "Ajouté à ton plan de repas.",
     "full": "Ce créneau a déjà un repas. Choisis-en un autre.",
     "error": "Impossible de planifier cette recette."
   },

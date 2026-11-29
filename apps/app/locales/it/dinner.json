@@ -40,7 +40,8 @@
     "skipLabel": "Salta {{title}}",
     "doneTitle": "Hai scorso tutto",
     "doneAlone": "Le ricette che ti piacciono sono qui sotto. Inizia un nuovo giro per rivedere quelle saltate.",
-    "doneShared": "In attesa degli altri. I match compaiono qui sotto quando una ricetta piace a tutti."
+    "doneShared": "In attesa degli altri. I match compaiono qui sotto quando una ricetta piace a tutti.",
+    "error": "Impossibile salvare la risposta. Riprova."
   },
   "participants": "Partecipano: {{names}}",
   "matches": {
@@ -57,7 +58,6 @@
     "add": "Riempi questo spazio",
     "noPlan": "Crea prima un piano pasti nel pianificatore.",
     "plan": "Piano pasti",
-    "done": "Aggiunta al tuo piano pasti.",
     "full": "Questo spazio ha già un pasto. Scegline un altro.",
     "error": "Impossibile pianificare questa ricetta."
   },
