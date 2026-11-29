@@ -149,6 +149,10 @@
     "name": "Vorrat",
     "description": "Grundzutaten, die du immer zu Hause hast."
   },
+  "pantryStock": {
+    "name": "Vorrat",
+    "description": "Lebensmittel zu Hause und wann sie ablaufen."
+  },
   "budget": {
     "name": "Budget",
     "description": "Monatsbudgets, insgesamt und pro Kategorie."

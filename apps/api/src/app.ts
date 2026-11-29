@@ -14,6 +14,7 @@ import { contactRoutes } from "./contacts/routes.js"
 import { noteRoutes } from "./notes/routes.js"
 import { wishlistRoutes } from "./wishlists/routes.js"
 import { inventoryRoutes } from "./inventory/routes.js"
+import { pantryStockRoutes } from "./pantry/stock-routes.js"
 import { choreRoutes } from "./chores/routes.js"
 import { completeRoutes } from "./recipes/complete.js"
 import { fileRoutes } from "./files/routes.js"
@@ -123,6 +124,8 @@ export function createApp(db: Database, env: AuthEnv, deps: AppDeps = {}) {
 
   // Pantry staples: what a person or household always has at home.
   app.route("/api", pantryRoutes(db, auth))
+  // Pantry stock: food at home with optional expiry dates, personal or for a household.
+  app.route("/api", pantryStockRoutes(db, auth))
 
   // Meal plans: personal or household, three meals a day for any number of weeks.
   app.route("/api", plannerRoutes(db, auth))

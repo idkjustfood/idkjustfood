@@ -105,11 +105,13 @@ export function createSyncedList<T extends ListItem>(config: {
         /** `householdId` null makes a personal item, a household id an item for that household. */
         add: (
           fields: Omit<T, "id" | "householdId" | "createdAt">,
-          householdId: string | null
+          householdId: string | null,
+          /** A fixed id makes adding the same thing twice add it once. */
+          id: string = newId()
         ) =>
           store.dispatch({
             type: "add",
-            item: { id: newId(), householdId, ...fields } as Omit<T, "createdAt">,
+            item: { id, householdId, ...fields } as Omit<T, "createdAt">,
           }),
         edit: (id: string, change: ListChange<T>) =>
           store.dispatch({ type: "update", id, change }),

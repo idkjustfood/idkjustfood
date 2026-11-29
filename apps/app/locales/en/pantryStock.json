@@ -1,0 +1,47 @@
+{
+  "title": "Pantry stock",
+  "ownItems": "Your own food at home",
+  "sharedWith": "Shared with {{name}}",
+  "add": "Add food",
+  "loading": "Loading pantry stock",
+  "search": "Search food",
+  "expires": "Expires {{date}}",
+  "expired": "Expired",
+  "today": "Today",
+  "inDays_one": "In {{count}} day",
+  "inDays_other": "In {{count}} days",
+  "fromShopping": "Add ticked-off shopping items",
+  "fromShoppingHint": "When you tick off an item on a shopping list, it is added here. Set an expiry date afterwards if you like.",
+  "noMatch": {
+    "title": "Nothing found",
+    "message": "No food matches your search."
+  },
+  "loadError": {
+    "title": "Could not load your pantry stock",
+    "message": "Your pantry stock is saved on this phone once it has loaded. Try again when you are online."
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "message": "Add the food you have at home and when it expires, or tick off items on a shopping list."
+  },
+  "form": {
+    "newTitle": "New food",
+    "editTitle": "Edit food",
+    "name": "Name",
+    "placeholder": "For example: Milk",
+    "amount": "Amount",
+    "unit": "Unit",
+    "amountError": "Enter a number, like 500 or 1.5.",
+    "expiresOn": "Expires on (YYYY-MM-DD)",
+    "datePlaceholder": "2026-12-24",
+    "dateError": "Enter a real date like 2026-12-24, or leave it empty.",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "noDate": "No date",
+    "visiblePersonal": "Only you can see this.",
+    "visibleHousehold": "Everyone in {{name}} can see and change this.",
+    "create": "Add food",
+    "save": "Save",
+    "delete": "Delete"
+  }
+}

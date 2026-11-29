@@ -149,6 +149,10 @@
     "name": "Despensa",
     "description": "Básicos que siempre tienes en casa."
   },
+  "pantryStock": {
+    "name": "Despensa",
+    "description": "La comida en casa y cuándo caduca."
+  },
   "budget": {
     "name": "Presupuesto",
     "description": "Presupuestos mensuales, en total y por categoría."

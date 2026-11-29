@@ -1,0 +1,47 @@
+{
+  "title": "Dispensa",
+  "ownItems": "Il tuo cibo in casa",
+  "sharedWith": "Condiviso con {{name}}",
+  "add": "Aggiungi alimento",
+  "loading": "Caricamento della dispensa",
+  "search": "Cerca alimenti",
+  "expires": "Scade il {{date}}",
+  "expired": "Scaduto",
+  "today": "Oggi",
+  "inDays_one": "Tra {{count}} giorno",
+  "inDays_other": "Tra {{count}} giorni",
+  "fromShopping": "Aggiungi gli articoli spuntati della spesa",
+  "fromShoppingHint": "Quando spunti un articolo di una lista della spesa, viene aggiunto qui. Poi puoi inserire una data di scadenza.",
+  "noMatch": {
+    "title": "Nessun risultato",
+    "message": "Nessun alimento corrisponde alla ricerca."
+  },
+  "loadError": {
+    "title": "Impossibile caricare la dispensa",
+    "message": "La tua dispensa viene salvata su questo telefono dopo il caricamento. Riprova quando sei online."
+  },
+  "empty": {
+    "title": "Ancora niente",
+    "message": "Aggiungi il cibo che hai in casa e quando scade, oppure spunta gli articoli di una lista della spesa."
+  },
+  "form": {
+    "newTitle": "Nuovo alimento",
+    "editTitle": "Modifica alimento",
+    "name": "Nome",
+    "placeholder": "Per esempio: Latte",
+    "amount": "Quantità",
+    "unit": "Unità",
+    "amountError": "Inserisci un numero, come 500 o 1,5.",
+    "expiresOn": "Scade il (AAAA-MM-GG)",
+    "datePlaceholder": "2026-12-24",
+    "dateError": "Inserisci una data reale come 2026-12-24 oppure lascia vuoto.",
+    "inDays_one": "Tra {{count}} giorno",
+    "inDays_other": "Tra {{count}} giorni",
+    "noDate": "Nessuna data",
+    "visiblePersonal": "Solo tu puoi vederlo.",
+    "visibleHousehold": "Tutti in {{name}} possono vederlo e modificarlo.",
+    "create": "Aggiungi",
+    "save": "Salva",
+    "delete": "Elimina"
+  }
+}
