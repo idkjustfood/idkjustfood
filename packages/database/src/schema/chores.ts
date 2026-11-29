@@ -26,6 +26,8 @@ export const chore = pgTable(
     kind: text("kind").notNull().default("chore"),
     intervalDays: integer("interval_days").notNull(),
     lastDoneOn: text("last_done_on"),
+    /** Points for every time it is checked, when Motivation is on (see `gamification.ts`). */
+    points: integer("points").notNull().default(10),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()

@@ -10,6 +10,7 @@ import {
 
 import type { Auth } from "../auth.js"
 import { requireSession, type AuthVariables } from "../session.js"
+import { gamificationStore } from "../gamification/store.js"
 import { taskStore, type TaskRow } from "./store.js"
 
 const ErrorSchema = z
@@ -116,6 +117,7 @@ const toTask = (row: TaskRow): Task => ({
   title: row.title,
   note: row.note,
   dueDate: row.dueDate,
+  points: row.points,
   householdId: row.organizationId,
   assigneeId: row.assigneeId,
   doneAt: row.doneAt ? row.doneAt.toISOString() : null,
@@ -137,6 +139,7 @@ const sorted = (rows: TaskRow[]) =>
 /** To-do task endpoints. Mounted under /api. */
 export function taskRoutes(db: Database, auth: Auth) {
   const store = taskStore(db)
+  const game = gamificationStore(db)
 
   const app = new OpenAPIHono<Env>({
     defaultHook: (result, c) => {
@@ -201,6 +204,16 @@ export function taskRoutes(db: Database, auth: Auth) {
     }
     const row = await store.update(taskId, change)
     if (!row) return c.json({ error: "Task not found" }, 404)
+    // Finishing a task earns its points once, also when it is opened and ticked off again.
+    if (change.done && !existing.doneAt) {
+      await game.record(c.get("user").id, {
+        action: "task",
+        key: row.id,
+        points: row.points,
+        day: change.doneOn,
+        householdId: row.organizationId,
+      })
+    }
     return c.json({ task: toTask(row) }, 200)
   })
 

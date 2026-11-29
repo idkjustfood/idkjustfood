@@ -1,4 +1,4 @@
-import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core"
+import { index, integer, pgTable, text, timestamp } from "drizzle-orm/pg-core"
 
 import { organization, user } from "./auth.js"
 
@@ -25,6 +25,8 @@ export const task = pgTable(
     title: text("title").notNull(),
     note: text("note").notNull().default(""),
     dueDate: text("due_date"),
+    /** Points for finishing it, when Motivation is on (see `gamification.ts`). */
+    points: integer("points").notNull().default(10),
     doneAt: timestamp("done_at"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")

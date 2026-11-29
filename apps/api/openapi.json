@@ -1169,6 +1169,11 @@
             ],
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
           "householdId": {
             "type": [
               "string",
@@ -1185,6 +1190,7 @@
           "kind",
           "intervalDays",
           "lastDoneOn",
+          "points",
           "householdId",
           "createdAt"
         ]
@@ -1216,6 +1222,11 @@
             "minimum": 1,
             "maximum": 365
           },
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
           "householdId": {
             "type": [
               "string",
@@ -1240,6 +1251,11 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 365
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
           },
           "lastDoneOn": {
             "type": [
@@ -1382,6 +1398,11 @@
             ],
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
           "householdId": {
             "type": [
               "string",
@@ -1409,6 +1430,7 @@
           "title",
           "note",
           "dueDate",
+          "points",
           "householdId",
           "assigneeId",
           "doneAt",
@@ -1438,6 +1460,11 @@
               "null"
             ],
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
           },
           "householdId": {
             "type": [
@@ -1481,7 +1508,259 @@
               "null"
             ]
           },
+          "points": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
           "done": {
+            "type": "boolean"
+          },
+          "doneOn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      },
+      "GamificationSummary": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "householdIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "totalPoints": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "levelInto": {
+            "type": "integer"
+          },
+          "levelSpan": {
+            "type": "integer"
+          },
+          "streak": {
+            "type": "integer"
+          },
+          "longestStreak": {
+            "type": "integer"
+          },
+          "doneToday": {
+            "type": "boolean"
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "first_step",
+                "streak_7",
+                "streak_30",
+                "tasks_25",
+                "cooked_10",
+                "points_500"
+              ]
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "householdIds",
+          "totalPoints",
+          "level",
+          "levelInto",
+          "levelSpan",
+          "streak",
+          "longestStreak",
+          "doneToday",
+          "badges"
+        ]
+      },
+      "GamificationSettings": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "householdIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "householdIds"
+        ]
+      },
+      "GamificationSettingsInput": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "householdIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "GameEventInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "shopping",
+              "cooked",
+              "plan"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "day": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "householdId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "key",
+          "day"
+        ]
+      },
+      "Challenge": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "householdId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "targetPoints": {
+            "type": "integer"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "reward": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "points": {
+            "type": "integer"
+          },
+          "reached": {
+            "type": "boolean"
+          },
+          "rewardGivenAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "householdId",
+          "title",
+          "targetPoints",
+          "startDate",
+          "endDate",
+          "reward",
+          "points",
+          "reached",
+          "rewardGivenAt",
+          "createdAt"
+        ]
+      },
+      "ChallengeInput": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "targetPoints": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "reward": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "title",
+          "targetPoints",
+          "startDate",
+          "endDate",
+          "reward"
+        ]
+      },
+      "ChallengeUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "reward": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rewardGiven": {
             "type": "boolean"
           }
         }
@@ -7194,6 +7473,491 @@
           },
           "404": {
             "description": "The task doesn't exist, or you can't see it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Your Motivation settings, points, level, streak and badges",
+        "description": "`today` is today's date on your device. While Motivation is off, `enabled` is false and everything else is empty or zero.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "required": true,
+            "name": "today",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamificationSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification/settings": {
+      "put": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Switch Motivation on or off, and choose the households you take part in",
+        "description": "Off by default. Switching it off hides everything and keeps your points and badges. `householdIds` replaces the households you take part in (only households you belong to count); leave it out to keep the earlier choice.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GamificationSettingsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The saved settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamificationSettings"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification/events": {
+      "post": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Report something the app finished (cooking, a shopping trip, a planned week)",
+        "description": "Tasks, chores and bills are counted by their own endpoints. The same `key` counts once. Does nothing while Motivation is off.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameEventInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Whether points were added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "recorded": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "recorded"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid event",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Household not found, or you are not a member",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification/households/{householdId}/challenges": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "List the challenges of a household",
+        "description": "Only for members who take part in this household. Everyone else gets a 404.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "householdId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The challenges",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenges": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Challenge"
+                      }
+                    }
+                  },
+                  "required": [
+                    "challenges"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Household not found, or you don't take part",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Add a challenge (household owners only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "householdId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenge": {
+                      "$ref": "#/components/schemas/Challenge"
+                    }
+                  },
+                  "required": [
+                    "challenge"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid challenge",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only owners of the household can do this",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Household not found, or you don't take part",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification/challenges/{challengeId}": {
+      "patch": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Change a challenge or mark its reward as given (household owners only)",
+        "description": "The reward can only be marked as given once the target is reached.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "challengeId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The changed challenge",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "challenge": {
+                      "$ref": "#/components/schemas/Challenge"
+                    }
+                  },
+                  "required": [
+                    "challenge"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only owners of the household can do this",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Challenge not found, or you don't take part",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Gamification"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Delete a challenge (household owners only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "challengeId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only owners of the household can do this",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Challenge not found, or you don't take part",
             "content": {
               "application/json": {
                 "schema": {

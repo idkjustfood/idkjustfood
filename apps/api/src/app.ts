@@ -8,6 +8,7 @@ import { createAuth, socialProvidersFromEnv, type AuthEnv } from "./auth.js"
 import { extractionsClientFromEnv, type ExtractionsClient } from "./extractions/client.js"
 import { calendarRoutes } from "./calendar/routes.js"
 import { taskRoutes } from "./tasks/routes.js"
+import { gamificationRoutes } from "./gamification/routes.js"
 import { receiptRoutes } from "./money/receipts.js"
 import { moneyRoutes } from "./money/routes.js"
 import { contactRoutes } from "./contacts/routes.js"
@@ -108,6 +109,8 @@ export function createApp(db: Database, env: AuthEnv, deps: AppDeps = {}) {
   app.route("/api", calendarRoutes(db, auth))
   // To-do tasks, personal or for a household.
   app.route("/api", taskRoutes(db, auth))
+  // Motivation (optional): points, level, streak, badges and household challenges.
+  app.route("/api", gamificationRoutes(db, auth))
   // Money: expenses, budgets, bills, savings goals and receipts.
   app.route("/api", moneyRoutes(db, auth))
 

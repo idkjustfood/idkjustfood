@@ -93,6 +93,7 @@ export function taskStore(db: Database) {
           title: input.title,
           note: input.note ?? "",
           dueDate: input.dueDate ?? null,
+          ...(input.points !== undefined && { points: input.points }),
         })
         .onConflictDoNothing()
         .returning()
@@ -108,6 +109,7 @@ export function taskStore(db: Database) {
           ...(change.title !== undefined && { title: change.title }),
           ...(change.note !== undefined && { note: change.note }),
           ...(change.dueDate !== undefined && { dueDate: change.dueDate }),
+          ...(change.points !== undefined && { points: change.points }),
           ...(change.assigneeId !== undefined && {
             assigneeId: change.assigneeId,
           }),

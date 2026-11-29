@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { TaskPointsSchema } from "./gamification.js"
 import { DateSchema } from "./planner.js"
 
 /**
@@ -20,6 +21,8 @@ export const TaskSchema = z.object({
   note: z.string(),
   /** The day the task is due, `YYYY-MM-DD`, or null. */
   dueDate: DateSchema.nullable(),
+  /** What finishing it is worth when Motivation is on. Kept for everyone, shown only to those who use it. */
+  points: TaskPointsSchema,
   /** The household the task belongs to, or null for a personal task. */
   householdId: z.string().nullable(),
   /** The household member the task is assigned to. Always null for a personal task. */
@@ -36,6 +39,8 @@ export const TaskInputSchema = z.object({
   title,
   note: note.optional(),
   dueDate: DateSchema.nullable().optional(),
+  /** Left out means `DEFAULT_TASK_POINTS`. */
+  points: TaskPointsSchema.optional(),
   /** Empty (null) means a personal task. */
   householdId: z.string().nullable().optional(),
   /** Only for a household task, and only a member of that household. */
@@ -49,8 +54,12 @@ export const TaskUpdateSchema = z.object({
   note: note.optional(),
   dueDate: DateSchema.nullable().optional(),
   assigneeId: z.string().nullable().optional(),
+  /** Changing it later does not change points that were already earned. */
+  points: TaskPointsSchema.optional(),
   /** True ticks the task off, false opens it again. */
   done: z.boolean().optional(),
+  /** The day it was ticked off on the person's device. Only used for the streak. */
+  doneOn: DateSchema.optional(),
 })
 export type TaskUpdate = z.infer<typeof TaskUpdateSchema>
 
