@@ -41,6 +41,9 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run test
+        env:
+          # Print each line as it comes. Grouped output hides a slow package until it ends.
+          TURBO_LOG_ORDER: stream
 
   build:
     name: Build

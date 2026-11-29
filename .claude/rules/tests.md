@@ -9,7 +9,8 @@ tests.
 - **API endpoint** added or changed (route, status code, response body or header): a test in
   `apps/api/src/<area>/<area>.test.ts`. Send real requests with `createApp`, `createTestDb` and
   `client` from `apps/api/src/test-helpers.ts`, which use an in-memory Postgres with all migrations
-  applied.
+  applied. All tests share it and `createTestDb` empties it, so call it once per test, in
+  `beforeEach` or at the start of the test, and never use two databases side by side.
 - **Shared logic** in `packages/schemas`, `packages/extraction` or `packages/logger`: a test next to
   the file. Extraction tests use fixtures and fakes, never a real platform or AI provider.
 - **App logic** in `apps/app/lib`: a test next to the file. The app's test script only runs this
