@@ -1,0 +1,71 @@
+{
+  "title": "¿Qué hay de cena?",
+  "ownDeck": "Desliza por tus recetas guardadas",
+  "sharedWith": "Deslizando con {{name}}",
+  "loading": "Cargando tus recetas",
+  "loadError": {
+    "title": "No se pudo cargar la baraja",
+    "message": "Revisa tu conexión e inténtalo de nuevo."
+  },
+  "start": {
+    "title": "¿No te decides?",
+    "message": "Desliza por tus recetas guardadas. Dale a me gusta o sáltala. En un hogar, una receta que gusta a todos es una coincidencia.",
+    "button": "Empezar a deslizar"
+  },
+  "noRecipes": {
+    "title": "No hay recetas para deslizar",
+    "message": "Guarda algunas recetas primero o amplía los filtros."
+  },
+  "filters": {
+    "open": "Acotar la baraja",
+    "title": "Acotar la baraja",
+    "tag": "Etiqueta",
+    "anyTag": "Cualquier etiqueta",
+    "time": "Tiempo máximo",
+    "anyTime": "Cualquier tiempo",
+    "apply": "Aplicar"
+  },
+  "card": {
+    "minutes": "{{time}}",
+    "noTime": "Sin tiempo indicado",
+    "servings_one": "{{count}} ración",
+    "servings_other": "{{count}} raciones"
+  },
+  "deck": {
+    "like": "Me gusta",
+    "skip": "Saltar",
+    "hint": "Desliza a la derecha para dar me gusta, a la izquierda para saltar, o usa los botones.",
+    "progress": "{{done}} de {{total}} deslizadas",
+    "likeLabel": "Me gusta {{title}}",
+    "skipLabel": "Saltar {{title}}",
+    "doneTitle": "Has deslizado todo",
+    "doneAlone": "Tus favoritas están abajo. Empieza una ronda nueva para volver a ver las saltadas.",
+    "doneShared": "Esperando a los demás. Las coincidencias aparecen abajo cuando a todos les gusta una receta."
+  },
+  "participants": "Participan: {{names}}",
+  "matches": {
+    "title": "Coincidencias",
+    "none": "Aún no hay coincidencias.",
+    "waiting": "Una coincidencia necesita al menos dos personas.",
+    "tonight": "Cocinar esta noche",
+    "pick": "Elegir un día"
+  },
+  "choose": {
+    "title": "Planificar {{title}}",
+    "day": "Día",
+    "slot": "Comida",
+    "add": "Llenar este hueco",
+    "noPlan": "Crea primero un plan de comidas en el planificador.",
+    "plan": "Plan de comidas",
+    "done": "Añadida a tu plan de comidas.",
+    "full": "Ese hueco ya tiene una comida. Elige otro.",
+    "error": "No se pudo planificar esta receta."
+  },
+  "end": {
+    "button": "Terminar esta ronda",
+    "title": "¿Terminar esta ronda?",
+    "message": "Se borran los votos de todos.",
+    "confirm": "Terminar ronda"
+  },
+  "cancel": "Cancelar"
+}

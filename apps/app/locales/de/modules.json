@@ -96,6 +96,11 @@
     "highlight_one": "{{count}} Mahlzeit heute",
     "highlight_other": "{{count}} Mahlzeiten heute"
   },
+  "dinner": {
+    "name": "Was gibt's zum Abendessen",
+    "description": "Wische durch gespeicherte Rezepte, allein oder zusammen.",
+    "quickAction": "Abendessen wählen"
+  },
   "maintenance": {
     "name": "Instandhaltung",
     "description": "Wiederkehrende Arbeiten wie Filter und Rauchmelder.",

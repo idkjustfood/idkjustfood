@@ -32,6 +32,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="shopping" />
         <Tabs.Screen name="add" />
         <Tabs.Screen name="planner" />
+        <Tabs.Screen name="dinner" />
         <Tabs.Screen name="calendar" />
         <Tabs.Screen name="tasks" />
         <Tabs.Screen name="chores" />

@@ -25,6 +25,7 @@ import {
   requestLogging,
   type LogVariables,
 } from "./logging.js"
+import { dinnerSwipeRoutes } from "./dinner-swipe/routes.js"
 import { plannerRoutes } from "./planner/routes.js"
 import { recipeRoutes } from "./recipes/routes.js"
 import { pantryRoutes } from "./pantry/routes.js"
@@ -126,6 +127,9 @@ export function createApp(db: Database, env: AuthEnv, deps: AppDeps = {}) {
 
   // Meal plans: personal or household, three meals a day for any number of weeks.
   app.route("/api", plannerRoutes(db, auth))
+
+  // "What's for dinner": swipe saved recipes alone or with a household, matches go to the plan.
+  app.route("/api", dinnerSwipeRoutes(db, auth))
 
   // Receipts: a photo is stored and the extractions service reads the shop, the date and the total.
   app.route("/api", receiptRoutes(db, auth, env, extractions, deps.storage))

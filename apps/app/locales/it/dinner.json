@@ -1,0 +1,71 @@
+{
+  "title": "Cosa c'è per cena",
+  "ownDeck": "Scorri le tue ricette salvate",
+  "sharedWith": "Si sceglie con {{name}}",
+  "loading": "Caricamento delle ricette",
+  "loadError": {
+    "title": "Impossibile caricare il mazzo",
+    "message": "Controlla la connessione e riprova."
+  },
+  "start": {
+    "title": "Non sai cosa scegliere?",
+    "message": "Scorri le tue ricette salvate. Metti mi piace o salta ognuna. In una famiglia, una ricetta che piace a tutti diventa un match.",
+    "button": "Inizia a scorrere"
+  },
+  "noRecipes": {
+    "title": "Nessuna ricetta da scorrere",
+    "message": "Salva prima alcune ricette o allarga i filtri."
+  },
+  "filters": {
+    "open": "Restringi il mazzo",
+    "title": "Restringi il mazzo",
+    "tag": "Tag",
+    "anyTag": "Qualsiasi tag",
+    "time": "Tempo massimo",
+    "anyTime": "Qualsiasi tempo",
+    "apply": "Applica"
+  },
+  "card": {
+    "minutes": "{{time}}",
+    "noTime": "Tempo non indicato",
+    "servings_one": "{{count}} porzione",
+    "servings_other": "{{count}} porzioni"
+  },
+  "deck": {
+    "like": "Mi piace",
+    "skip": "Salta",
+    "hint": "Scorri a destra per mettere mi piace, a sinistra per saltare, oppure usa i pulsanti.",
+    "progress": "{{done}} di {{total}} scorse",
+    "likeLabel": "Mi piace {{title}}",
+    "skipLabel": "Salta {{title}}",
+    "doneTitle": "Hai scorso tutto",
+    "doneAlone": "Le ricette che ti piacciono sono qui sotto. Inizia un nuovo giro per rivedere quelle saltate.",
+    "doneShared": "In attesa degli altri. I match compaiono qui sotto quando una ricetta piace a tutti."
+  },
+  "participants": "Partecipano: {{names}}",
+  "matches": {
+    "title": "Match",
+    "none": "Ancora nessun match.",
+    "waiting": "Un match richiede almeno due persone.",
+    "tonight": "Cucina stasera",
+    "pick": "Scegli un giorno"
+  },
+  "choose": {
+    "title": "Pianifica {{title}}",
+    "day": "Giorno",
+    "slot": "Pasto",
+    "add": "Riempi questo spazio",
+    "noPlan": "Crea prima un piano pasti nel pianificatore.",
+    "plan": "Piano pasti",
+    "done": "Aggiunta al tuo piano pasti.",
+    "full": "Questo spazio ha già un pasto. Scegline un altro.",
+    "error": "Impossibile pianificare questa ricetta."
+  },
+  "end": {
+    "button": "Termina questo giro",
+    "title": "Terminare questo giro?",
+    "message": "I voti di tutti vengono rimossi.",
+    "confirm": "Termina giro"
+  },
+  "cancel": "Annulla"
+}

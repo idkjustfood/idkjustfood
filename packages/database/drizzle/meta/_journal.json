@@ -176,6 +176,13 @@
       "when": 1795373580733,
       "tag": "0024_loving_gorilla_man",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795989256660,
+      "tag": "0025_panoramic_khan",
+      "breakpoints": true
     }
   ]
 }

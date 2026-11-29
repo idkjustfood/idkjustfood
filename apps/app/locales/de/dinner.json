@@ -1,0 +1,71 @@
+{
+  "title": "Was gibt's zum Abendessen",
+  "ownDeck": "Wische durch deine gespeicherten Rezepte",
+  "sharedWith": "Wischen mit {{name}}",
+  "loading": "Rezepte werden geladen",
+  "loadError": {
+    "title": "Der Stapel konnte nicht geladen werden",
+    "message": "Prüfe deine Verbindung und versuche es erneut."
+  },
+  "start": {
+    "title": "Keine Idee?",
+    "message": "Wische durch deine gespeicherten Rezepte. Gefällt es dir oder nicht? Im Haushalt wird ein Rezept, das allen gefällt, ein Treffer.",
+    "button": "Los geht's"
+  },
+  "noRecipes": {
+    "title": "Keine Rezepte zum Wischen",
+    "message": "Speichere zuerst Rezepte oder lockere die Filter."
+  },
+  "filters": {
+    "open": "Stapel eingrenzen",
+    "title": "Stapel eingrenzen",
+    "tag": "Tag",
+    "anyTag": "Jeder Tag",
+    "time": "Längste Zeit",
+    "anyTime": "Jede Zeit",
+    "apply": "Anwenden"
+  },
+  "card": {
+    "minutes": "{{time}}",
+    "noTime": "Keine Zeitangabe",
+    "servings_one": "{{count}} Portion",
+    "servings_other": "{{count}} Portionen"
+  },
+  "deck": {
+    "like": "Gefällt mir",
+    "skip": "Überspringen",
+    "hint": "Nach rechts wischen für Gefällt mir, nach links zum Überspringen, oder nutze die Knöpfe.",
+    "progress": "{{done}} von {{total}} gewischt",
+    "likeLabel": "{{title}} gefällt mir",
+    "skipLabel": "{{title}} überspringen",
+    "doneTitle": "Du hast alles durchgewischt",
+    "doneAlone": "Deine Favoriten stehen unten. Starte eine neue Runde, um übersprungene Rezepte wieder zu sehen.",
+    "doneShared": "Wir warten auf die anderen. Treffer erscheinen unten, sobald alle ein Rezept mögen."
+  },
+  "participants": "Dabei: {{names}}",
+  "matches": {
+    "title": "Treffer",
+    "none": "Noch keine Treffer.",
+    "waiting": "Für einen Treffer müssen mindestens zwei Personen wischen.",
+    "tonight": "Heute Abend kochen",
+    "pick": "Tag wählen"
+  },
+  "choose": {
+    "title": "{{title}} planen",
+    "day": "Tag",
+    "slot": "Mahlzeit",
+    "add": "Diesen Platz füllen",
+    "noPlan": "Erstelle zuerst einen Essensplan im Essensplaner.",
+    "plan": "Essensplan",
+    "done": "Zum Essensplan hinzugefügt.",
+    "full": "Dieser Platz hat schon eine Mahlzeit. Wähle einen anderen.",
+    "error": "Das Rezept konnte nicht eingeplant werden."
+  },
+  "end": {
+    "button": "Runde beenden",
+    "title": "Runde beenden?",
+    "message": "Die Stimmen aller werden gelöscht.",
+    "confirm": "Runde beenden"
+  },
+  "cancel": "Abbrechen"
+}
